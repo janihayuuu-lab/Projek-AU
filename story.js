@@ -1,15 +1,15 @@
 const AU_DATA = {
   // ==========================================
-  // 1. PUSAT GAMBAR (Unggah ke folder assets/ atau ganti dengan link foto)
+  // 1. PUSAT FOTO (Ubah 3 foto widget & wallpaper di sini)
   // ==========================================
   images: {
     lockWallpaper: "./assets/lock-wallpaper.jpg",
     homeWallpaper: "./assets/home-wallpaper.jpg",
-    
-    // 3 Widget Foto Kotak (2x2) di Home Screen
-    widgetPhoto1: "./assets/widget-1.jpg",
-    widgetPhoto2: "./assets/widget-2.jpg",
-    widgetPhoto3: "./assets/widget-3.jpg",
+
+    // 3 Widget Foto sesuai tata letak referensi:
+    widgetPhoto1: "./assets/widget-1.jpg", // Kotak 2x2 kiri atas
+    widgetPhoto2: "./assets/widget-2.jpg", // Persegi panjang lebar 4x2 tengah
+    widgetPhoto3: "./assets/widget-3.jpg", // Kotak 2x2 kanan bawah
 
     // Foto Profil Kontak Messages
     pfpUjang: "./assets/pfp-ujang.jpg",
@@ -41,7 +41,7 @@ const AU_DATA = {
   },
 
   // ==========================================
-  // 3. DATA MESSAGES (iMessage + Auto-Typing)
+  // 3. DATA MESSAGES (Klik ikon Messages untuk masuk)
   // ==========================================
   messagesApp: {
     threads: [
@@ -50,7 +50,7 @@ const AU_DATA = {
         name: "Ujang Kedu💙",
         pfp: "pfpUjang",
         time: "04:22",
-        unread: 1,
+        unread: 2,
         preview: "Jeo: Awas kalau nanti pagi telat lagi",
         messages: [
           { type: "date", text: "Today 04:20" },
