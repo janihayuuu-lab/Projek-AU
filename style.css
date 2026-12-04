@@ -188,8 +188,9 @@ body {
 }
 
 .home-indicator.dark {
-  background: rgba(0, 0, 0, 0.35);
-  margin-bottom: 8px;
+  background: #1c1c1e;
+  opacity: 0.85;
+  margin: 4px auto 8px;
 }
 
 /* ================= LOCK SCREEN ================= */
@@ -420,14 +421,13 @@ body {
   animation: shake 0.25s ease;
 }
 
-/* ================= KEYBOARD ================= */
+/* ================= KEYBOARD iOS SISTEM TERANG ================= */
 .ios-keyboard {
-  background: rgba(209, 213, 219, 0.92);
-  backdrop-filter: blur(20px);
-  padding: 8px 4px 12px;
+  background: #d1d3d9;
+  padding: 8px 4px 10px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
 }
 
 .ios-keyboard.hidden {
@@ -437,44 +437,58 @@ body {
 .kb-row {
   display: flex;
   justify-content: center;
-  gap: 5px;
+  gap: 5.5px;
 }
 
 .kb-key {
   flex: 1;
   max-width: 34px;
-  height: 40px;
+  height: 41px;
   border: none;
   border-radius: 6px;
   background: #ffffff;
-  color: #111111;
-  font-size: 17px;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+  color: #000000;
+  font-size: 20px;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 0 #898a8d;
   cursor: pointer;
 }
 
 .kb-key.special {
   max-width: 44px;
-  background: #aeb3be;
-  font-size: 14px;
+  background: #adb0b8;
+  color: #000000;
+  font-size: 15px;
+  font-weight: 500;
 }
 
 .kb-key.space {
-  max-width: 180px;
-  font-size: 14px;
+  max-width: 185px;
+  background: #ffffff;
+  color: #000000;
+  font-size: 15px;
 }
 
 .kb-key.ok-key {
-  max-width: 68px;
+  max-width: 78px;
   background: #007aff;
   color: #ffffff;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: 0 1px 0 #0051a8;
 }
 
 .kb-key.active-key,
 .kb-key:active {
-  background: #d1d5db;
+  background: #e5e5ea;
+}
+
+.kb-key.ok-key.active-key,
+.kb-key.ok-key:active {
+  background: #0062cc;
 }
 
 /* ================= HOME SCREEN & WIDGET FULL ================= */
@@ -732,10 +746,10 @@ body {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
-/* ================= MESSAGES APP ================= */
+/* ================= MESSAGES APP (SISTEM TERANG iOS) ================= */
 .msg-app {
   background: #ffffff;
-  color: #111111;
+  color: #000000;
   padding-top: 44px;
 }
 
@@ -743,56 +757,114 @@ body {
   flex: 1;
   display: flex;
   flex-direction: column;
+  background: #ffffff;
   overflow: hidden;
 }
 
-.msg-header {
+.msg-top-nav {
+  padding: 2px 16px 4px;
+  display: flex;
+  align-items: center;
+}
+
+.home-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.msg-sub-nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 8px 16px 12px;
-  border-bottom: 1px solid #e5e5ea;
-}
-
-.msg-header h1 {
-  font-size: 18px;
-  font-weight: 700;
+  padding: 4px 18px 2px;
 }
 
 .ios-link-btn {
   background: none;
   border: none;
   color: #007aff;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 16px;
+  font-weight: 400;
   cursor: pointer;
+}
+
+.compose-btn {
+  background: none;
+  border: none;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.msg-large-title {
+  padding: 2px 18px 10px;
+}
+
+.msg-large-title h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #000000;
+  letter-spacing: -0.6px;
+}
+
+.msg-search-wrap {
+  padding: 0 18px 12px;
+}
+
+.msg-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #eeeeef;
+  border-radius: 10px;
+  padding: 7px 12px;
+}
+
+.msg-search-box input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 15px;
+  color: #000000;
+  user-select: text;
+}
+
+.msg-search-box input::placeholder {
+  color: #8e8e93;
 }
 
 .thread-list {
   flex: 1;
   overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.thread-list::-webkit-scrollbar {
+  display: none;
 }
 
 .thread-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
-  border-bottom: 1px solid #f2f2f7;
+  gap: 12px;
+  padding: 11px 18px;
+  border-bottom: 0.5px solid #e5e5ea;
+  background: #ffffff;
   cursor: pointer;
+  transition: background 0.12s ease;
 }
 
-.unread-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #007aff;
-  flex-shrink: 0;
+.thread-item:active {
+  background: #f2f2f7;
 }
 
 .thread-item img {
-  width: 46px;
-  height: 46px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
@@ -807,23 +879,56 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 15px;
+  margin-bottom: 3px;
 }
 
-.thread-row1 small {
-  color: #8e8e93;
-  font-size: 12px;
-}
-
-.thread-info p {
-  font-size: 13.5px;
-  color: #8e8e93;
-  margin-top: 2px;
+.thread-row1 b {
+  font-size: 16px;
+  font-weight: 600;
+  color: #000000;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+.thread-row1 small {
+  color: #8e8e93;
+  font-size: 13px;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.thread-row2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.thread-row2 p {
+  font-size: 14px;
+  color: #8e8e93;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.thread-unread-pill {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #007aff;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ================= RUANG CHAT (GROUP & PERSONAL) ================= */
 .msg-room {
   position: absolute;
   inset: 44px 0 0;
@@ -841,9 +946,20 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 8px 14px;
-  border-bottom: 1px solid #e5e5ea;
+  padding: 6px 14px 10px;
   background: rgba(249, 249, 249, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 0.5px solid #d1d1d6;
+}
+
+.room-back-btn {
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
 }
 
 .room-profile {
@@ -854,82 +970,222 @@ body {
 }
 
 .room-profile img {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   object-fit: cover;
 }
 
-.room-profile span {
-  font-size: 11.5px;
+.room-name-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
   font-weight: 600;
+  color: #000000;
+}
+
+.room-chevron {
+  color: #8e8e93;
+  font-size: 13px;
 }
 
 .msg-bubbles {
   flex: 1;
-  padding: 14px;
+  padding: 12px 14px 14px;
+  background: #ffffff;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  scrollbar-width: none;
+}
+
+.msg-bubbles::-webkit-scrollbar {
+  display: none;
 }
 
 .date-chip {
   align-self: center;
-  font-size: 11px;
+  font-size: 11.5px;
+  font-weight: 500;
   color: #8e8e93;
-  margin: 6px 0;
+  margin: 8px 0 10px;
+}
+
+.bubble-sender-name {
+  font-size: 11px;
+  font-weight: 500;
+  color: #8e8e93;
+  margin: 8px 0 3px 38px;
+}
+
+.bubble-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.bubble-row.block-end {
+  margin-bottom: 10px;
+}
+
+.bubble-row.me {
+  justify-content: flex-end;
+}
+
+.bubble-row.them {
+  justify-content: flex-start;
+}
+
+.bubble-avatar-slot {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+}
+
+.bubble-avatar-slot img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .imsg-bubble {
-  max-width: 76%;
-  padding: 9px 13px;
+  position: relative;
+  max-width: 74%;
+  padding: 8px 12px;
   border-radius: 18px;
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.35;
+  word-wrap: break-word;
 }
 
 .imsg-bubble.them {
-  align-self: flex-start;
   background: #e9e9eb;
-  color: #111111;
-  border-bottom-left-radius: 5px;
+  color: #000000;
 }
 
 .imsg-bubble.me {
-  align-self: flex-end;
   background: #007aff;
   color: #ffffff;
-  border-bottom-right-radius: 5px;
 }
 
-.msg-composer {
+/* Ekor gelembung iMessage pada pesan terakhir dalam blok */
+.imsg-bubble.them.tail::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -6px;
+  width: 12px;
+  height: 14px;
+  background: #e9e9eb;
+  border-bottom-right-radius: 12px;
+}
+
+.imsg-bubble.them.tail::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -10px;
+  width: 10px;
+  height: 15px;
+  background: #ffffff;
+  border-bottom-right-radius: 10px;
+}
+
+.imsg-bubble.me.tail::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: -6px;
+  width: 12px;
+  height: 14px;
+  background: #007aff;
+  border-bottom-left-radius: 12px;
+}
+
+.imsg-bubble.me.tail::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: -10px;
+  width: 10px;
+  height: 15px;
+  background: #ffffff;
+  border-bottom-left-radius: 10px;
+}
+
+.bubble-time {
+  display: inline-block;
+  font-size: 10px;
+  margin-left: 7px;
+  vertical-align: bottom;
+  opacity: 0.55;
+}
+
+.imsg-bubble.me .bubble-time {
+  opacity: 0.78;
+}
+
+/* ================= COMPOSER BAR TERANG ================= */
+.msg-composer-wrap {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px 14px;
-  border-top: 1px solid #e5e5ea;
+  padding: 8px 12px 10px;
+  background: #ffffff;
 }
 
-.msg-composer input {
-  flex: 1;
-  padding: 9px 14px;
-  border-radius: 999px;
-  border: 1px solid #d1d1d6;
-  font-size: 14px;
-  outline: none;
-}
-
-.send-btn {
+.plus-circle-btn {
   width: 32px;
   height: 32px;
   border-radius: 50%;
   border: none;
-  background: #c7c7cc;
-  color: #ffffff;
-  font-size: 16px;
-  font-weight: 700;
+  background: #e9e9eb;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
   cursor: pointer;
+}
+
+.imsg-pill {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #d1d1d6;
+  border-radius: 999px;
+  padding: 4px 5px 4px 14px;
+  min-height: 36px;
+}
+
+.imsg-pill input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 15px;
+  color: #000000;
+}
+
+.imsg-pill input::placeholder {
+  color: #8e8e93;
+}
+
+.send-btn {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  border: none;
+  background: #c7c7cc;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background 0.15s ease;
 }
 
 .send-btn.ready {
@@ -1003,30 +1259,4 @@ body {
   font-size: 13.5px;
   font-weight: 500;
   cursor: pointer;
-}
-
-/* ================= DARK MODE ================= */
-body.dark-mode .msg-app,
-body.dark-mode .msg-room {
-  background: #000000;
-  color: #ffffff;
-}
-
-body.dark-mode .msg-header,
-body.dark-mode .thread-item,
-body.dark-mode .room-header,
-body.dark-mode .msg-composer {
-  border-color: #2c2c2e;
-  background: #1c1c1e;
-}
-
-body.dark-mode .imsg-bubble.them {
-  background: #2c2c2e;
-  color: #ffffff;
-}
-
-body.dark-mode .msg-composer input {
-  background: #2c2c2e;
-  border-color: #3a3a3c;
-  color: #ffffff;
 }
