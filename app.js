@@ -97,7 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
     numbers: [
       ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"],
       ["-", "/", ":", ";", "(", ")", "$", "&", "@", "\""],
-      ["#+= ", ".", ",", "?", "!", "'", "DEL"],
+      ["#+=", ".", ",", "?", "!", "'", "DEL"],
       ["ABC", "SPACE", "OK"]
     ],
     symbols: [
@@ -283,7 +283,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Pasang Keyboard iOS Sistem Terang ke Passcode, Chat, dan Search
   createUnifiedKeyboard("passKeyboard", handlePassKey);
   createUnifiedKeyboard("chatKeyboard", null);
 
@@ -309,7 +308,7 @@ document.addEventListener("DOMContentLoaded", () => {
     el.addEventListener("click", () => showToast(el.dataset.toast));
   });
 
-  // APLIKASI MESSAGES (Sistem Terang: Group Chat & Personal Chat)
+  // APLIKASI MESSAGES (Sistem Terang: Group Chat, Personal Chat, & Typing Indicator)
   const msgThreadList = document.getElementById("msgThreadList");
   const msgSearchBox = document.getElementById("msgSearchBox");
   const msgSearchInput = document.getElementById("msgSearchInput");
@@ -411,9 +410,30 @@ document.addEventListener("DOMContentLoaded", () => {
   let activeThread = null;
   let scriptIndex = 0;
   let typingTimer = null;
+  let replyTimer = null;
+  let pendingReplies = [];
   let readyToSend = false;
 
+  function flushPendingReplies() {
+    clearTimeout(replyTimer);
+    removeTypingIndicator();
+    if (activeThread && pendingReplies.length > 0) {
+      pendingReplies.forEach(r => {
+        activeThread.messages.push(r);
+        if (r.type !== "date") {
+          activeThread.preview = r.senderName ? `${r.senderName}: ${r.text}` : r.text;
+          activeThread.time = r.time;
+        }
+      });
+      pendingReplies = [];
+      renderThreads(msgSearchInput ? msgSearchInput.value.trim().toLowerCase() : "");
+    }
+  }
+
   function openThread(id) {
+    flushPendingReplies();
+    clearInterval(typingTimer);
+
     activeThread = threadsData.find(t => t.id === id);
     if (!activeThread) return;
 
@@ -432,6 +452,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("backToThreadsBtn").addEventListener("click", () => {
     clearInterval(typingTimer);
+    flushPendingReplies();
     msgRoom.classList.remove("open");
     chatKeyboard.classList.add("hidden");
   });
@@ -488,6 +509,87 @@ document.addEventListener("DOMContentLoaded", () => {
     msgBubbles.scrollTop = msgBubbles.scrollHeight;
   }
 
+  function removeTypingIndicator() {
+    const existingLabel = document.getElementById("typingSenderLabel");
+    const existingRow = document.getElementById("typingIndicatorRow");
+    if (existingLabel) existingLabel.remove();
+    if (existingRow) existingRow.remove();
+  }
+
+  function showTypingIndicator(replyMsg) {
+    removeTypingIndicator();
+    const msgs = activeThread.messages || [];
+    const lastMsg = msgs[msgs.length - 1];
+    const sameSenderAsLast = lastMsg && lastMsg.type !== "date" && lastMsg.sender === "them" &&
+      (!activeThread.isGroup || lastMsg.senderName === replyMsg.senderName);
+
+    if (activeThread.isGroup && replyMsg.senderName && !sameSenderAsLast) {
+      const nameDiv = document.createElement("div");
+      nameDiv.id = "typingSenderLabel";
+      nameDiv.className = "bubble-sender-name";
+      nameDiv.textContent = replyMsg.senderName;
+      msgBubbles.appendChild(nameDiv);
+    }
+
+    const rowDiv = document.createElement("div");
+    rowDiv.id = "typingIndicatorRow";
+    rowDiv.className = "bubble-row them block-end";
+
+    let avatarHtml = "";
+    if (activeThread.isGroup) {
+      const avSrc = resolveMemberAvatar(replyMsg);
+      avatarHtml = `<div class="bubble-avatar-slot"><img src="${avSrc}" onerror="this.src='${fallbackPfp}'" alt="${replyMsg.senderName || ''}" /></div>`;
+    }
+
+    rowDiv.innerHTML = `
+      ${avatarHtml}
+      <div class="typing-bubble" aria-label="Sedang mengetik">
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+      </div>
+    `;
+
+    msgBubbles.appendChild(rowDiv);
+    msgBubbles.scrollTop = msgBubbles.scrollHeight;
+  }
+
+  function processNextPendingReply() {
+    if (!activeThread || pendingReplies.length === 0) {
+      removeTypingIndicator();
+      triggerNextAutoType();
+      return;
+    }
+
+    const nextReply = pendingReplies[0];
+    if (nextReply.type === "date") {
+      pendingReplies.shift();
+      activeThread.messages.push(nextReply);
+      renderBubbles();
+      processNextPendingReply();
+      return;
+    }
+
+    showTypingIndicator(nextReply);
+    const typingDuration = Math.min(1850, Math.max(950, (nextReply.text || "").length * 32));
+
+    replyTimer = setTimeout(() => {
+      removeTypingIndicator();
+      const delivered = pendingReplies.shift();
+      if (!delivered || !activeThread) return;
+
+      activeThread.messages.push(delivered);
+      activeThread.preview = delivered.senderName ? `${delivered.senderName}: ${delivered.text}` : delivered.text;
+      activeThread.time = delivered.time;
+      renderBubbles();
+      renderThreads(msgSearchInput ? msgSearchInput.value.trim().toLowerCase() : "");
+
+      replyTimer = setTimeout(() => {
+        processNextPendingReply();
+      }, 280);
+    }, typingDuration);
+  }
+
   function flashVirtualKey(char) {
     const upper = char === " " ? "SPACE" : char.toUpperCase();
     const keyBtn = chatKeyboard.querySelector(`.kb-key[data-key="${upper}"]`);
@@ -536,30 +638,22 @@ document.addEventListener("DOMContentLoaded", () => {
     activeThread.preview = step.text;
     activeThread.time = step.time;
     renderBubbles();
-    renderThreads();
+    renderThreads(msgSearchInput ? msgSearchInput.value.trim().toLowerCase() : "");
 
     readyToSend = false;
     msgInputBox.value = "";
     msgSendBtn.classList.remove("ready");
     chatKeyboard.classList.add("hidden");
 
-    if (step.replies && step.replies.length > 0) {
-      setTimeout(() => {
-        step.replies.forEach(r => {
-          activeThread.messages.push(r);
-          activeThread.preview = r.senderName ? `${r.senderName}: ${r.text}` : r.text;
-          activeThread.time = r.time;
-        });
-        renderBubbles();
-        renderThreads();
+    scriptIndex++;
+    activeThread._progress = scriptIndex;
 
-        scriptIndex++;
-        activeThread._progress = scriptIndex;
-        triggerNextAutoType();
-      }, 1200);
+    if (step.replies && step.replies.length > 0) {
+      pendingReplies = [...step.replies];
+      replyTimer = setTimeout(() => {
+        processNextPendingReply();
+      }, 380);
     } else {
-      scriptIndex++;
-      activeThread._progress = scriptIndex;
       triggerNextAutoType();
     }
   });
