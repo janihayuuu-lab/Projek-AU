@@ -84,55 +84,127 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
   });
 
-  // Keyboard Virtual iOS (Sistem Terang)
-  const KB_ROWS = [
-    ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
-    ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
-    ["SHIFT", "Z", "X", "C", "V", "B", "N", "M", "DEL"],
-    ["123", "SPACE", "OK"]
-  ];
+  // ============================================================
+  // UNIFIED KEYBOARD iOS SISTEM TERANG (Sandi, Chat, & Search)
+  // ============================================================
+  const LAYOUTS = {
+    letters: [
+      ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+      ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+      ["SHIFT", "z", "x", "c", "v", "b", "n", "m", "DEL"],
+      ["123", "SPACE", "OK"]
+    ],
+    numbers: [
+      ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"],
+      ["-", "/", ":", ";", "(", ")", "$", "&", "@", "\""],
+      ["#+= ", ".", ",", "?", "!", "'", "DEL"],
+      ["ABC", "SPACE", "OK"]
+    ],
+    symbols: [
+      ["[", "]", "{", "}", "#", "%", "^", "*", "+", "="],
+      ["_", "\\", "|", "~", "<", ">", "€", "£", "¥", "•"],
+      ["123", ".", ",", "?", "!", "'", "DEL"],
+      ["ABC", "SPACE", "OK"]
+    ]
+  };
 
-  function buildKeyboard(containerId, interactive = false) {
+  function createUnifiedKeyboard(containerId, onKeyAction) {
     const container = document.getElementById(containerId);
     if (!container) return;
-    container.innerHTML = "";
-    KB_ROWS.forEach(row => {
-      const rowDiv = document.createElement("div");
-      rowDiv.className = "kb-row";
-      row.forEach(key => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "kb-key";
-        btn.dataset.key = key;
 
-        if (key === "SHIFT") {
-          btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>`;
-          btn.classList.add("special");
-        } else if (key === "DEL") {
-          btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>`;
-          btn.classList.add("special");
-        } else if (key === "123") {
-          btn.textContent = "123";
-          btn.classList.add("special");
-        } else if (key === "SPACE") {
-          btn.textContent = "space";
-          btn.classList.add("space");
-        } else if (key === "OK") {
-          btn.textContent = "return";
-          btn.classList.add("ok-key");
-        } else {
-          btn.textContent = key.toLowerCase();
-        }
+    const state = { mode: "letters", shifted: false };
 
-        if (interactive) btn.addEventListener("click", () => handlePassKey(key));
-        rowDiv.appendChild(btn);
+    function render() {
+      container.innerHTML = "";
+      const rows = LAYOUTS[state.mode];
+
+      rows.forEach((row, rowIndex) => {
+        const rowDiv = document.createElement("div");
+        rowDiv.className = "kb-row" + (rowIndex === 1 ? " mid-row" : "");
+
+        row.forEach(rawKey => {
+          const key = rawKey.trim();
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "kb-key";
+
+          if (key === "SHIFT") {
+            btn.classList.add("special");
+            if (state.shifted) btn.classList.add("shift-on");
+            btn.dataset.key = "SHIFT";
+            btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="${state.shifted ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>`;
+          } else if (key === "DEL") {
+            btn.classList.add("special");
+            btn.dataset.key = "DEL";
+            btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>`;
+          } else if (key === "123" || key === "ABC" || key === "#+=") {
+            btn.classList.add("special");
+            btn.dataset.key = key;
+            btn.textContent = key;
+          } else if (key === "SPACE") {
+            btn.classList.add("space");
+            btn.dataset.key = "SPACE";
+            btn.textContent = "space";
+          } else if (key === "OK") {
+            btn.classList.add("ok-key");
+            btn.dataset.key = "OK";
+            btn.textContent = "return";
+          } else {
+            const displayChar = (state.mode === "letters" && state.shifted) ? key.toUpperCase() : key;
+            btn.dataset.key = key.toUpperCase();
+            btn.textContent = displayChar;
+          }
+
+          btn.addEventListener("click", () => {
+            if (key === "SHIFT") {
+              state.shifted = !state.shifted;
+              render();
+              return;
+            }
+            if (key === "123") {
+              state.mode = "numbers";
+              state.shifted = false;
+              render();
+              return;
+            }
+            if (key === "#+=") {
+              state.mode = "symbols";
+              render();
+              return;
+            }
+            if (key === "ABC") {
+              state.mode = "letters";
+              state.shifted = false;
+              render();
+              return;
+            }
+
+            if (onKeyAction) {
+              const outChar = (state.mode === "letters" && key.length === 1)
+                ? (state.shifted ? key.toUpperCase() : key.toLowerCase())
+                : key;
+              onKeyAction(outChar);
+            }
+
+            if (state.mode === "letters" && state.shifted && key.length === 1) {
+              state.shifted = false;
+              render();
+            }
+          });
+
+          rowDiv.appendChild(btn);
+        });
+
+        container.appendChild(rowDiv);
       });
-      container.appendChild(rowDiv);
-    });
-  }
 
-  buildKeyboard("passKeyboard", true);
-  buildKeyboard("chatKeyboard", false);
+      const homeBar = document.createElement("div");
+      homeBar.className = "kb-home-bar";
+      container.appendChild(homeBar);
+    }
+
+    render();
+  }
 
   // Navigasi Layar & Gestur Usap
   const lockScreen = document.getElementById("lockScreen");
@@ -167,12 +239,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (controlCenter.classList.contains("open") && diffY < -50) controlCenter.classList.remove("open");
   });
 
-  document.querySelectorAll(".home-indicator").forEach(bar => {
-    bar.addEventListener("click", () => {
+  document.addEventListener("click", e => {
+    if (e.target.closest(".home-indicator") || e.target.closest(".kb-home-bar")) {
       if (lockScreen.classList.contains("active")) showScreen(passScreen);
       else if (msgApp.classList.contains("active")) showScreen(homeScreen, false);
       else if (controlCenter.classList.contains("open")) controlCenter.classList.remove("open");
-    });
+    }
   });
 
   document.getElementById("cancelPassBtn").addEventListener("click", () => {
@@ -191,9 +263,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function handlePassKey(key) {
     passError.textContent = "";
-    if (key === "DEL") passDisplay.value = passDisplay.value.slice(0, -1);
-    else if (key === "SPACE") passDisplay.value += " ";
-    else if (key === "OK") {
+    if (key === "DEL") {
+      passDisplay.value = passDisplay.value.slice(0, -1);
+    } else if (key === "SPACE") {
+      passDisplay.value += " ";
+    } else if (key === "OK") {
       if (passDisplay.value.trim().toLowerCase() === phone.password.toLowerCase()) {
         passDisplay.value = "";
         showScreen(homeScreen);
@@ -204,8 +278,14 @@ document.addEventListener("DOMContentLoaded", () => {
         void box.offsetWidth;
         box.classList.add("shake");
       }
-    } else if (key.length === 1) passDisplay.value += key.toLowerCase();
+    } else if (key.length === 1) {
+      passDisplay.value += key;
+    }
   }
+
+  // Pasang Keyboard iOS Sistem Terang ke Passcode, Chat, dan Search
+  createUnifiedKeyboard("passKeyboard", handlePassKey);
+  createUnifiedKeyboard("chatKeyboard", null);
 
   // Control Center
   statusBar.addEventListener("click", () => controlCenter.classList.toggle("open"));
@@ -231,21 +311,53 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // APLIKASI MESSAGES (Sistem Terang: Group Chat & Personal Chat)
   const msgThreadList = document.getElementById("msgThreadList");
+  const msgSearchBox = document.getElementById("msgSearchBox");
   const msgSearchInput = document.getElementById("msgSearchInput");
+  const clearSearchBtn = document.getElementById("clearSearchBtn");
+  const searchKeyboard = document.getElementById("searchKeyboard");
   const msgRoom = document.getElementById("msgRoom");
   const msgBubbles = document.getElementById("msgBubbles");
   const msgInputBox = document.getElementById("msgInputBox");
   const msgSendBtn = document.getElementById("msgSendBtn");
   const chatKeyboard = document.getElementById("chatKeyboard");
 
-  document.getElementById("openMessagesBtn").addEventListener("click", () => showScreen(msgApp, true));
-  document.getElementById("exitMsgBtn").addEventListener("click", () => showScreen(homeScreen, false));
+  function handleSearchKey(key) {
+    if (key === "DEL") {
+      msgSearchInput.value = msgSearchInput.value.slice(0, -1);
+    } else if (key === "SPACE") {
+      msgSearchInput.value += " ";
+    } else if (key === "OK") {
+      searchKeyboard.classList.add("hidden");
+      return;
+    } else if (key.length === 1) {
+      msgSearchInput.value += key;
+    }
+    clearSearchBtn.classList.toggle("hidden", !msgSearchInput.value);
+    renderThreads(msgSearchInput.value.trim().toLowerCase());
+  }
 
-  if (msgSearchInput) {
-    msgSearchInput.addEventListener("input", () => {
-      renderThreads(msgSearchInput.value.trim().toLowerCase());
+  createUnifiedKeyboard("searchKeyboard", handleSearchKey);
+
+  if (msgSearchBox) {
+    msgSearchBox.addEventListener("click", e => {
+      if (e.target === clearSearchBtn) return;
+      searchKeyboard.classList.remove("hidden");
     });
   }
+
+  if (clearSearchBtn) {
+    clearSearchBtn.addEventListener("click", () => {
+      msgSearchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      renderThreads("");
+    });
+  }
+
+  document.getElementById("openMessagesBtn").addEventListener("click", () => showScreen(msgApp, true));
+  document.getElementById("exitMsgBtn").addEventListener("click", () => {
+    searchKeyboard.classList.add("hidden");
+    showScreen(homeScreen, false);
+  });
 
   function renderThreads(filterQuery = "") {
     msgThreadList.innerHTML = "";
@@ -289,7 +401,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     document.querySelectorAll(".thread-item").forEach(item => {
-      item.addEventListener("click", () => openThread(item.dataset.id));
+      item.addEventListener("click", () => {
+        searchKeyboard.classList.add("hidden");
+        openThread(item.dataset.id);
+      });
     });
   }
 
@@ -342,12 +457,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const isFirstInBlock = !sameAsPrev;
       const isLastInBlock = !sameAsNext;
 
-      // Nama pengirim di atas pesan pertama tiap blok (khusus Group Chat)
       if (activeThread.isGroup && m.sender === "them" && isFirstInBlock && m.senderName) {
         msgBubbles.innerHTML += `<div class="bubble-sender-name">${m.senderName}</div>`;
       }
 
-      // Slot avatar kecil di samping kiri pesan terakhir tiap blok (khusus Group Chat)
       let avatarHtml = "";
       if (activeThread.isGroup && m.sender === "them") {
         if (isLastInBlock) {
