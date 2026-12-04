@@ -3,16 +3,16 @@ const AU_DATA = {
   // 1. PUSAT FOTO (Ubah foto widget, wallpaper & profil kontak di sini)
   // ==========================================
   images: {
-    lockWallpaper: "./assets/lock-wallpaper.jpg",
-    homeWallpaper: "./assets/home-wallpaper.jpg",
+    lockWallpaper: "./assets/lockscreen.jpg",
+    homeWallpaper: "./assets/homescreen.jpg",
 
     // 3 Widget Foto
-    widgetPhoto1: "./assets/widget-1.jpg", // Kotak 2x2 kiri atas
-    widgetPhoto2: "./assets/widget-2.jpg", // Persegi panjang lebar 4x2 tengah
-    widgetPhoto3: "./assets/widget-3.jpg", // Kotak 2x2 kanan bawah
+    widgetPhoto1: "./assets/widget1.jpg", // Kotak 2x2 kiri atas
+    widgetPhoto2: "./assets/widget2.jpg", // Persegi panjang lebar 4x2 tengah
+    widgetPhoto3: "./assets/widget3.jpg", // Kotak 2x2 kanan bawah
 
     // Foto Profil Kontak Messages
-    pfpGroup: "./assets/pfp-group.jpg", // Foto grup Partner in Crime
+    pfpGroup: "./assets/pfp-pic.jpg", // Foto grup Partner in Crime
     pfpMama: "./assets/pfp-mama.jpg"    // Foto kontak personal Mama
   },
 
