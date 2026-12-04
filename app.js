@@ -38,6 +38,20 @@ document.addEventListener("DOMContentLoaded", () => {
     tester.src = primaryUrl;
   }
 
+  function resolveMemberAvatar(msg) {
+    if (msg.avatar) return msg.avatar;
+    if (msg.pfp && images[msg.pfp]) return images[msg.pfp];
+    if (msg.senderName) {
+      const lower = msg.senderName.toLowerCase();
+      for (const [key, val] of Object.entries(images)) {
+        if (lower.includes(key.toLowerCase()) || key.toLowerCase().includes(lower.split(" ")[0])) {
+          return val;
+        }
+      }
+    }
+    return fallbackPfp;
+  }
+
   // Terapkan Wallpaper & 3 Widget Foto
   setBgWithFallback(document.getElementById("lockScreen"), images.lockWallpaper, fallbackLock);
   setBgWithFallback(document.getElementById("passScreen"), images.lockWallpaper, fallbackLock);
@@ -70,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
   });
 
-  // Keyboard Virtual iOS
+  // Keyboard Virtual iOS (Sistem Terang)
   const KB_ROWS = [
     ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
     ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
@@ -91,12 +105,24 @@ document.addEventListener("DOMContentLoaded", () => {
         btn.className = "kb-key";
         btn.dataset.key = key;
 
-        if (key === "SHIFT") { btn.textContent = "⇧"; btn.classList.add("special"); }
-        else if (key === "DEL") { btn.textContent = "⌫"; btn.classList.add("special"); }
-        else if (key === "123") { btn.textContent = "123"; btn.classList.add("special"); }
-        else if (key === "SPACE") { btn.textContent = "space"; btn.classList.add("space"); }
-        else if (key === "OK") { btn.textContent = "OK"; btn.classList.add("ok-key"); }
-        else { btn.textContent = key.toLowerCase(); }
+        if (key === "SHIFT") {
+          btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>`;
+          btn.classList.add("special");
+        } else if (key === "DEL") {
+          btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>`;
+          btn.classList.add("special");
+        } else if (key === "123") {
+          btn.textContent = "123";
+          btn.classList.add("special");
+        } else if (key === "SPACE") {
+          btn.textContent = "space";
+          btn.classList.add("space");
+        } else if (key === "OK") {
+          btn.textContent = "return";
+          btn.classList.add("ok-key");
+        } else {
+          btn.textContent = key.toLowerCase();
+        }
 
         if (interactive) btn.addEventListener("click", () => handlePassKey(key));
         rowDiv.appendChild(btn);
@@ -121,7 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function showScreen(target, darkStatus = false) {
     [lockScreen, passScreen, homeScreen, msgApp].forEach(s => s && s.classList.remove("active"));
     if (target) target.classList.add("active");
-    statusBar.classList.toggle("dark-text", darkStatus && !document.body.classList.contains("dark-mode"));
+    statusBar.classList.toggle("dark-text", darkStatus);
   }
 
   let startY = 0;
@@ -188,8 +214,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("brightnessOverlay").style.opacity = (100 - Number(e.target.value)) / 100;
   });
   document.getElementById("toggleDarkBtn").addEventListener("click", () => {
-    document.body.classList.toggle("dark-mode");
-    showToast("Tema tampilan diubah");
+    showToast("Menggunakan iOS Sistem Terang");
   });
 
   function showToast(msg) {
@@ -204,8 +229,9 @@ document.addEventListener("DOMContentLoaded", () => {
     el.addEventListener("click", () => showToast(el.dataset.toast));
   });
 
-  // APLIKASI MESSAGES (Grup Partner in Crime & Personal Mama)
+  // APLIKASI MESSAGES (Sistem Terang: Group Chat & Personal Chat)
   const msgThreadList = document.getElementById("msgThreadList");
+  const msgSearchInput = document.getElementById("msgSearchInput");
   const msgRoom = document.getElementById("msgRoom");
   const msgBubbles = document.getElementById("msgBubbles");
   const msgInputBox = document.getElementById("msgInputBox");
@@ -215,19 +241,42 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("openMessagesBtn").addEventListener("click", () => showScreen(msgApp, true));
   document.getElementById("exitMsgBtn").addEventListener("click", () => showScreen(homeScreen, false));
 
-  function renderThreads() {
+  if (msgSearchInput) {
+    msgSearchInput.addEventListener("input", () => {
+      renderThreads(msgSearchInput.value.trim().toLowerCase());
+    });
+  }
+
+  function renderThreads(filterQuery = "") {
     msgThreadList.innerHTML = "";
     let totalUnread = 0;
+
     threadsData.forEach(t => {
       if (t.unread > 0) totalUnread += t.unread;
+
+      if (filterQuery) {
+        const matchName = (t.name || "").toLowerCase().includes(filterQuery);
+        const matchPreview = (t.preview || "").toLowerCase().includes(filterQuery);
+        if (!matchName && !matchPreview) return;
+      }
+
       const pfpSrc = images[t.pfp] || fallbackPfp;
+      const badgeHtml = t.unread > 0
+        ? `<span class="thread-unread-pill">${t.unread}</span>`
+        : "";
+
       msgThreadList.innerHTML += `
         <div class="thread-item" data-id="${t.id}">
-          ${t.unread > 0 ? `<span class="unread-dot"></span>` : `<span style="width:10px"></span>`}
           <img src="${pfpSrc}" onerror="this.src='${fallbackPfp}'" alt="${t.name}" />
           <div class="thread-info">
-            <div class="thread-row1"><b>${t.name}</b><small>${t.time} ›</small></div>
-            <p>${t.preview}</p>
+            <div class="thread-row1">
+              <b>${t.name}</b>
+              <small>${t.time}</small>
+            </div>
+            <div class="thread-row2">
+              <p>${t.preview}</p>
+              ${badgeHtml}
+            </div>
           </div>
         </div>
       `;
@@ -254,7 +303,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!activeThread) return;
 
     activeThread.unread = 0;
-    renderThreads();
+    renderThreads(msgSearchInput ? msgSearchInput.value.trim().toLowerCase() : "");
 
     document.getElementById("roomName").textContent = activeThread.name;
     bindImageWithFallback(document.getElementById("roomPfp"), images[activeThread.pfp], fallbackPfp);
@@ -274,16 +323,55 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function renderBubbles() {
     msgBubbles.innerHTML = "";
-    (activeThread.messages || []).forEach(m => {
+    const msgs = activeThread.messages || [];
+
+    msgs.forEach((m, i) => {
       if (m.type === "date") {
         msgBubbles.innerHTML += `<div class="date-chip">${m.text}</div>`;
-      } else {
-        const senderTag = (activeThread.isGroup && m.sender === "them" && m.senderName)
-          ? `<span style="display:block;font-size:11px;font-weight:600;opacity:0.65;margin-bottom:2px;">${m.senderName}</span>`
-          : "";
-        msgBubbles.innerHTML += `<div class="imsg-bubble ${m.sender}">${senderTag}${m.text}</div>`;
+        return;
       }
+
+      const prev = msgs[i - 1];
+      const next = msgs[i + 1];
+
+      const sameAsPrev = prev && prev.type !== "date" && prev.sender === m.sender &&
+        (!activeThread.isGroup || prev.senderName === m.senderName);
+      const sameAsNext = next && next.type !== "date" && next.sender === m.sender &&
+        (!activeThread.isGroup || next.senderName === m.senderName);
+
+      const isFirstInBlock = !sameAsPrev;
+      const isLastInBlock = !sameAsNext;
+
+      // Nama pengirim di atas pesan pertama tiap blok (khusus Group Chat)
+      if (activeThread.isGroup && m.sender === "them" && isFirstInBlock && m.senderName) {
+        msgBubbles.innerHTML += `<div class="bubble-sender-name">${m.senderName}</div>`;
+      }
+
+      // Slot avatar kecil di samping kiri pesan terakhir tiap blok (khusus Group Chat)
+      let avatarHtml = "";
+      if (activeThread.isGroup && m.sender === "them") {
+        if (isLastInBlock) {
+          const avSrc = resolveMemberAvatar(m);
+          avatarHtml = `<div class="bubble-avatar-slot"><img src="${avSrc}" onerror="this.src='${fallbackPfp}'" alt="${m.senderName || ''}" /></div>`;
+        } else {
+          avatarHtml = `<div class="bubble-avatar-slot"></div>`;
+        }
+      }
+
+      const timeHtml = m.time ? `<span class="bubble-time">${m.time}</span>` : "";
+      const tailClass = isLastInBlock ? "tail" : "";
+      const blockEndClass = isLastInBlock ? "block-end" : "";
+
+      msgBubbles.innerHTML += `
+        <div class="bubble-row ${m.sender} ${blockEndClass}">
+          ${avatarHtml}
+          <div class="imsg-bubble ${m.sender} ${tailClass}">
+            ${m.text}${timeHtml}
+          </div>
+        </div>
+      `;
     });
+
     msgBubbles.scrollTop = msgBubbles.scrollHeight;
   }
 
@@ -346,7 +434,7 @@ document.addEventListener("DOMContentLoaded", () => {
       setTimeout(() => {
         step.replies.forEach(r => {
           activeThread.messages.push(r);
-          activeThread.preview = r.text;
+          activeThread.preview = r.senderName ? `${r.senderName}: ${r.text}` : r.text;
           activeThread.time = r.time;
         });
         renderBubbles();
