@@ -10,16 +10,19 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("waMessages").style.backgroundImage = `url('${images.chatWallpaper}')`;
 
   // 2. Isi Waktu, Tanggal & Notifikasi Lock Screen
-  document.getElementById("sbTime").textContent = phone.time;
+  document.getElementById("sbTime").textContent = phone.time.replace(".", ":");
   document.getElementById("lockClock").textContent = phone.time;
   document.getElementById("lockDate").textContent = phone.dateWeather;
   document.getElementById("passHint").textContent = phone.passwordHint;
 
   const lockNotifsEl = document.getElementById("lockNotifs");
   phone.notifications.forEach(n => {
+    const iconHtml = n.app === "Calendar"
+      ? `<div class="notif-icon"><small style="font-size:8px;color:#ff3b30">WED</small><span style="font-size:15px;line-height:1">28</span></div>`
+      : `<div class="notif-icon" style="background:#34c759;color:#fff">💬</div>`;
     lockNotifsEl.innerHTML += `
       <div class="notif-card">
-        <div class="notif-icon">${n.icon}</div>
+        ${iconHtml}
         <div class="notif-body">
           <div class="notif-head"><span>${n.title}</span><small>${n.time}</small></div>
           <p>${n.body}</p>
@@ -28,7 +31,25 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
   });
 
-  // 3. Bangun iOS Virtual Keyboard (Untuk Sandi & Auto-Typing WA)
+  // 3. Bangun Angka Jam Analog iOS (1 - 12)
+  const clockFace = document.getElementById("analogClockFace");
+  for (let i = 1; i <= 12; i++) {
+    const angle = (i * 30 - 90) * (Math.PI / 180);
+    const radius = 40;
+    const x = 50 + radius * Math.cos(angle);
+    const y = 50 + radius * Math.sin(angle);
+    const numEl = document.createElement("span");
+    numEl.className = "clock-num";
+    numEl.textContent = i;
+    numEl.style.left = `${x}%`;
+    numEl.style.top = `${y}%`;
+    clockFace.appendChild(numEl);
+  }
+  document.getElementById("clockHour").style.transform = "translateX(-50%) rotate(-58deg)";
+  document.getElementById("clockMin").style.transform = "translateX(-50%) rotate(54deg)";
+  document.getElementById("clockSec").style.transform = "translateX(-50%) rotate(125deg)";
+
+  // 4. Bangun iOS Virtual Keyboard
   const KB_ROWS = [
     ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
     ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
@@ -67,12 +88,13 @@ document.addEventListener("DOMContentLoaded", () => {
   buildKeyboard("passKeyboard", true);
   buildKeyboard("chatKeyboard", false);
 
-  // 4. Navigasi Lock Screen -> Sandi -> Home Screen
+  // 5. Navigasi & Gestur Sentuh / Geser (Swipe Up, Down, Left, Right)
   const lockScreen = document.getElementById("lockScreen");
   const passScreen = document.getElementById("passScreen");
   const homeScreen = document.getElementById("homeScreen");
   const waApp = document.getElementById("waApp");
   const statusBar = document.getElementById("statusBar");
+  const controlCenter = document.getElementById("controlCenter");
   const passDisplay = document.getElementById("passDisplay");
   const passError = document.getElementById("passError");
 
@@ -81,6 +103,49 @@ document.addEventListener("DOMContentLoaded", () => {
     target.classList.add("active");
     statusBar.classList.toggle("dark-text", darkStatus && !document.body.classList.contains("dark-mode"));
   }
+
+  // Gestur usap pada Lock Screen (usap ke atas -> buka sandi)
+  let touchStartY = 0;
+  let touchStartX = 0;
+
+  lockScreen.addEventListener("touchstart", e => {
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  lockScreen.addEventListener("touchend", e => {
+    const deltaY = touchStartY - e.changedTouches[0].clientY;
+    if (deltaY > 45) showScreen(passScreen);
+  });
+
+  // Gestur tarik Control Center dari atas & tutup dengan usap ke atas
+  const shell = document.getElementById("iphoneShell");
+  shell.addEventListener("touchstart", e => {
+    touchStartY = e.touches[0].clientY;
+    touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+
+  shell.addEventListener("touchend", e => {
+    const endY = e.changedTouches[0].clientY;
+    const diffY = endY - touchStartY;
+
+    // Usap dari ujung atas ke bawah (< 75px dari atas) -> buka Control Center
+    if (touchStartY < 75 && diffY > 50) {
+      controlCenter.classList.add("open");
+    }
+    // Usap ke atas saat Control Center terbuka -> tutup Control Center
+    if (controlCenter.classList.contains("open") && diffY < -50) {
+      controlCenter.classList.remove("open");
+    }
+  });
+
+  // Gestur Home Indicator (usap ke atas dari garis bawah untuk kembali ke Home)
+  document.querySelectorAll(".home-indicator").forEach(bar => {
+    bar.addEventListener("click", () => {
+      if (lockScreen.classList.contains("active")) showScreen(passScreen);
+      else if (waApp.classList.contains("active")) showScreen(homeScreen, false);
+      else if (controlCenter.classList.contains("open")) controlCenter.classList.remove("open");
+    });
+  });
 
   document.getElementById("unlockTrigger").addEventListener("click", () => showScreen(passScreen));
   document.getElementById("cancelPassBtn").addEventListener("click", () => {
@@ -119,7 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 5. Home Screen Swipe Dots & Control Center
+  // 6. Home Screen Swipe (Touch & Mouse Drag) + Page Dots
   const homePages = document.getElementById("homePages");
   const dots = document.querySelectorAll(".dot");
 
@@ -135,7 +200,31 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const controlCenter = document.getElementById("controlCenter");
+  // Dukungan geser pakai mouse di laptop/PC
+  let isMouseDown = false;
+  let startScrollLeft = 0;
+  let mouseStartX = 0;
+
+  homePages.addEventListener("mousedown", e => {
+    isMouseDown = true;
+    mouseStartX = e.pageX;
+    startScrollLeft = homePages.scrollLeft;
+  });
+
+  homePages.addEventListener("mousemove", e => {
+    if (!isMouseDown) return;
+    const walk = (e.pageX - mouseStartX) * 1.4;
+    homePages.scrollLeft = startScrollLeft - walk;
+  });
+
+  window.addEventListener("mouseup", () => {
+    if (!isMouseDown) return;
+    isMouseDown = false;
+    const targetPage = Math.round(homePages.scrollLeft / homePages.clientWidth);
+    homePages.scrollTo({ left: targetPage * homePages.clientWidth, behavior: "smooth" });
+  });
+
+  // Control Center Klik & Pengaturan
   statusBar.addEventListener("click", () => controlCenter.classList.toggle("open"));
   document.getElementById("closeCcBtn").addEventListener("click", () => controlCenter.classList.remove("open"));
 
@@ -149,7 +238,6 @@ document.addEventListener("DOMContentLoaded", () => {
     showToast("Tema tampilan diubah");
   });
 
-  // Toast untuk aplikasi pelengkap
   function showToast(msg) {
     const t = document.getElementById("iosToast");
     t.textContent = msg;
@@ -162,7 +250,7 @@ document.addEventListener("DOMContentLoaded", () => {
     el.addEventListener("click", () => showToast(el.dataset.toast));
   });
 
-  // 6. WHATSAPP & MESIN AUTO-TYPING
+  // 7. WHATSAPP & MESIN AUTO-TYPING
   const waChatList = document.getElementById("waChatList");
   const waCallList = document.getElementById("waCallList");
   const waRoom = document.getElementById("waRoom");
@@ -179,7 +267,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("dockWaBtn").addEventListener("click", openWhatsApp);
   document.getElementById("exitWaBtn").addEventListener("click", () => showScreen(homeScreen, false));
 
-  // Tab Navigasi WA
   document.querySelectorAll("#waBottomNav button[data-tab]").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#waBottomNav button").forEach(b => b.classList.remove("active"));
@@ -189,7 +276,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Render Daftar Chat & Calls
   function renderChatList() {
     waChatList.innerHTML = "";
     whatsapp.chats.forEach(c => {
@@ -320,7 +406,6 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Munculkan keyboard iOS & ketik otomatis setelah jeda 1 detik
     setTimeout(() => {
       chatKeyboard.classList.remove("hidden");
       waSendBtn.textContent = "➤";
@@ -346,7 +431,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const step = activeChat.script[scriptIndex];
     if (!step) return;
 
-    // Kirim pesan MC ke room
     activeChat.messages.push({
       sender: "me",
       text: step.text,
@@ -364,7 +448,6 @@ document.addEventListener("DOMContentLoaded", () => {
     waSendBtn.classList.remove("ready");
     chatKeyboard.classList.add("hidden");
 
-    // Simulasikan lawan bicara mengetik & membalas
     if (step.replies && step.replies.length > 0) {
       document.getElementById("roomStatus").textContent = "typing...";
       setTimeout(() => {
