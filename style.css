@@ -61,23 +61,30 @@ html, body {
   z-index: 999;
 }
 
-/* EFEK MATERIAL LIQUID GLASS iOS 26 */
+/* MATERIAL LIQUID GLASS iOS 26 (Untuk Dock, Search Pill, Notifikasi) */
 .liquid-glass {
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.24) 0%,
     rgba(255, 255, 255, 0.08) 52%,
     rgba(255, 255, 255, 0.16) 100%
   );
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
-  border-top: 1px solid rgba(255, 255, 255, 0.54);
-  border-left: 1px solid rgba(255, 255, 255, 0.36);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border-top: 1px solid rgba(255, 255, 255, 0.52);
+  border-left: 1px solid rgba(255, 255, 255, 0.34);
   border-right: 1px solid rgba(255, 255, 255, 0.14);
   border-bottom: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.22),
-    inset 0 1px 1px rgba(255, 255, 255, 0.36);
+    0 8px 24px rgba(0, 0, 0, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.glass-rim {
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.24),
+    inset 0 1px 1px rgba(255, 255, 255, 0.5);
 }
 
 /* Status Bar iOS 26 */
@@ -104,7 +111,7 @@ html, body {
 .sb-5g { font-size: 12px; font-weight: 700; }
 
 .sb-battery-pill {
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.9);
   color: #1c1c1e;
   font-size: 11px;
   font-weight: 800;
@@ -145,7 +152,7 @@ html, body {
 
 .home-indicator.dark { background: rgba(0, 0, 0, 0.78); }
 
-/* 1. LOCK SCREEN (Liquid Glass Clock Tinggi Transparan) */
+/* 1. LOCK SCREEN */
 .lock-screen {
   justify-content: space-between;
   padding: 66px 16px 24px;
@@ -172,14 +179,14 @@ html, body {
   margin-top: 6px;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.76) 0%,
+    rgba(255, 255, 255, 0.78) 0%,
     rgba(255, 255, 255, 0.28) 55%,
-    rgba(255, 255, 255, 0.54) 100%
+    rgba(255, 255, 255, 0.56) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.5);
+  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.52);
   filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.28));
 }
 
@@ -201,10 +208,9 @@ html, body {
 .notif-icon {
   width: 38px;
   height: 38px;
-  border-radius: 11px;
-  background: rgba(255, 255, 255, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  color: #fff;
+  border-radius: 10px;
+  background: #fff;
+  color: #111;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -213,10 +219,15 @@ html, body {
   flex-shrink: 0;
 }
 
+.notif-msg-icon {
+  background: linear-gradient(180deg, #5bf675 0%, #28cd41 100%);
+  color: #fff;
+}
+
 .notif-body { flex: 1; min-width: 0; }
 .notif-head { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 600; margin-bottom: 1px; }
-.notif-head small { font-size: 12px; opacity: 0.8; font-weight: 400; }
-.notif-body p { font-size: 13.5px; opacity: 0.95; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.notif-head small { font-size: 12px; opacity: 0.85; font-weight: 400; }
+.notif-body p { font-size: 13.5px; opacity: 0.96; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .lock-shortcuts {
   display: flex;
@@ -301,7 +312,7 @@ html, body {
 .kb-key.space { flex: 1; max-width: 175px; font-size: 13px; }
 .kb-key.ok-key { background: #007aff; color: #fff; font-size: 13px; padding: 0 12px; }
 
-/* 3. HOME SCREEN (TATA LETAK REFERENSI + LIQUID GLASS) */
+/* 3. HOME SCREEN (LETAK TETAP + IKON ASLI iOS BERWARNA) */
 .home-screen {
   padding-top: 52px;
   justify-content: space-between;
@@ -319,6 +330,7 @@ html, body {
   border-radius: 26px;
   overflow: hidden;
   padding: 0;
+  background: rgba(255, 255, 255, 0.18);
 }
 
 .widget-2x2 {
@@ -350,59 +362,137 @@ html, body {
 .app-icon span {
   font-size: 11px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.94);
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
   white-space: nowrap;
 }
 
-.icon-box {
+/* Kotak Ikon iOS Asli Berwarna + Kilau Liquid Glass di Tepi */
+.icon-box.ios-icon {
   position: relative;
   width: 60px;
   height: 60px;
-  border-radius: 16px;
+  border-radius: 15px;
+  background: #ffffff;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.24),
+    inset 0 1.2px 1px rgba(255, 255, 255, 0.72),
+    inset 0 -1px 1.2px rgba(0, 0, 0, 0.16);
 }
 
-/* Folder 3x3 Mini Icons */
-.folder-box {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  padding: 10px;
+.icon-box.ios-icon svg {
+  border-radius: 15px;
 }
 
-.mini-app {
+/* Warna & Detail Spesifik Setiap Aplikasi iOS */
+.cal-icon small {
+  font-size: 9px;
+  color: #ff3b30;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.cal-icon b {
+  font-size: 27px;
+  color: #1c1c1e;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.ft-icon, .phone-icon, .msg-icon {
+  background: linear-gradient(180deg, #5bf675 0%, #28cd41 100%) !important;
+}
+
+.cam-icon {
+  background: linear-gradient(180deg, #e5e5ea 0%, #aeaeb2 100%) !important;
+}
+
+.settings-icon {
+  background: linear-gradient(180deg, #d1d1d6 0%, #8e8e93 100%) !important;
+}
+
+.music-icon {
+  background: linear-gradient(180deg, #fa586a 0%, #fa243c 100%) !important;
+}
+
+.notes-icon {
+  justify-content: flex-start !important;
+  overflow: hidden;
+}
+
+.notes-top {
   width: 100%;
-  height: 100%;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.65);
+  height: 16px;
+  background: linear-gradient(180deg, #ffd60a 0%, #f5b800 100%);
+  border-bottom: 1.5px dashed #c7c7cc;
 }
 
-/* Badge Frosted Glass iOS 26 */
-.glass-badge {
+.notes-lines {
+  width: 100%;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.notes-lines span {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background: #e5e5ea;
+}
+
+.rem-icon {
+  padding: 10px 9px;
+  gap: 7px;
+}
+
+.rem-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rem-row i {
+  width: 8.5px;
+  height: 8.5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.rem-row span {
+  flex: 1;
+  height: 2px;
+  background: #d1d1d6;
+  border-radius: 2px;
+}
+
+/* Badge Merah Asli iOS */
+.ios-badge {
   position: absolute;
   top: -6px;
   right: -6px;
-  min-width: 22px;
-  height: 22px;
+  min-width: 21px;
+  height: 21px;
   padding: 0 6px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  color: #1c1c1e !important;
+  background: #ff3b30;
+  color: #ffffff !important;
   font-size: 12px !important;
   font-weight: 700;
   display: grid;
   place-items: center;
   text-shadow: none !important;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
   z-index: 5;
 }
 
-/* Pil Search */
+/* Pil Search iOS (Vektor + Teks Search) */
 .search-pill-wrap {
   display: flex;
   justify-content: center;
@@ -410,9 +500,12 @@ html, body {
 }
 
 .search-pill {
-  padding: 6px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 15px;
   border-radius: 99px;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(255, 255, 255, 0.94);
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
@@ -448,7 +541,7 @@ html, body {
 .cc-box, .cc-slider-wrap { border-radius: 24px; padding: 16px; }
 .cc-conn { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; place-items: center; }
 .cc-conn span { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 16px; font-weight: 700; background: rgba(255, 255, 255, 0.16); }
-.cc-conn .cc-pill-blue { background: rgba(255, 255, 255, 0.34); }
+.cc-conn .cc-pill-blue { background: #007aff; }
 .cc-media { display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
 .cc-media-btns { font-size: 20px; letter-spacing: 6px; }
 .cc-slider-wrap { display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
@@ -460,7 +553,7 @@ html, body {
 .msg-topbar { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; }
 .msg-topbar h2 { font-size: 18px; font-weight: 700; }
 .msg-nav-link { background: none; border: none; color: #007aff; font-size: 17px; font-weight: 500; cursor: pointer; }
-.msg-search { margin: 4px 16px 10px; padding: 8px 12px; background: rgba(142, 142, 147, 0.16); border-radius: 10px; font-size: 14px; opacity: 0.7; }
+.msg-search { margin: 4px 16px 10px; padding: 8px 12px; background: rgba(142, 142, 147, 0.16); border-radius: 10px; font-size: 14px; opacity: 0.7; display: flex; align-items: center; gap: 6px; }
 .msg-thread-list { flex: 1; overflow-y: auto; }
 .thread-item { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 0.5px solid rgba(142, 142, 147, 0.22); cursor: pointer; }
 .unread-dot { width: 10px; height: 10px; border-radius: 50%; background: #007aff; flex-shrink: 0; }
