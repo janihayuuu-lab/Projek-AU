@@ -1,27 +1,67 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const { images, phone, whatsapp } = AU_DATA;
+  const data = typeof AU_DATA !== "undefined" ? AU_DATA : {};
+  const images = data.images || {};
+  const phone = data.phone || {
+    time: "04.22",
+    dateWeather: "Thu 7, 18°",
+    password: "senja",
+    passwordHint: "Ketik sandi untuk membuka iPhone",
+    notifications: []
+  };
+  const threadsData = (data.messagesApp && data.messagesApp.threads) || (data.whatsapp && data.whatsapp.chats) || [];
 
-  // 1. Terapkan Semua Gambar dari story.js
-  document.getElementById("lockScreen").style.backgroundImage = `url('${images.lockWallpaper}')`;
-  document.getElementById("passScreen").style.backgroundImage = `url('${images.lockWallpaper}')`;
-  document.getElementById("homeScreen").style.backgroundImage = `url('${images.homeWallpaper}')`;
-  document.getElementById("widgetPhoto1").style.backgroundImage = `url('${images.widgetPhoto1}')`;
-  document.getElementById("widgetPhoto2").style.backgroundImage = `url('${images.widgetPhoto2}')`;
-  document.getElementById("waMessages").style.backgroundImage = `url('${images.chatWallpaper}')`;
+  // Cadangan otomatis jika folder assets/ belum diisi foto
+  const fallbackLock = "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80";
+  const fallbackHome = "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=800&q=80";
+  const fallbackW1 = "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80";
+  const fallbackW2 = "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80";
+  const fallbackW3 = "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=80";
+  const fallbackPfp = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80";
 
-  // 2. Isi Waktu, Tanggal & Notifikasi Lock Screen
+  function bindImageWithFallback(imgEl, primarySrc, fallbackSrc) {
+    if (!imgEl) return;
+    imgEl.onerror = () => {
+      imgEl.onerror = null;
+      imgEl.src = fallbackSrc;
+    };
+    imgEl.src = primarySrc || fallbackSrc;
+  }
+
+  function setBgWithFallback(el, primaryUrl, fallbackUrl) {
+    if (!el) return;
+    if (!primaryUrl) {
+      el.style.backgroundImage = `url('${fallbackUrl}')`;
+      return;
+    }
+    const tester = new Image();
+    tester.onload = () => { el.style.backgroundImage = `url('${primaryUrl}')`; };
+    tester.onerror = () => { el.style.backgroundImage = `url('${fallbackUrl}')`; };
+    tester.src = primaryUrl;
+  }
+
+  // Terapkan Wallpaper & 3 Widget Foto
+  setBgWithFallback(document.getElementById("lockScreen"), images.lockWallpaper, fallbackLock);
+  setBgWithFallback(document.getElementById("passScreen"), images.lockWallpaper, fallbackLock);
+  setBgWithFallback(document.getElementById("homeScreen"), images.homeWallpaper, fallbackHome);
+
+  bindImageWithFallback(document.getElementById("widgetImg1"), images.widgetPhoto1, fallbackW1);
+  bindImageWithFallback(document.getElementById("widgetImg2"), images.widgetPhoto2, fallbackW2);
+  bindImageWithFallback(document.getElementById("widgetImg3"), images.widgetPhoto3, fallbackW3);
+
+  // Isi Waktu, Tanggal & Notifikasi Lock Screen
   document.getElementById("sbTime").textContent = phone.time.replace(".", ":");
   document.getElementById("lockClock").textContent = phone.time;
   document.getElementById("lockDate").textContent = phone.dateWeather;
   document.getElementById("passHint").textContent = phone.passwordHint;
 
   const lockNotifsEl = document.getElementById("lockNotifs");
-  phone.notifications.forEach(n => {
+  lockNotifsEl.innerHTML = "";
+  (phone.notifications || []).forEach(n => {
     const iconHtml = n.app === "Calendar"
-      ? `<div class="notif-icon"><small style="font-size:8px;color:#ff3b30">WED</small><span style="font-size:15px;line-height:1">28</span></div>`
-      : `<div class="notif-icon" style="background:#34c759;color:#fff">💬</div>`;
+      ? `<div class="notif-icon"><small style="font-size:9px;color:#ff3b30;letter-spacing:0.3px">WED</small><span style="font-size:18px;font-weight:400;line-height:1">28</span></div>`
+      : `<div class="notif-icon notif-msg-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.13 1.05 4.06 2.75 5.49L4 21l4.75-2.05c1.03.27 2.12.42 3.25.42 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg></div>`;
     lockNotifsEl.innerHTML += `
-      <div class="notif-card">
+      <div class="notif-card" data-notif-app="${n.app}">
         ${iconHtml}
         <div class="notif-body">
           <div class="notif-head"><span>${n.title}</span><small>${n.time}</small></div>
@@ -31,25 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
   });
 
-  // 3. Bangun Angka Jam Analog iOS (1 - 12)
-  const clockFace = document.getElementById("analogClockFace");
-  for (let i = 1; i <= 12; i++) {
-    const angle = (i * 30 - 90) * (Math.PI / 180);
-    const radius = 40;
-    const x = 50 + radius * Math.cos(angle);
-    const y = 50 + radius * Math.sin(angle);
-    const numEl = document.createElement("span");
-    numEl.className = "clock-num";
-    numEl.textContent = i;
-    numEl.style.left = `${x}%`;
-    numEl.style.top = `${y}%`;
-    clockFace.appendChild(numEl);
-  }
-  document.getElementById("clockHour").style.transform = "translateX(-50%) rotate(-58deg)";
-  document.getElementById("clockMin").style.transform = "translateX(-50%) rotate(54deg)";
-  document.getElementById("clockSec").style.transform = "translateX(-50%) rotate(125deg)";
-
-  // 4. Bangun iOS Virtual Keyboard
+  // Bangun iOS Virtual Keyboard
   const KB_ROWS = [
     ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
     ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
@@ -59,6 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function buildKeyboard(containerId, interactive = false) {
     const container = document.getElementById(containerId);
+    if (!container) return;
     container.innerHTML = "";
     KB_ROWS.forEach(row => {
       const rowDiv = document.createElement("div");
@@ -88,66 +111,58 @@ document.addEventListener("DOMContentLoaded", () => {
   buildKeyboard("passKeyboard", true);
   buildKeyboard("chatKeyboard", false);
 
-  // 5. Navigasi & Gestur Sentuh / Geser (Swipe Up, Down, Left, Right)
+  // Navigasi & Gestur Usap
   const lockScreen = document.getElementById("lockScreen");
   const passScreen = document.getElementById("passScreen");
   const homeScreen = document.getElementById("homeScreen");
-  const waApp = document.getElementById("waApp");
+  const msgApp = document.getElementById("msgApp");
   const statusBar = document.getElementById("statusBar");
   const controlCenter = document.getElementById("controlCenter");
   const passDisplay = document.getElementById("passDisplay");
   const passError = document.getElementById("passError");
 
   function showScreen(target, darkStatus = false) {
-    [lockScreen, passScreen, homeScreen, waApp].forEach(s => s.classList.remove("active"));
-    target.classList.add("active");
+    [lockScreen, passScreen, homeScreen, msgApp].forEach(s => s && s.classList.remove("active"));
+    if (target) target.classList.add("active");
     statusBar.classList.toggle("dark-text", darkStatus && !document.body.classList.contains("dark-mode"));
   }
 
-  // Gestur usap pada Lock Screen (usap ke atas -> buka sandi)
-  let touchStartY = 0;
-  let touchStartX = 0;
+  let startY = 0;
 
+  // Gestur Usap ke Atas di Lock Screen (Sentuh & Mouse)
   lockScreen.addEventListener("touchstart", e => {
-    touchStartY = e.touches[0].clientY;
+    startY = e.touches[0].clientY;
   }, { passive: true });
 
   lockScreen.addEventListener("touchend", e => {
-    const deltaY = touchStartY - e.changedTouches[0].clientY;
-    if (deltaY > 45) showScreen(passScreen);
+    const deltaY = startY - e.changedTouches[0].clientY;
+    if (deltaY > 30) showScreen(passScreen);
   });
 
-  // Gestur tarik Control Center dari atas & tutup dengan usap ke atas
+  lockScreen.addEventListener("click", e => {
+    if (!e.target.closest(".shortcut-btn")) showScreen(passScreen);
+  });
+
+  // Gestur Tarik Control Center dari Atas
   const shell = document.getElementById("iphoneShell");
   shell.addEventListener("touchstart", e => {
-    touchStartY = e.touches[0].clientY;
-    touchStartX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
   }, { passive: true });
 
   shell.addEventListener("touchend", e => {
-    const endY = e.changedTouches[0].clientY;
-    const diffY = endY - touchStartY;
-
-    // Usap dari ujung atas ke bawah (< 75px dari atas) -> buka Control Center
-    if (touchStartY < 75 && diffY > 50) {
-      controlCenter.classList.add("open");
-    }
-    // Usap ke atas saat Control Center terbuka -> tutup Control Center
-    if (controlCenter.classList.contains("open") && diffY < -50) {
-      controlCenter.classList.remove("open");
-    }
+    const diffY = e.changedTouches[0].clientY - startY;
+    if (startY < 75 && diffY > 50) controlCenter.classList.add("open");
+    if (controlCenter.classList.contains("open") && diffY < -50) controlCenter.classList.remove("open");
   });
 
-  // Gestur Home Indicator (usap ke atas dari garis bawah untuk kembali ke Home)
   document.querySelectorAll(".home-indicator").forEach(bar => {
     bar.addEventListener("click", () => {
       if (lockScreen.classList.contains("active")) showScreen(passScreen);
-      else if (waApp.classList.contains("active")) showScreen(homeScreen, false);
+      else if (msgApp.classList.contains("active")) showScreen(homeScreen, false);
       else if (controlCenter.classList.contains("open")) controlCenter.classList.remove("open");
     });
   });
 
-  document.getElementById("unlockTrigger").addEventListener("click", () => showScreen(passScreen));
   document.getElementById("cancelPassBtn").addEventListener("click", () => {
     passDisplay.value = "";
     passError.textContent = "";
@@ -157,18 +172,15 @@ document.addEventListener("DOMContentLoaded", () => {
     passDisplay.value = "";
     showScreen(lockScreen);
   });
-
   document.getElementById("togglePassEye").addEventListener("click", () => {
     passDisplay.type = passDisplay.type === "password" ? "text" : "password";
   });
 
   function handlePassKey(key) {
     passError.textContent = "";
-    if (key === "DEL") {
-      passDisplay.value = passDisplay.value.slice(0, -1);
-    } else if (key === "SPACE") {
-      passDisplay.value += " ";
-    } else if (key === "OK") {
+    if (key === "DEL") passDisplay.value = passDisplay.value.slice(0, -1);
+    else if (key === "SPACE") passDisplay.value += " ";
+    else if (key === "OK") {
       if (passDisplay.value.trim().toLowerCase() === phone.password.toLowerCase()) {
         passDisplay.value = "";
         showScreen(homeScreen);
@@ -179,12 +191,10 @@ document.addEventListener("DOMContentLoaded", () => {
         void box.offsetWidth;
         box.classList.add("shake");
       }
-    } else if (key.length === 1) {
-      passDisplay.value += key.toLowerCase();
-    }
+    } else if (key.length === 1) passDisplay.value += key.toLowerCase();
   }
 
-  // 6. Home Screen Swipe (Touch & Mouse Drag) + Page Dots
+  // Home Screen Swipe + Page Dots
   const homePages = document.getElementById("homePages");
   const dots = document.querySelectorAll(".dot");
 
@@ -200,39 +210,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Dukungan geser pakai mouse di laptop/PC
-  let isMouseDown = false;
-  let startScrollLeft = 0;
-  let mouseStartX = 0;
-
-  homePages.addEventListener("mousedown", e => {
-    isMouseDown = true;
-    mouseStartX = e.pageX;
-    startScrollLeft = homePages.scrollLeft;
-  });
-
-  homePages.addEventListener("mousemove", e => {
-    if (!isMouseDown) return;
-    const walk = (e.pageX - mouseStartX) * 1.4;
-    homePages.scrollLeft = startScrollLeft - walk;
-  });
-
-  window.addEventListener("mouseup", () => {
-    if (!isMouseDown) return;
-    isMouseDown = false;
-    const targetPage = Math.round(homePages.scrollLeft / homePages.clientWidth);
-    homePages.scrollTo({ left: targetPage * homePages.clientWidth, behavior: "smooth" });
-  });
-
-  // Control Center Klik & Pengaturan
+  // Control Center
   statusBar.addEventListener("click", () => controlCenter.classList.toggle("open"));
   document.getElementById("closeCcBtn").addEventListener("click", () => controlCenter.classList.remove("open"));
-
   document.getElementById("brightnessSlider").addEventListener("input", e => {
-    const val = Number(e.target.value);
-    document.getElementById("brightnessOverlay").style.opacity = (100 - val) / 100;
+    document.getElementById("brightnessOverlay").style.opacity = (100 - Number(e.target.value)) / 100;
   });
-
   document.getElementById("toggleDarkBtn").addEventListener("click", () => {
     document.body.classList.toggle("dark-mode");
     showToast("Tema tampilan diubah");
@@ -250,138 +233,88 @@ document.addEventListener("DOMContentLoaded", () => {
     el.addEventListener("click", () => showToast(el.dataset.toast));
   });
 
-  // 7. WHATSAPP & MESIN AUTO-TYPING
-  const waChatList = document.getElementById("waChatList");
-  const waCallList = document.getElementById("waCallList");
-  const waRoom = document.getElementById("waRoom");
-  const waMessages = document.getElementById("waMessages");
-  const waInputBox = document.getElementById("waInputBox");
-  const waSendBtn = document.getElementById("waSendBtn");
+  // APLIKASI MESSAGES (iMessage + Auto-Typing)
+  const msgThreadList = document.getElementById("msgThreadList");
+  const msgRoom = document.getElementById("msgRoom");
+  const msgBubbles = document.getElementById("msgBubbles");
+  const msgInputBox = document.getElementById("msgInputBox");
+  const msgSendBtn = document.getElementById("msgSendBtn");
   const chatKeyboard = document.getElementById("chatKeyboard");
 
-  function openWhatsApp() {
-    showScreen(waApp, true);
-  }
-
-  document.getElementById("openWhatsAppBtn").addEventListener("click", openWhatsApp);
-  document.getElementById("dockWaBtn").addEventListener("click", openWhatsApp);
-  document.getElementById("exitWaBtn").addEventListener("click", () => showScreen(homeScreen, false));
-
-  document.querySelectorAll("#waBottomNav button[data-tab]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#waBottomNav button").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      document.querySelectorAll(".wa-view").forEach(v => v.classList.remove("active"));
-      document.getElementById(btn.dataset.tab).classList.add("active");
-    });
+  document.getElementById("openMessagesBtn").addEventListener("click", () => {
+    showScreen(msgApp, true);
+  });
+  document.getElementById("exitMsgBtn").addEventListener("click", () => {
+    showScreen(homeScreen, false);
   });
 
-  function renderChatList() {
-    waChatList.innerHTML = "";
-    whatsapp.chats.forEach(c => {
-      const pfpSrc = images[c.pfp] || "";
-      waChatList.innerHTML += `
-        <div class="chat-item" data-id="${c.id}">
-          <img src="${pfpSrc}" alt="${c.name}" />
-          <div class="chat-info">
-            <div class="chat-row1"><b>${c.name}</b><small>${c.time}</small></div>
-            <div class="chat-row2">
-              <p>${c.preview}</p>
-              ${c.unread > 0 ? `<span class="unread-pill">${c.unread}</span>` : ""}
-            </div>
+  function renderThreads() {
+    msgThreadList.innerHTML = "";
+    let totalUnread = 0;
+    threadsData.forEach(t => {
+      if (t.unread > 0) totalUnread += t.unread;
+      const pfpSrc = images[t.pfp] || fallbackPfp;
+      msgThreadList.innerHTML += `
+        <div class="thread-item" data-id="${t.id}">
+          ${t.unread > 0 ? `<span class="unread-dot"></span>` : `<span style="width:10px"></span>`}
+          <img src="${pfpSrc}" onerror="this.src='${fallbackPfp}'" alt="${t.name}" />
+          <div class="thread-info">
+            <div class="thread-row1"><b>${t.name}</b><small>${t.time} ›</small></div>
+            <p>${t.preview}</p>
           </div>
         </div>
       `;
     });
 
-    document.querySelectorAll(".chat-item").forEach(item => {
-      item.addEventListener("click", () => openChatRoom(item.dataset.id));
+    const dockBadge = document.getElementById("msgDockBadge");
+    if (dockBadge) {
+      dockBadge.textContent = totalUnread;
+      dockBadge.style.display = totalUnread > 0 ? "block" : "none";
+    }
+
+    document.querySelectorAll(".thread-item").forEach(item => {
+      item.addEventListener("click", () => openThread(item.dataset.id));
     });
   }
 
-  whatsapp.calls.forEach(call => {
-    waCallList.innerHTML += `
-      <div class="call-item">
-        <div class="call-avatar">👤</div>
-        <div class="chat-info">
-          <b style="color:${call.missed ? "#ef4444" : "inherit"}">${call.name}</b>
-          <p style="font-size:12px;opacity:0.75">${call.missed ? "↙" : "↗"} ${call.time}</p>
-          ${call.note ? `<small style="opacity:0.65">${call.note}</small>` : ""}
-        </div>
-        <span>📞</span>
-      </div>
-    `;
-  });
-
-  let activeChat = null;
+  let activeThread = null;
   let scriptIndex = 0;
   let typingTimer = null;
   let readyToSend = false;
 
-  function openChatRoom(chatId) {
-    activeChat = whatsapp.chats.find(c => c.id === chatId);
-    if (!activeChat) return;
+  function openThread(id) {
+    activeThread = threadsData.find(t => t.id === id);
+    if (!activeThread) return;
 
-    activeChat.unread = 0;
-    renderChatList();
+    activeThread.unread = 0;
+    renderThreads();
 
-    document.getElementById("roomName").textContent = activeChat.name;
-    document.getElementById("roomStatus").textContent = activeChat.status;
-    document.getElementById("roomPfp").src = images[activeChat.pfp] || "";
+    document.getElementById("roomName").textContent = activeThread.name;
+    bindImageWithFallback(document.getElementById("roomPfp"), images[activeThread.pfp], fallbackPfp);
 
-    renderMessages();
-    waRoom.classList.add("open");
+    renderBubbles();
+    msgRoom.classList.add("open");
 
-    scriptIndex = activeChat._progress || 0;
-    triggerNextStep();
+    scriptIndex = activeThread._progress || 0;
+    triggerNextAutoType();
   }
 
-  document.getElementById("backToChatsBtn").addEventListener("click", () => {
+  document.getElementById("backToThreadsBtn").addEventListener("click", () => {
     clearInterval(typingTimer);
-    waRoom.classList.remove("open");
+    msgRoom.classList.remove("open");
     chatKeyboard.classList.add("hidden");
   });
 
-  function renderMessages() {
-    waMessages.innerHTML = "";
-    activeChat.messages.forEach(m => {
+  function renderBubbles() {
+    msgBubbles.innerHTML = "";
+    (activeThread.messages || []).forEach(m => {
       if (m.type === "date") {
-        waMessages.innerHTML += `<div class="date-chip">${m.text}</div>`;
-        return;
+        msgBubbles.innerHTML += `<div class="date-chip">${m.text}</div>`;
+      } else {
+        msgBubbles.innerHTML += `<div class="imsg-bubble ${m.sender}">${m.text}</div>`;
       }
-      if (m.type === "call") {
-        waMessages.innerHTML += `
-          <div class="msg-row them">
-            <div class="bubble call-card">
-              <span>📞</span>
-              <div><b>${m.label}</b><br><small>${m.sub} • ${m.time}</small></div>
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      const isMe = m.sender === "me";
-      const showGroupAvatar = !isMe && activeChat.type === "group";
-      const avatarHtml = showGroupAvatar
-        ? (m.pfp && images[m.pfp]
-            ? `<img class="msg-mini-pfp" src="${images[m.pfp]}" alt="" />`
-            : `<div class="msg-mini-pfp">${(m.senderName || "?")[0]}</div>`)
-        : "";
-
-      waMessages.innerHTML += `
-        <div class="msg-row ${isMe ? "me" : "them"}">
-          ${avatarHtml}
-          <div class="bubble">
-            ${showGroupAvatar && m.senderName ? `<span class="sender-label" style="color:${m.senderColor || "#25d366"}">${m.senderName}</span>` : ""}
-            <span>${m.text}</span>
-            <span class="msg-time">${m.time} ${isMe ? "✓✓" : ""}</span>
-            ${m.reaction ? `<span class="msg-reaction">${m.reaction}</span>` : ""}
-          </div>
-        </div>
-      `;
     });
-    waMessages.scrollTop = waMessages.scrollHeight;
+    msgBubbles.scrollTop = msgBubbles.scrollHeight;
   }
 
   function flashVirtualKey(char) {
@@ -393,14 +326,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function triggerNextStep() {
+  function triggerNextAutoType() {
     clearInterval(typingTimer);
     readyToSend = false;
-    waInputBox.value = "";
-    waSendBtn.textContent = "🎤";
-    waSendBtn.classList.remove("ready");
+    msgInputBox.value = "";
+    msgSendBtn.classList.remove("ready");
 
-    const step = activeChat.script[scriptIndex];
+    const step = (activeThread.script || [])[scriptIndex];
     if (!step) {
       chatKeyboard.classList.add("hidden");
       return;
@@ -408,68 +340,58 @@ document.addEventListener("DOMContentLoaded", () => {
 
     setTimeout(() => {
       chatKeyboard.classList.remove("hidden");
-      waSendBtn.textContent = "➤";
-      let charIdx = 0;
-
+      let idx = 0;
       typingTimer = setInterval(() => {
-        if (charIdx < step.text.length) {
-          const ch = step.text[charIdx];
-          waInputBox.value += ch;
+        if (idx < step.text.length) {
+          const ch = step.text[idx];
+          msgInputBox.value += ch;
           flashVirtualKey(ch);
-          charIdx++;
+          idx++;
         } else {
           clearInterval(typingTimer);
           readyToSend = true;
-          waSendBtn.classList.add("ready");
+          msgSendBtn.classList.add("ready");
         }
       }, 65);
-    }, 900);
+    }, 800);
   }
 
-  waSendBtn.addEventListener("click", () => {
-    if (!readyToSend || !activeChat) return;
-    const step = activeChat.script[scriptIndex];
+  msgSendBtn.addEventListener("click", () => {
+    if (!readyToSend || !activeThread) return;
+    const step = activeThread.script[scriptIndex];
     if (!step) return;
 
-    activeChat.messages.push({
-      sender: "me",
-      text: step.text,
-      time: step.time,
-      read: true
-    });
-    activeChat.preview = step.text;
-    activeChat.time = step.time;
-    renderMessages();
-    renderChatList();
+    activeThread.messages.push({ sender: "me", text: step.text, time: step.time });
+    activeThread.preview = step.text;
+    activeThread.time = step.time;
+    renderBubbles();
+    renderThreads();
 
     readyToSend = false;
-    waInputBox.value = "";
-    waSendBtn.textContent = "🎤";
-    waSendBtn.classList.remove("ready");
+    msgInputBox.value = "";
+    msgSendBtn.classList.remove("ready");
     chatKeyboard.classList.add("hidden");
 
     if (step.replies && step.replies.length > 0) {
-      document.getElementById("roomStatus").textContent = "typing...";
       setTimeout(() => {
-        step.replies.forEach(rep => {
-          activeChat.messages.push(rep);
-          activeChat.preview = rep.text;
-          activeChat.time = rep.time;
+        step.replies.forEach(r => {
+          activeThread.messages.push(r);
+          activeThread.preview = r.text;
+          activeThread.time = r.time;
         });
-        document.getElementById("roomStatus").textContent = activeChat.status;
-        renderMessages();
-        renderChatList();
+        renderBubbles();
+        renderThreads();
 
         scriptIndex++;
-        activeChat._progress = scriptIndex;
-        triggerNextStep();
-      }, 1400);
+        activeThread._progress = scriptIndex;
+        triggerNextAutoType();
+      }, 1200);
     } else {
       scriptIndex++;
-      activeChat._progress = scriptIndex;
-      triggerNextStep();
+      activeThread._progress = scriptIndex;
+      triggerNextAutoType();
     }
   });
 
-  renderChatList();
+  renderThreads();
 });
