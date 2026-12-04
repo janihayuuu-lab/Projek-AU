@@ -1,362 +1,93 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const data = typeof AU_DATA !== "undefined" ? AU_DATA : {};
-  const images = data.images || {};
-  const phone = data.phone || {
+const AU_DATA = {
+  // ==========================================
+  // 1. PUSAT FOTO (Ubah 3 foto widget & wallpaper di sini)
+  // ==========================================
+  images: {
+    lockWallpaper: "./assets/lock-wallpaper.jpg",
+    homeWallpaper: "./assets/home-wallpaper.jpg",
+
+    // 3 Widget Foto (Tata letak tetap dipertahankan):
+    widgetPhoto1: "./assets/widget-1.jpg", // Kotak 2x2 kiri atas
+    widgetPhoto2: "./assets/widget-2.jpg", // Persegi panjang lebar 4x2 tengah
+    widgetPhoto3: "./assets/widget-3.jpg", // Kotak 2x2 kanan bawah
+
+    // Foto Profil Kontak Messages
+    pfpUjang: "./assets/pfp-ujang.jpg",
+    pfpMamskist: "./assets/pfp-mamskist.jpg"
+  },
+
+  // ==========================================
+  // 2. PENGATURAN LOCK SCREEN & SANDI
+  // ==========================================
+  phone: {
     time: "04.22",
     dateWeather: "Thu 7, 18°",
     password: "senja",
     passwordHint: "Ketik sandi untuk membuka iPhone",
-    notifications: []
-  };
-  const threadsData = (data.messagesApp && data.messagesApp.threads) || [];
-
-  // Cadangan foto otomatis sebelum kamu unggah fotomu sendiri
-  const fallbackLock = "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80";
-  const fallbackHome = "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=800&q=80";
-  const fallbackW1 = "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80";
-  const fallbackW2 = "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80";
-  const fallbackW3 = "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=80";
-  const fallbackPfp = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80";
-
-  function bindImageWithFallback(imgEl, primarySrc, fallbackSrc) {
-    if (!imgEl) return;
-    imgEl.onerror = () => {
-      imgEl.onerror = null;
-      imgEl.src = fallbackSrc;
-    };
-    imgEl.src = primarySrc || fallbackSrc;
-  }
-
-  function setBgWithFallback(el, primaryUrl, fallbackUrl) {
-    if (!el) return;
-    if (!primaryUrl) {
-      el.style.backgroundImage = `url('${fallbackUrl}')`;
-      return;
-    }
-    const tester = new Image();
-    tester.onload = () => { el.style.backgroundImage = `url('${primaryUrl}')`; };
-    tester.onerror = () => { el.style.backgroundImage = `url('${fallbackUrl}')`; };
-    tester.src = primaryUrl;
-  }
-
-  // Terapkan Wallpaper & 3 Widget Foto
-  setBgWithFallback(document.getElementById("lockScreen"), images.lockWallpaper, fallbackLock);
-  setBgWithFallback(document.getElementById("passScreen"), images.lockWallpaper, fallbackLock);
-  setBgWithFallback(document.getElementById("homeScreen"), images.homeWallpaper, fallbackHome);
-
-  bindImageWithFallback(document.getElementById("widgetImg1"), images.widgetPhoto1, fallbackW1);
-  bindImageWithFallback(document.getElementById("widgetImg2"), images.widgetPhoto2, fallbackW2);
-  bindImageWithFallback(document.getElementById("widgetImg3"), images.widgetPhoto3, fallbackW3);
-
-  // Waktu, Tanggal & Notifikasi Lock Screen
-  document.getElementById("sbTime").textContent = phone.time.replace(".", ":");
-  document.getElementById("lockClock").textContent = phone.time;
-  document.getElementById("lockDate").textContent = phone.dateWeather;
-  document.getElementById("passHint").textContent = phone.passwordHint;
-
-  const lockNotifsEl = document.getElementById("lockNotifs");
-  lockNotifsEl.innerHTML = "";
-  (phone.notifications || []).forEach(n => {
-    const iconHtml = n.app === "Calendar"
-      ? `<div class="notif-icon"><small style="font-size:8px;letter-spacing:0.3px">WED</small><span style="font-size:17px;font-weight:500;line-height:1">28</span></div>`
-      : `<div class="notif-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.13 1.05 4.06 2.75 5.49L4 21l4.75-2.05c1.03.27 2.12.42 3.25.42 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg></div>`;
-    lockNotifsEl.innerHTML += `
-      <div class="notif-card liquid-glass" data-notif-app="${n.app}">
-        ${iconHtml}
-        <div class="notif-body">
-          <div class="notif-head"><span>${n.title}</span><small>${n.time}</small></div>
-          <p>${n.body}</p>
-        </div>
-      </div>
-    `;
-  });
-
-  // Keyboard Virtual iOS
-  const KB_ROWS = [
-    ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
-    ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
-    ["SHIFT", "Z", "X", "C", "V", "B", "N", "M", "DEL"],
-    ["123", "SPACE", "OK"]
-  ];
-
-  function buildKeyboard(containerId, interactive = false) {
-    const container = document.getElementById(containerId);
-    if (!container) return;
-    container.innerHTML = "";
-    KB_ROWS.forEach(row => {
-      const rowDiv = document.createElement("div");
-      rowDiv.className = "kb-row";
-      row.forEach(key => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "kb-key";
-        btn.dataset.key = key;
-
-        if (key === "SHIFT") { btn.textContent = "⇧"; btn.classList.add("special"); }
-        else if (key === "DEL") { btn.textContent = "⌫"; btn.classList.add("special"); }
-        else if (key === "123") { btn.textContent = "123"; btn.classList.add("special"); }
-        else if (key === "SPACE") { btn.textContent = "space"; btn.classList.add("space"); }
-        else if (key === "OK") { btn.textContent = "OK"; btn.classList.add("ok-key"); }
-        else { btn.textContent = key.toLowerCase(); }
-
-        if (interactive) btn.addEventListener("click", () => handlePassKey(key));
-        rowDiv.appendChild(btn);
-      });
-      container.appendChild(rowDiv);
-    });
-  }
-
-  buildKeyboard("passKeyboard", true);
-  buildKeyboard("chatKeyboard", false);
-
-  // Navigasi Layar & Gestur Usap
-  const lockScreen = document.getElementById("lockScreen");
-  const passScreen = document.getElementById("passScreen");
-  const homeScreen = document.getElementById("homeScreen");
-  const msgApp = document.getElementById("msgApp");
-  const statusBar = document.getElementById("statusBar");
-  const controlCenter = document.getElementById("controlCenter");
-  const passDisplay = document.getElementById("passDisplay");
-  const passError = document.getElementById("passError");
-
-  function showScreen(target, darkStatus = false) {
-    [lockScreen, passScreen, homeScreen, msgApp].forEach(s => s && s.classList.remove("active"));
-    if (target) target.classList.add("active");
-    statusBar.classList.toggle("dark-text", darkStatus && !document.body.classList.contains("dark-mode"));
-  }
-
-  let startY = 0;
-  lockScreen.addEventListener("touchstart", e => { startY = e.touches[0].clientY; }, { passive: true });
-  lockScreen.addEventListener("touchend", e => {
-    if (startY - e.changedTouches[0].clientY > 30) showScreen(passScreen);
-  });
-  lockScreen.addEventListener("click", e => {
-    if (!e.target.closest(".shortcut-btn")) showScreen(passScreen);
-  });
-
-  const shell = document.getElementById("iphoneShell");
-  shell.addEventListener("touchstart", e => { startY = e.touches[0].clientY; }, { passive: true });
-  shell.addEventListener("touchend", e => {
-    const diffY = e.changedTouches[0].clientY - startY;
-    if (startY < 75 && diffY > 50) controlCenter.classList.add("open");
-    if (controlCenter.classList.contains("open") && diffY < -50) controlCenter.classList.remove("open");
-  });
-
-  document.querySelectorAll(".home-indicator").forEach(bar => {
-    bar.addEventListener("click", () => {
-      if (lockScreen.classList.contains("active")) showScreen(passScreen);
-      else if (msgApp.classList.contains("active")) showScreen(homeScreen, false);
-      else if (controlCenter.classList.contains("open")) controlCenter.classList.remove("open");
-    });
-  });
-
-  document.getElementById("cancelPassBtn").addEventListener("click", () => {
-    passDisplay.value = "";
-    passError.textContent = "";
-    showScreen(lockScreen);
-  });
-  document.getElementById("lockAgainBtn").addEventListener("click", () => {
-    passDisplay.value = "";
-    controlCenter.classList.remove("open");
-    showScreen(lockScreen);
-  });
-  document.getElementById("togglePassEye").addEventListener("click", () => {
-    passDisplay.type = passDisplay.type === "password" ? "text" : "password";
-  });
-
-  function handlePassKey(key) {
-    passError.textContent = "";
-    if (key === "DEL") passDisplay.value = passDisplay.value.slice(0, -1);
-    else if (key === "SPACE") passDisplay.value += " ";
-    else if (key === "OK") {
-      if (passDisplay.value.trim().toLowerCase() === phone.password.toLowerCase()) {
-        passDisplay.value = "";
-        showScreen(homeScreen);
-      } else {
-        passError.textContent = "Kata sandi salah. Coba lagi.";
-        const box = document.getElementById("passInputBox");
-        box.classList.remove("shake");
-        void box.offsetWidth;
-        box.classList.add("shake");
+    notifications: [
+      {
+        app: "Calendar",
+        title: "Calendar",
+        body: "06.10 - Sarapan di Roti Gempol",
+        time: "now"
+      },
+      {
+        app: "Messages",
+        title: "Messages",
+        body: "Ujang Kedu💙: Jeo: Awas kalau nanti pagi ...",
+        time: "now"
       }
-    } else if (key.length === 1) passDisplay.value += key.toLowerCase();
+    ]
+  },
+
+  // ==========================================
+  // 3. DATA MESSAGES (Klik ikon Messages hijau di Dock)
+  // ==========================================
+  messagesApp: {
+    threads: [
+      {
+        id: "ujang",
+        name: "Ujang Kedu💙",
+        pfp: "pfpUjang",
+        time: "04:22",
+        unread: 1,
+        preview: "Jeo: Awas kalau nanti pagi telat lagi",
+        messages: [
+          { type: "date", text: "Today 04:20" },
+          { sender: "them", text: "Jeo udah bangun belum?", time: "04:20" },
+          { sender: "them", text: "Awas kalau nanti pagi telat lagi ke Roti Gempol", time: "04:22" }
+        ],
+        script: [
+          {
+            text: "Udah bangun kok, ini baru siap-siap jalan",
+            time: "04:23",
+            replies: [
+              { sender: "them", text: "Bagus, yang lain udah pada nunggu di depan.", time: "04:23" }
+            ]
+          },
+          {
+            text: "Oke 10 menit lagi sampai",
+            time: "04:24",
+            replies: [
+              { sender: "them", text: "Hati-hati di jalan.", time: "04:24" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "mamskist",
+        name: "Mamskist",
+        pfp: "pfpMamskist",
+        time: "Yesterday",
+        unread: 0,
+        preview: "Jangan lupa bawa kunci cadangan ya",
+        messages: [
+          { type: "date", text: "Yesterday 21:15" },
+          { sender: "them", text: "Jangan lupa bawa kunci cadangan ya", time: "21:15" },
+          { sender: "me", text: "Siap, udah dimasukin tas", time: "21:17" }
+        ],
+        script: []
+      }
+    ]
   }
-
-  // Control Center
-  statusBar.addEventListener("click", () => controlCenter.classList.toggle("open"));
-  document.getElementById("closeCcBtn").addEventListener("click", () => controlCenter.classList.remove("open"));
-  document.getElementById("brightnessSlider").addEventListener("input", e => {
-    document.getElementById("brightnessOverlay").style.opacity = (100 - Number(e.target.value)) / 100;
-  });
-  document.getElementById("toggleDarkBtn").addEventListener("click", () => {
-    document.body.classList.toggle("dark-mode");
-    showToast("Tema tampilan diubah");
-  });
-
-  function showToast(msg) {
-    const t = document.getElementById("iosToast");
-    t.textContent = msg;
-    t.classList.add("show");
-    clearTimeout(t._timer);
-    t._timer = setTimeout(() => t.classList.remove("show"), 2200);
-  }
-
-  document.querySelectorAll("[data-toast]").forEach(el => {
-    el.addEventListener("click", () => showToast(el.dataset.toast));
-  });
-
-  // APLIKASI MESSAGES (iMessage + Auto-Typing)
-  const msgThreadList = document.getElementById("msgThreadList");
-  const msgRoom = document.getElementById("msgRoom");
-  const msgBubbles = document.getElementById("msgBubbles");
-  const msgInputBox = document.getElementById("msgInputBox");
-  const msgSendBtn = document.getElementById("msgSendBtn");
-  const chatKeyboard = document.getElementById("chatKeyboard");
-
-  document.getElementById("openMessagesBtn").addEventListener("click", () => showScreen(msgApp, true));
-  document.getElementById("exitMsgBtn").addEventListener("click", () => showScreen(homeScreen, false));
-
-  function renderThreads() {
-    msgThreadList.innerHTML = "";
-    let totalUnread = 0;
-    threadsData.forEach(t => {
-      if (t.unread > 0) totalUnread += t.unread;
-      const pfpSrc = images[t.pfp] || fallbackPfp;
-      msgThreadList.innerHTML += `
-        <div class="thread-item" data-id="${t.id}">
-          ${t.unread > 0 ? `<span class="unread-dot"></span>` : `<span style="width:10px"></span>`}
-          <img src="${pfpSrc}" onerror="this.src='${fallbackPfp}'" alt="${t.name}" />
-          <div class="thread-info">
-            <div class="thread-row1"><b>${t.name}</b><small>${t.time} ›</small></div>
-            <p>${t.preview}</p>
-          </div>
-        </div>
-      `;
-    });
-
-    const msgBadge = document.getElementById("msgBadge");
-    if (msgBadge) {
-      msgBadge.textContent = totalUnread;
-      msgBadge.style.display = totalUnread > 0 ? "grid" : "none";
-    }
-
-    document.querySelectorAll(".thread-item").forEach(item => {
-      item.addEventListener("click", () => openThread(item.dataset.id));
-    });
-  }
-
-  let activeThread = null;
-  let scriptIndex = 0;
-  let typingTimer = null;
-  let readyToSend = false;
-
-  function openThread(id) {
-    activeThread = threadsData.find(t => t.id === id);
-    if (!activeThread) return;
-
-    activeThread.unread = 0;
-    renderThreads();
-
-    document.getElementById("roomName").textContent = activeThread.name;
-    bindImageWithFallback(document.getElementById("roomPfp"), images[activeThread.pfp], fallbackPfp);
-
-    renderBubbles();
-    msgRoom.classList.add("open");
-
-    scriptIndex = activeThread._progress || 0;
-    triggerNextAutoType();
-  }
-
-  document.getElementById("backToThreadsBtn").addEventListener("click", () => {
-    clearInterval(typingTimer);
-    msgRoom.classList.remove("open");
-    chatKeyboard.classList.add("hidden");
-  });
-
-  function renderBubbles() {
-    msgBubbles.innerHTML = "";
-    (activeThread.messages || []).forEach(m => {
-      if (m.type === "date") msgBubbles.innerHTML += `<div class="date-chip">${m.text}</div>`;
-      else msgBubbles.innerHTML += `<div class="imsg-bubble ${m.sender}">${m.text}</div>`;
-    });
-    msgBubbles.scrollTop = msgBubbles.scrollHeight;
-  }
-
-  function flashVirtualKey(char) {
-    const upper = char === " " ? "SPACE" : char.toUpperCase();
-    const keyBtn = chatKeyboard.querySelector(`.kb-key[data-key="${upper}"]`);
-    if (keyBtn) {
-      keyBtn.classList.add("active-key");
-      setTimeout(() => keyBtn.classList.remove("active-key"), 110);
-    }
-  }
-
-  function triggerNextAutoType() {
-    clearInterval(typingTimer);
-    readyToSend = false;
-    msgInputBox.value = "";
-    msgSendBtn.classList.remove("ready");
-
-    const step = (activeThread.script || [])[scriptIndex];
-    if (!step) {
-      chatKeyboard.classList.add("hidden");
-      return;
-    }
-
-    setTimeout(() => {
-      chatKeyboard.classList.remove("hidden");
-      let idx = 0;
-      typingTimer = setInterval(() => {
-        if (idx < step.text.length) {
-          const ch = step.text[idx];
-          msgInputBox.value += ch;
-          flashVirtualKey(ch);
-          idx++;
-        } else {
-          clearInterval(typingTimer);
-          readyToSend = true;
-          msgSendBtn.classList.add("ready");
-        }
-      }, 65);
-    }, 800);
-  }
-
-  msgSendBtn.addEventListener("click", () => {
-    if (!readyToSend || !activeThread) return;
-    const step = activeThread.script[scriptIndex];
-    if (!step) return;
-
-    activeThread.messages.push({ sender: "me", text: step.text, time: step.time });
-    activeThread.preview = step.text;
-    activeThread.time = step.time;
-    renderBubbles();
-    renderThreads();
-
-    readyToSend = false;
-    msgInputBox.value = "";
-    msgSendBtn.classList.remove("ready");
-    chatKeyboard.classList.add("hidden");
-
-    if (step.replies && step.replies.length > 0) {
-      setTimeout(() => {
-        step.replies.forEach(r => {
-          activeThread.messages.push(r);
-          activeThread.preview = r.text;
-          activeThread.time = r.time;
-        });
-        renderBubbles();
-        renderThreads();
-
-        scriptIndex++;
-        activeThread._progress = scriptIndex;
-        triggerNextAutoType();
-      }, 1200);
-    } else {
-      scriptIndex++;
-      activeThread._progress = scriptIndex;
-      triggerNextAutoType();
-    }
-  });
-
-  renderThreads();
-});
+};
