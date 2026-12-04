@@ -10,10 +10,9 @@
   <div class="iphone-shell" id="iphoneShell">
     <div class="brightness-overlay" id="brightnessOverlay"></div>
 
-    <!-- Status Bar iOS + Dynamic Island -->
+    <!-- Status Bar iOS 26 (Jam, Sinyal, 5G, Baterai Pil) -->
     <header class="ios-statusbar" id="statusBar">
       <span class="sb-time" id="sbTime">04:22</span>
-      <div class="dynamic-island" id="dynamicIsland"></div>
       <div class="sb-right">
         <svg class="sb-icon" viewBox="0 0 18 12">
           <rect x="1" y="8.5" width="2.6" height="3.5" rx="0.8"/>
@@ -22,11 +21,11 @@
           <rect x="13.6" y="1.2" width="2.6" height="10.8" rx="0.8"/>
         </svg>
         <span class="sb-5g">5G</span>
-        <div class="sb-battery"><div class="sb-battery-fill"></div></div>
+        <div class="sb-battery-pill">82</div>
       </div>
     </header>
 
-    <!-- 1. LOCK SCREEN -->
+    <!-- 1. LOCK SCREEN (Liquid Glass Clock) -->
     <section class="screen lock-screen active" id="lockScreen">
       <div class="lock-top">
         <p class="lock-date" id="lockDate">Thu 7, 18°</p>
@@ -36,13 +35,13 @@
       <div class="lock-bottom">
         <div class="lock-notifs" id="lockNotifs"></div>
         <div class="lock-shortcuts">
-          <button class="shortcut-btn" id="flashlightBtn" type="button" aria-label="Flashlight">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+          <button class="shortcut-btn liquid-glass" id="flashlightBtn" type="button" aria-label="Flashlight">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor">
               <path d="M8 2h8v2.5L14.2 8v12.5A1.5 1.5 0 0 1 12.7 22h-1.4a1.5 1.5 0 0 1-1.5-1.5V8L8 4.5V2zm4 9.5a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/>
             </svg>
           </button>
-          <button class="shortcut-btn" id="lockCamBtn" type="button" aria-label="Camera">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+          <button class="shortcut-btn liquid-glass" id="lockCamBtn" type="button" aria-label="Camera">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor">
               <path d="M9.2 4 7.5 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L14.8 4H9.2zM12 17a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6.2a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z"/>
             </svg>
           </button>
@@ -58,7 +57,7 @@
           <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2zm-7-2a2 2 0 1 1 4 0v2h-4V7z"/></svg>
         </div>
         <h2 class="pass-title" id="passHint">Ketik sandi untuk membuka iPhone</h2>
-        <div class="pass-input-box" id="passInputBox">
+        <div class="pass-input-box liquid-glass" id="passInputBox">
           <input type="password" id="passDisplay" readonly placeholder="Kata sandi" />
           <button type="button" id="togglePassEye" aria-label="Lihat sandi">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 5C7 5 2.73 8.11 1 12.5 2.73 16.89 7 20 12 20s9.27-3.11 11-7.5C21.27 8.11 17 5 12 5zm0 12.5a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
@@ -76,214 +75,181 @@
       <div class="home-indicator"></div>
     </section>
 
-    <!-- 3. HOME SCREEN (2 HALAMAN GESER + 3 WIDGET FOTO) -->
+    <!-- 3. HOME SCREEN (TATA LETAK REFERENSI + LIQUID GLASS) -->
     <section class="screen home-screen" id="homeScreen">
-      <div class="home-pages" id="homePages">
-        <!-- Halaman 1 -->
-        <div class="home-page">
-          <!-- Baris 1-2 Kiri: Widget Foto 1 (Menggantikan Jam) -->
-          <div class="widget-photo">
-            <img id="widgetImg1" src="" alt="Widget 1" />
-          </div>
-
-          <!-- Baris 1-2 Kanan: Calendar, Maps, X, FaceTime -->
-          <div class="app-icon" data-toast="Calendar: 06.10 - Sarapan di Roti Gempol">
-            <div class="icon-box cal-icon"><small>WED</small><b>28</b></div>
-            <span>Calendar</span>
-          </div>
-          <div class="app-icon" data-toast="Maps: Rute terakhir ke Roti Gempol">
-            <div class="icon-box maps-icon">
-              <svg viewBox="0 0 60 60" width="100%" height="100%">
-                <rect width="60" height="60" fill="#f2f2f7"/>
-                <path d="M0 0h34v60H0z" fill="#a8e6cf"/>
-                <path d="M34 0h26v28H34z" fill="#ffd3b6"/>
-                <path d="M34 28h26v32H34z" fill="#ffaaa5"/>
-                <path d="M0 24h60v10H0z" fill="#fff"/>
-                <path d="M26 0h10v60H26z" fill="#ffcc00"/>
-                <circle cx="31" cy="30" r="15" fill="#007aff" stroke="#fff" stroke-width="3"/>
-                <path d="M31 21l5.5 13-5.5-2.8L25.5 34z" fill="#fff"/>
-              </svg>
-            </div>
-            <span>Maps</span>
-          </div>
-          <div class="app-icon" data-toast="X: Tidak ada koneksi internet">
-            <div class="icon-box x-icon">
-              <svg viewBox="0 0 24 24" width="34" height="34" fill="#fff"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </div>
-            <span>X</span>
-          </div>
-          <div class="app-icon" data-toast="FaceTime: Tidak ada panggilan aktif">
-            <div class="icon-box ft-icon">
-              <svg viewBox="0 0 24 24" width="36" height="36" fill="#fff"><path d="M15 8v8H5V8h10m1-2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 3.5V7l-4 3.5V7a1 1 0 0 0-1-1z"/><rect x="4" y="7" width="12" height="10" rx="2"/></svg>
-            </div>
-            <span>FaceTime</span>
-          </div>
-
-          <!-- Baris 3-4 Kiri: Notes, Settings, Contacts, Gmail -->
-          <div class="app-icon" data-toast="Notes: 1 catatan terkunci sandi">
-            <div class="icon-box notes-icon">
-              <div class="notes-top"></div>
-              <div class="notes-lines"><span></span><span></span><span></span></div>
-            </div>
-            <span>Notes</span>
-          </div>
-          <div class="app-icon" data-toast="Settings: iPhone 15 Pro • iOS 18">
-            <div class="icon-box settings-icon">
-              <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="#1c1c1e" stroke-width="2.1"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="8"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2m-3.2-6.8-1.4 1.4M6.6 17.4l-1.4 1.4m0-13.6 1.4 1.4m10.8 10.8 1.4 1.4"/></svg>
-            </div>
-            <span>Settings</span>
-          </div>
-          <div class="app-icon" data-toast="Contacts: 42 kontak tersimpan">
-            <div class="icon-box contacts-icon">
-              <svg viewBox="0 0 60 60" width="100%" height="100%">
-                <rect width="60" height="60" fill="#e5e5ea"/>
-                <rect x="52" y="0" width="8" height="15" fill="#ff3b30"/>
-                <rect x="52" y="15" width="8" height="15" fill="#ff9500"/>
-                <rect x="52" y="30" width="8" height="15" fill="#34c759"/>
-                <rect x="52" y="45" width="8" height="15" fill="#007aff"/>
-                <circle cx="27" cy="24" r="9.5" fill="#8e8e93"/>
-                <path d="M11 49c0-8.5 7-14 16-14s16 5.5 16 14" fill="#8e8e93"/>
-              </svg>
-            </div>
-            <span>Contacts</span>
-          </div>
-          <div class="app-icon" data-toast="Gmail: Semua pesan sudah terbaca">
-            <div class="icon-box mail-icon">
-              <svg viewBox="0 0 24 24" width="38" height="38"><path fill="#ea4335" d="M12 13L3 6.5V18h3V10.5l6 4.5 6-4.5V18h3V6.5z"/><path fill="#4285f4" d="M3 6.5V18h3V10.5z"/><path fill="#34a853" d="M18 10.5V18h3V6.5z"/><path fill="#fbbc05" d="M3 6.5L12 13l9-6.5V6a1 1 0 0 0-1-1h-.5L12 10.5 4.5 5H4a1 1 0 0 0-1 1v.5z"/></svg>
-            </div>
-            <span>Gmail</span>
-          </div>
-
-          <!-- Baris 3-4 Kanan: Widget Foto 2 -->
-          <div class="widget-photo">
-            <img id="widgetImg2" src="" alt="Widget 2" />
-          </div>
-
-          <!-- Baris 5-6 Kiri: Widget Foto 3 -->
-          <div class="widget-photo">
-            <img id="widgetImg3" src="" alt="Widget 3" />
-          </div>
-
-          <!-- Baris 5-6 Kanan: Photos, Camera, Reminders, Instagram -->
-          <div class="app-icon" data-toast="Photos: 128 foto, 14 video">
-            <div class="icon-box photos-icon">
-              <svg viewBox="0 0 60 60" width="50" height="50">
-                <rect x="25" y="4" width="10" height="20" rx="5" fill="#ff9500"/>
-                <rect x="25" y="36" width="10" height="20" rx="5" fill="#007aff"/>
-                <rect x="4" y="25" width="20" height="10" rx="5" fill="#ff2d55"/>
-                <rect x="36" y="25" width="20" height="10" rx="5" fill="#34c759"/>
-                <rect x="25" y="4" width="10" height="20" rx="5" fill="#ffcc00" transform="rotate(45 30 30)"/>
-                <rect x="25" y="4" width="10" height="20" rx="5" fill="#5ac8fa" transform="rotate(135 30 30)"/>
-                <rect x="25" y="4" width="10" height="20" rx="5" fill="#af52de" transform="rotate(225 30 30)"/>
-                <rect x="25" y="4" width="10" height="20" rx="5" fill="#ff3b30" transform="rotate(315 30 30)"/>
-              </svg>
-            </div>
-            <span>Photos</span>
-          </div>
-          <div class="app-icon" data-toast="Camera siap digunakan">
-            <div class="icon-box cam-icon">
-              <svg viewBox="0 0 24 24" width="38" height="38" fill="#1c1c1e"><path d="M9 4L7.5 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L15 4H9zm3 13a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/><circle cx="18" cy="9" r="1" fill="#ffcc00"/></svg>
-            </div>
-            <span>Camera</span>
-          </div>
-          <div class="app-icon" data-toast="Reminders: 1 tugas belum selesai">
-            <div class="icon-box rem-icon">
-              <div class="rem-row"><i style="background:#007aff"></i><span></span></div>
-              <div class="rem-row"><i style="background:#ff3b30"></i><span></span></div>
-              <div class="rem-row"><i style="background:#ff9500"></i><span></span></div>
-            </div>
-            <span>Reminders</span>
-          </div>
-          <div class="app-icon" data-toast="Instagram: Akun privat">
-            <div class="icon-box ig-icon">
-              <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff" stroke="none"/></svg>
-            </div>
-            <span>Instagram</span>
-          </div>
+      <div class="home-grid">
+        <!-- BARIS 1-2 KIRI: Widget Foto 1 (2x2) -->
+        <div class="widget-photo widget-2x2 liquid-glass">
+          <img id="widgetImg1" src="" alt="Widget Foto 1" />
         </div>
 
-        <!-- Halaman 2: Aplikasi Tambahan -->
-        <div class="home-page">
-          <div class="app-icon" data-toast="Files: Folder rahasia kosong">
-            <div class="icon-box files-icon">
-              <svg viewBox="0 0 24 24" width="38" height="38" fill="#007aff"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg>
-            </div>
-            <span>Files</span>
+        <!-- BARIS 1 KANAN: Messages & WhatsApp -->
+        <div class="app-icon" id="openMessagesBtn">
+          <div class="icon-box liquid-glass">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="rgba(255,255,255,0.88)">
+              <path d="M12 3C6.48 3 2 6.58 2 11c0 2.13 1.05 4.06 2.75 5.49L4 21l4.75-2.05c1.03.27 2.12.42 3.25.42 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+            </svg>
+            <span class="glass-badge" id="msgBadge">2</span>
           </div>
-          <div class="app-icon" data-toast="Voice Memos: 1 rekaman tersimpan">
-            <div class="icon-box voice-icon">
-              <svg viewBox="0 0 24 24" width="38" height="38" stroke="#ff3b30" stroke-width="2.3" stroke-linecap="round"><line x1="4" y1="10" x2="4" y2="14"/><line x1="8" y1="6" x2="8" y2="18"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="16" y1="7" x2="16" y2="17"/><line x1="20" y1="10" x2="20" y2="14"/></svg>
-            </div>
-            <span>Voice Memos</span>
-          </div>
-          <div class="app-icon" id="lockAgainBtn">
-            <div class="icon-box lock-icon">
-              <svg viewBox="0 0 24 24" width="32" height="32" fill="#fff"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2zm-7-2a2 2 0 1 1 4 0v2h-4V7z"/></svg>
-            </div>
-            <span>Lock Screen</span>
-          </div>
+          <span>Messages</span>
         </div>
-      </div>
 
-      <!-- Indikator Halaman -->
-      <div class="page-dots">
-        <span class="dot active" data-page="0"></span>
-        <span class="dot" data-page="1"></span>
-      </div>
-
-      <!-- Bottom Dock iOS (Phone, Safari, Messages, Music) -->
-      <div class="ios-dock">
-        <div class="app-icon" data-toast="Phone: Tidak ada panggilan tak terjawab">
-          <div class="icon-box phone-icon">
-            <svg viewBox="0 0 24 24" width="34" height="34" fill="#fff"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+        <div class="app-icon" data-toast="WhatsApp: Tidak ada pesan baru">
+          <div class="icon-box liquid-glass">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="rgba(255,255,255,0.88)">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.51.08-1.15.11-1.86-.11-.43-.14-.99-.32-1.7-.63-2.98-1.29-4.93-4.3-5.08-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.72.81 2.01.96.3.15.49.22.56.34.07.13.07.73-.17 1.41z"/>
+            </svg>
           </div>
+          <span>WhatsApp</span>
         </div>
+
+        <!-- BARIS 2 KANAN: Pinterest & X -->
+        <div class="app-icon" data-toast="Pinterest: 4 pin baru disimpan">
+          <div class="icon-box liquid-glass">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="rgba(255,255,255,0.88)">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.18-5.01 1.18-5.01s-.3-.6-.3-1.49c0-1.4.81-2.44 1.82-2.44.86 0 1.27.64 1.27 1.41 0 .86-.55 2.15-.83 3.34-.24 1 .5 1.81 1.48 1.81 1.78 0 3.14-1.87 3.14-4.58 0-2.39-1.72-4.07-4.18-4.07-2.85 0-4.52 2.14-4.52 4.35 0 .86.33 1.78.75 2.28.08.1.09.19.07.29-.08.31-.25 1-.28 1.14-.04.18-.15.22-.34.13-1.25-.58-2.03-2.41-2.03-3.88 0-3.16 2.3-6.06 6.62-6.06 3.48 0 6.18 2.48 6.18 5.79 0 3.45-2.18 6.23-5.2 6.23-1.01 0-1.97-.53-2.3-1.15l-.62 2.38c-.23.87-.84 1.96-1.25 2.62.94.29 1.94.45 2.98.45 5.52 0 10-4.48 10-10S17.52 2 12 2z"/>
+            </svg>
+          </div>
+          <span>Pinterest</span>
+        </div>
+
+        <div class="app-icon" data-toast="X: Tidak ada pembaruan">
+          <div class="icon-box liquid-glass">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="rgba(255,255,255,0.88)">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </div>
+          <span>X</span>
+        </div>
+
+        <!-- BARIS 3-4 PENUH: Widget Foto 2 (4x2 Persegi Panjang Lebar) -->
+        <div class="widget-photo widget-4x2 liquid-glass">
+          <img id="widgetImg2" src="" alt="Widget Foto 2" />
+        </div>
+
+        <!-- BARIS 5 KIRI: Instagram & TikTok -->
+        <div class="app-icon" data-toast="Instagram: 13 notifikasi baru">
+          <div class="icon-box liquid-glass">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2.1">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1.2" fill="rgba(255,255,255,0.9)" stroke="none"/>
+            </svg>
+            <span class="glass-badge">13</span>
+          </div>
+          <span>Instagram</span>
+        </div>
+
+        <div class="app-icon" data-toast="TikTok: FYP siap ditonton">
+          <div class="icon-box liquid-glass">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="rgba(255,255,255,0.88)">
+              <path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/>
+            </svg>
+          </div>
+          <span>TikTok</span>
+        </div>
+
+        <!-- BARIS 5-6 KANAN: Widget Foto 3 (2x2) -->
+        <div class="widget-photo widget-2x2 liquid-glass">
+          <img id="widgetImg3" src="" alt="Widget Foto 3" />
+        </div>
+
+        <!-- BARIS 6 KIRI: Folder Mini & Safari -->
+        <div class="app-icon" data-toast="Folder: Notes, Calendar, Reminders">
+          <div class="icon-box folder-box liquid-glass">
+            <i class="mini-app"></i><i class="mini-app"></i><i class="mini-app"></i>
+            <i class="mini-app"></i><i class="mini-app"></i><i class="mini-app"></i>
+            <i class="mini-app"></i><i class="mini-app"></i><i class="mini-app"></i>
+          </div>
+          <span>🤍🤍</span>
+        </div>
+
         <div class="app-icon" data-toast="Safari: Mode Privat Aktif">
-          <div class="icon-box safari-icon">
-            <svg viewBox="0 0 60 60" width="54" height="54">
-              <circle cx="30" cy="30" r="26" fill="#007aff"/>
-              <circle cx="30" cy="30" r="23" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 3"/>
-              <polygon points="30,11 35,30 30,30" fill="#ff3b30"/>
-              <polygon points="30,11 25,30 30,30" fill="#d70015"/>
-              <polygon points="30,49 35,30 30,30" fill="#fff"/>
-              <polygon points="30,49 25,30 30,30" fill="#e5e5ea"/>
+          <div class="icon-box liquid-glass">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"/>
+              <polygon points="15.5,8.5 13.5,13.5 8.5,15.5 10.5,10.5" fill="rgba(255,255,255,0.85)" stroke="none"/>
+            </svg>
+          </div>
+          <span>Safari</span>
+        </div>
+      </div>
+
+      <!-- Pil Search Liquid Glass -->
+      <div class="search-pill-wrap">
+        <button type="button" class="search-pill liquid-glass" data-toast="Ketuk bilah atas untuk Control Center">
+          🔍 Search
+        </button>
+      </div>
+
+      <!-- Liquid Glass Dock (Settings, Camera, Phone, Photos) -->
+      <div class="ios-dock liquid-glass">
+        <div class="app-icon" data-toast="Settings: iPhone 16 Pro • iOS 26 Liquid Glass">
+          <div class="icon-box liquid-glass">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+              <circle cx="12" cy="12" r="3.5"/>
+              <circle cx="12" cy="12" r="8"/>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2m-3.2-6.8-1.4 1.4M6.6 17.4l-1.4 1.4m0-13.6 1.4 1.4m10.8 10.8 1.4 1.4"/>
             </svg>
           </div>
         </div>
-        <div class="app-icon" id="openMessagesBtn">
-          <div class="icon-box msg-icon">
-            <svg viewBox="0 0 24 24" width="36" height="36" fill="#fff"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.13 1.05 4.06 2.75 5.49L4 21l4.75-2.05c1.03.27 2.12.42 3.25.42 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>
-            <span class="badge" id="msgDockBadge">1</span>
+
+        <div class="app-icon" data-toast="Camera siap digunakan">
+          <div class="icon-box liquid-glass">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="rgba(255,255,255,0.88)">
+              <path d="M9 4L7.5 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L15 4H9zm3 13a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>
+            </svg>
           </div>
         </div>
-        <div class="app-icon" data-toast="Apple Music: Sedang dijeda">
-          <div class="icon-box music-icon">
-            <svg viewBox="0 0 24 24" width="34" height="34" fill="#fff"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+
+        <div class="app-icon" data-toast="Phone: 2 panggilan tak terjawab">
+          <div class="icon-box liquid-glass">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="rgba(255,255,255,0.88)">
+              <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+            </svg>
+            <span class="glass-badge">2</span>
+          </div>
+        </div>
+
+        <div class="app-icon" data-toast="Photos: 128 foto, 14 video">
+          <div class="icon-box liquid-glass">
+            <svg viewBox="0 0 60 60" width="42" height="42">
+              <rect x="25" y="5" width="10" height="19" rx="5" fill="rgba(255,255,255,0.85)"/>
+              <rect x="25" y="36" width="10" height="19" rx="5" fill="rgba(255,255,255,0.55)"/>
+              <rect x="5" y="25" width="19" height="10" rx="5" fill="rgba(255,255,255,0.7)"/>
+              <rect x="36" y="25" width="19" height="10" rx="5" fill="rgba(255,255,255,0.7)"/>
+              <rect x="25" y="5" width="10" height="19" rx="5" fill="rgba(255,255,255,0.65)" transform="rotate(45 30 30)"/>
+              <rect x="25" y="5" width="10" height="19" rx="5" fill="rgba(255,255,255,0.85)" transform="rotate(135 30 30)"/>
+              <rect x="25" y="5" width="10" height="19" rx="5" fill="rgba(255,255,255,0.65)" transform="rotate(225 30 30)"/>
+              <rect x="25" y="5" width="10" height="19" rx="5" fill="rgba(255,255,255,0.85)" transform="rotate(315 30 30)"/>
+            </svg>
           </div>
         </div>
       </div>
+
       <div class="home-indicator"></div>
     </section>
 
-    <!-- 4. CONTROL CENTER -->
+    <!-- 4. CONTROL CENTER (Tarik dari atas atau klik status bar) -->
     <div class="control-center" id="controlCenter">
       <div class="cc-grid">
-        <div class="cc-box cc-conn">
+        <div class="cc-box liquid-glass cc-conn">
           <span>✈️</span>
           <span class="cc-pill-blue">5G</span>
           <span class="cc-pill-blue">🛜</span>
           <span class="cc-pill-blue">B</span>
         </div>
-        <div class="cc-box cc-media">
+        <div class="cc-box liquid-glass cc-media">
           <small>Not Playing</small>
           <div class="cc-media-btns">⏮️ ▶️ ⏭️</div>
         </div>
-        <div class="cc-slider-wrap">
+        <div class="cc-slider-wrap liquid-glass">
           <label>☀️ Kecerahan</label>
           <input type="range" id="brightnessSlider" min="35" max="100" value="100" />
         </div>
-        <div class="cc-box cc-toggles">
+        <div class="cc-box liquid-glass cc-toggles">
           <button type="button" id="toggleDarkBtn">🌙 Dark Mode</button>
+          <button type="button" id="lockAgainBtn">🔒 Kunci Layar</button>
           <button type="button" id="closeCcBtn">✕ Tutup</button>
         </div>
       </div>
@@ -325,7 +291,7 @@
       <div class="home-indicator dark"></div>
     </section>
 
-    <div class="ios-toast" id="iosToast"></div>
+    <div class="ios-toast liquid-glass" id="iosToast"></div>
   </div>
 
   <script src="story.js"></script>
