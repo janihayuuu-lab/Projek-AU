@@ -1,19 +1,19 @@
 const AU_DATA = {
   // ==========================================
-  // 1. PUSAT FOTO (Ubah 3 foto widget & wallpaper di sini)
+  // 1. PUSAT FOTO (Ubah foto widget, wallpaper & profil kontak di sini)
   // ==========================================
   images: {
     lockWallpaper: "./assets/lock-wallpaper.jpg",
     homeWallpaper: "./assets/home-wallpaper.jpg",
 
-    // 3 Widget Foto sesuai tata letak referensi:
+    // 3 Widget Foto
     widgetPhoto1: "./assets/widget-1.jpg", // Kotak 2x2 kiri atas
     widgetPhoto2: "./assets/widget-2.jpg", // Persegi panjang lebar 4x2 tengah
     widgetPhoto3: "./assets/widget-3.jpg", // Kotak 2x2 kanan bawah
 
     // Foto Profil Kontak Messages
-    pfpUjang: "./assets/pfp-ujang.jpg",
-    pfpMamskist: "./assets/pfp-mamskist.jpg"
+    pfpGroup: "./assets/pfp-group.jpg", // Foto grup Partner in Crime
+    pfpMama: "./assets/pfp-mama.jpg"    // Foto kontak personal Mama
   },
 
   // ==========================================
@@ -22,7 +22,7 @@ const AU_DATA = {
   phone: {
     time: "04.22",
     dateWeather: "Thu 7, 18°",
-    password: "senja", // Sandi untuk membuka layar
+    password: "senja",
     passwordHint: "Ketik sandi untuk membuka iPhone",
     notifications: [
       {
@@ -33,58 +33,60 @@ const AU_DATA = {
       },
       {
         app: "Messages",
-        title: "Messages",
-        body: "Ujang Kedu💙: Jeo: Awas kalau nanti pagi ...",
+        title: "Partner in Crime",
+        body: "Awas kalau nanti pagi telat lagi ...",
         time: "now"
       }
     ]
   },
 
   // ==========================================
-  // 3. DATA MESSAGES (Klik ikon Messages untuk masuk)
+  // 3. DATA MESSAGES (Grup Partner in Crime & Mama)
   // ==========================================
   messagesApp: {
     threads: [
       {
-        id: "ujang",
-        name: "Ujang Kedu💙",
-        pfp: "pfpUjang",
+        id: "partner-in-crime",
+        name: "Partner in Crime",
+        isGroup: true,
+        pfp: "pfpGroup",
         time: "04:22",
-        unread: 2,
-        preview: "Jeo: Awas kalau nanti pagi telat lagi",
+        unread: 1,
+        preview: "Awas kalau nanti pagi telat lagi",
         messages: [
           { type: "date", text: "Today 04:20" },
-          { sender: "them", text: "Jeo udah bangun belum?", time: "04:20" },
-          { sender: "them", text: "Awas kalau nanti pagi telat lagi ke Roti Gempol", time: "04:22" }
+          { sender: "them", senderName: "Raka", text: "Udah pada bangun belum?", time: "04:20" },
+          { sender: "them", senderName: "Bima", text: "Awas kalau nanti pagi telat lagi ke Roti Gempol", time: "04:22" }
         ],
         script: [
           {
             text: "Udah bangun kok, ini baru siap-siap jalan",
             time: "04:23",
             replies: [
-              { sender: "them", text: "Bagus, yang lain udah pada nunggu di depan.", time: "04:23" }
+              { sender: "them", senderName: "Raka", text: "Bagus, yang lain udah pada nunggu di depan.", time: "04:23" }
             ]
           },
           {
             text: "Oke 10 menit lagi sampai",
             time: "04:24",
             replies: [
-              { sender: "them", text: "Hati-hati di jalan.", time: "04:24" }
+              { sender: "them", senderName: "Bima", text: "Hati-hati di jalan.", time: "04:24" }
             ]
           }
         ]
       },
       {
-        id: "mamskist",
-        name: "Mamskist",
-        pfp: "pfpMamskist",
+        id: "mama",
+        name: "Mama",
+        isGroup: false,
+        pfp: "pfpMama",
         time: "Yesterday",
         unread: 0,
         preview: "Jangan lupa bawa kunci cadangan ya",
         messages: [
           { type: "date", text: "Yesterday 21:15" },
           { sender: "them", text: "Jangan lupa bawa kunci cadangan ya", time: "21:15" },
-          { sender: "me", text: "Siap, udah dimasukin tas", time: "21:17" }
+          { sender: "me", text: "Siap Ma, udah dimasukin tas", time: "21:17" }
         ],
         script: []
       }
