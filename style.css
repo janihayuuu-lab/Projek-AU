@@ -421,13 +421,15 @@ body {
   animation: shake 0.25s ease;
 }
 
-/* ================= KEYBOARD iOS SISTEM TERANG ================= */
+/* ================= KEYBOARD iOS SISTEM TERANG (UNIFIED) ================= */
 .ios-keyboard {
+  width: 100%;
   background: #d1d3d9;
   padding: 8px 4px 10px;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .ios-keyboard.hidden {
@@ -437,15 +439,18 @@ body {
 .kb-row {
   display: flex;
   justify-content: center;
-  gap: 5.5px;
+  gap: 5px;
+}
+
+.kb-row.mid-row {
+  padding: 0 16px;
 }
 
 .kb-key {
   flex: 1;
-  max-width: 34px;
-  height: 41px;
+  height: 40px;
   border: none;
-  border-radius: 6px;
+  border-radius: 5.5px;
   background: #ffffff;
   color: #000000;
   font-size: 20px;
@@ -458,22 +463,27 @@ body {
 }
 
 .kb-key.special {
-  max-width: 44px;
+  flex: 0 0 42px;
   background: #adb0b8;
   color: #000000;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 500;
 }
 
+.kb-key.special.shift-on {
+  background: #ffffff;
+  color: #000000;
+}
+
 .kb-key.space {
-  max-width: 185px;
+  flex: 1;
   background: #ffffff;
   color: #000000;
   font-size: 15px;
 }
 
 .kb-key.ok-key {
-  max-width: 78px;
+  flex: 0 0 82px;
   background: #007aff;
   color: #ffffff;
   font-size: 15px;
@@ -489,6 +499,16 @@ body {
 .kb-key.ok-key.active-key,
 .kb-key.ok-key:active {
   background: #0062cc;
+}
+
+.kb-home-bar {
+  width: 134px;
+  height: 5px;
+  border-radius: 999px;
+  background: #1c1c1e;
+  opacity: 0.85;
+  margin: 6px auto 0;
+  cursor: pointer;
 }
 
 /* ================= HOME SCREEN & WIDGET FULL ================= */
@@ -821,6 +841,7 @@ body {
   background: #eeeeef;
   border-radius: 10px;
   padding: 7px 12px;
+  cursor: text;
 }
 
 .msg-search-box input {
@@ -830,11 +851,28 @@ body {
   outline: none;
   font-size: 15px;
   color: #000000;
-  user-select: text;
 }
 
 .msg-search-box input::placeholder {
   color: #8e8e93;
+}
+
+.clear-search-btn {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: none;
+  background: #8e8e93;
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.clear-search-btn.hidden {
+  display: none;
 }
 
 .thread-list {
@@ -1073,7 +1111,6 @@ body {
   color: #ffffff;
 }
 
-/* Ekor gelembung iMessage pada pesan terakhir dalam blok */
 .imsg-bubble.them.tail::before {
   content: "";
   position: absolute;
