@@ -10,15 +10,18 @@
   <div class="iphone-shell" id="iphoneShell">
     <div class="brightness-overlay" id="brightnessOverlay"></div>
 
-    <!-- Status Bar iOS + Dynamic Island -->
+    <!-- Status Bar iOS + Dynamic Island (Sinyal + 5G + Baterai) -->
     <header class="ios-statusbar" id="statusBar">
       <span class="sb-time" id="sbTime">04:22</span>
-      <div class="dynamic-island" id="dynamicIsland">
-        <div class="di-camera"></div>
-      </div>
+      <div class="dynamic-island" id="dynamicIsland"></div>
       <div class="sb-right">
-        <svg class="sb-icon" viewBox="0 0 18 12"><rect x="1" y="8" width="2.5" height="4" rx="1"/><rect x="5" y="6" width="2.5" height="6" rx="1"/><rect x="9" y="3.5" width="2.5" height="8.5" rx="1"/><rect x="13" y="1" width="2.5" height="11" rx="1"/></svg>
-        <svg class="sb-icon" viewBox="0 0 16 12"><path d="M8 9.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm-3.6-2.2a5.2 5.2 0 0 1 7.2 0l1.1-1.2a6.8 6.8 0 0 0-9.4 0l1.1 1.2zm-2.8-2.8a9.2 9.2 0 0 1 12.8 0l1.1-1.2a10.8 10.8 0 0 0-15 0l1.1 1.2z"/></svg>
+        <svg class="sb-icon" viewBox="0 0 18 12">
+          <rect x="1" y="8.5" width="2.6" height="3.5" rx="0.8"/>
+          <rect x="5.2" y="6.2" width="2.6" height="5.8" rx="0.8"/>
+          <rect x="9.4" y="3.8" width="2.6" height="8.2" rx="0.8"/>
+          <rect x="13.6" y="1.2" width="2.6" height="10.8" rx="0.8"/>
+        </svg>
+        <span class="sb-5g">5G</span>
         <div class="sb-battery"><div class="sb-battery-fill"></div></div>
       </div>
     </header>
@@ -33,19 +36,24 @@
       <div class="lock-bottom">
         <div class="lock-notifs" id="lockNotifs"></div>
         <div class="lock-shortcuts">
+          <!-- Senter iOS -->
           <button class="shortcut-btn" id="flashlightBtn" type="button" aria-label="Flashlight">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M9 2h6v3l2 3v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V8l2-3V2zm3 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M8 2h8v2.5L14.2 8v12.5A1.5 1.5 0 0 1 12.7 22h-1.4a1.5 1.5 0 0 1-1.5-1.5V8L8 4.5V2zm4 9.5a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/>
+            </svg>
           </button>
-          <span class="swipe-hint" id="unlockTrigger">Usap ke atas untuk membuka</span>
+          <!-- Kamera iOS -->
           <button class="shortcut-btn" id="lockCamBtn" type="button" aria-label="Camera">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M9 3L7.17 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17L15 3H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M9.2 4 7.5 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L14.8 4H9.2zM12 17a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6.2a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z"/>
+            </svg>
           </button>
         </div>
       </div>
-      <div class="home-indicator" data-gesture="unlock"></div>
+      <div class="home-indicator" id="lockHomeBar"></div>
     </section>
 
-    <!-- 2. LAYAR KATA SANDI (iOS Blurred + Virtual Keyboard) -->
+    <!-- 2. LAYAR KATA SANDI -->
     <section class="screen pass-screen" id="passScreen">
       <div class="pass-center">
         <div class="lock-padlock">
@@ -70,12 +78,10 @@
       <div class="home-indicator"></div>
     </section>
 
-    <!-- 3. HOME SCREEN (2 HALAMAN GESER + IKON VEKTOR iOS) -->
+    <!-- 3. HOME SCREEN (2 HALAMAN GESER) -->
     <section class="screen home-screen" id="homeScreen">
       <div class="home-pages" id="homePages">
-        <!-- Halaman 1: Persis Referensi iPhone -->
         <div class="home-page">
-          <!-- Baris 1-2 Kiri: Widget Jam Analog iOS (2x2) -->
           <div class="widget-clock-analog">
             <div class="clock-face" id="analogClockFace">
               <div class="hand hour" id="clockHour"></div>
@@ -85,7 +91,6 @@
             </div>
           </div>
 
-          <!-- Baris 1-2 Kanan: Calendar, Maps, X, FaceTime -->
           <div class="app-icon" data-toast="Calendar: 06.10 - Sarapan di Roti Gempol">
             <div class="icon-box cal-icon"><small>WED</small><b>28</b></div>
             <span>Calendar</span>
@@ -118,7 +123,6 @@
             <span>FaceTime</span>
           </div>
 
-          <!-- Baris 3-4 Kiri: Notes, Settings, Contacts, Mail -->
           <div class="app-icon" data-toast="Notes: 1 catatan terkunci sandi">
             <div class="icon-box notes-icon">
               <div class="notes-top"></div>
@@ -153,13 +157,9 @@
             <span>Gmail</span>
           </div>
 
-          <!-- Baris 3-4 Kanan: Widget Foto 1 (2x2) -->
           <div class="widget-photo" id="widgetPhoto1"></div>
-
-          <!-- Baris 5-6 Kiri: Widget Foto 2 (2x2) -->
           <div class="widget-photo" id="widgetPhoto2"></div>
 
-          <!-- Baris 5-6 Kanan: Photos, Camera, Reminders, Instagram -->
           <div class="app-icon" data-toast="Photos: 128 foto, 14 video">
             <div class="icon-box photos-icon">
               <svg viewBox="0 0 60 60" width="44" height="44">
@@ -197,7 +197,6 @@
           </div>
         </div>
 
-        <!-- Halaman 2: WhatsApp & Aplikasi Cerita -->
         <div class="home-page">
           <div class="app-icon" id="openWhatsAppBtn">
             <div class="icon-box wa-icon">
@@ -227,13 +226,11 @@
         </div>
       </div>
 
-      <!-- Indikator Halaman -->
       <div class="page-dots">
         <span class="dot active" data-page="0"></span>
         <span class="dot" data-page="1"></span>
       </div>
 
-      <!-- Bottom Dock iOS (Phone, Safari, Messages, Music) -->
       <div class="ios-dock">
         <div class="app-icon" id="dockPhoneBtn">
           <div class="icon-box phone-icon">
@@ -267,12 +264,12 @@
       <div class="home-indicator"></div>
     </section>
 
-    <!-- 4. CONTROL CENTER (Tarik dari Atas ke Bawah) -->
+    <!-- 4. CONTROL CENTER -->
     <div class="control-center" id="controlCenter">
       <div class="cc-grid">
         <div class="cc-box cc-conn">
           <span class="cc-pill-on">✈️</span>
-          <span class="cc-pill-blue">📶</span>
+          <span class="cc-pill-blue">5G</span>
           <span class="cc-pill-blue">🛜</span>
           <span class="cc-pill-blue">B</span>
         </div>
@@ -330,7 +327,6 @@
         <button type="button" id="exitWaBtn">🏠<span>Home</span></button>
       </nav>
 
-      <!-- ROOM CHAT -->
       <div class="wa-room" id="waRoom">
         <div class="wa-room-header">
           <button type="button" class="back-btn" id="backToChatsBtn">←</button>
