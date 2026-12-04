@@ -183,6 +183,7 @@ body {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.9);
   margin: 0 auto;
+  flex-shrink: 0;
   cursor: pointer;
 }
 
@@ -193,15 +194,22 @@ body {
 
 /* ================= LOCK SCREEN ================= */
 .lock-screen {
-  padding: 58px 20px 10px;
+  padding: 54px 20px 10px;
   color: #ffffff;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.lock-screen::-webkit-scrollbar {
+  display: none;
 }
 
 .lock-screen::before,
 .pass-screen::before,
 .home-screen::before {
   content: "";
-  position: absolute;
+  position: fixed;
   inset: 0;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.08) 50%, rgba(0, 0, 0, 0.3) 100%);
   pointer-events: none;
@@ -471,14 +479,22 @@ body {
 
 /* ================= HOME SCREEN & WIDGET FULL ================= */
 .home-screen {
-  padding: 50px 20px 10px;
+  padding: 46px 20px 12px;
+  justify-content: flex-start;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.home-screen::-webkit-scrollbar {
+  display: none;
 }
 
 .home-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  column-gap: 18px;
-  row-gap: 14px;
+  column-gap: 20px;
+  row-gap: 10px;
   align-items: start;
 }
 
@@ -504,8 +520,8 @@ body {
 
 .widget-wide {
   grid-column: span 4;
-  aspect-ratio: 2.15 / 1;
-  margin: 2px 0;
+  aspect-ratio: 2.35 / 1;
+  margin: 0;
 }
 
 .photo-widget img {
@@ -527,7 +543,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   cursor: pointer;
   transition: transform 0.14s ease;
 }
@@ -555,7 +571,7 @@ body {
 
 .app-label {
   color: #ffffff;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 500;
   text-align: center;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
@@ -594,7 +610,7 @@ body {
 
 .cal-date {
   color: #1c1c1e;
-  font-size: 33px;
+  font-size: 32px;
   font-weight: 300;
   line-height: 1;
   letter-spacing: -1px;
@@ -683,15 +699,17 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
-  margin-top: 10px;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 10px;
+  flex-shrink: 0;
 }
 
 .search-pill {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 6px 14px;
+  padding: 5px 14px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.22);
   backdrop-filter: blur(18px);
@@ -703,14 +721,14 @@ body {
 
 .dock-bar {
   width: 100%;
-  padding: 12px 14px;
-  border-radius: 30px;
+  padding: 10px 12px;
+  border-radius: 28px;
   background: rgba(255, 255, 255, 0.25);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  gap: 20px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
