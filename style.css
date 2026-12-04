@@ -193,11 +193,12 @@ html, body {
   line-height: 0.96;
 }
 
-.lock-notifs {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 26px;
+.lock-screen {
+  justify-content: space-between;
+  padding: 82px 16px 26px;
+  color: #fff;
+  cursor: pointer;
+  touch-action: none;
 }
 
 .notif-card {
