@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Interactive AU</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="iphone-shell" id="iphoneShell">
+    <!-- Lapisan Kecerahan dari Control Center -->
+    <div class="brightness-overlay" id="brightnessOverlay"></div>
+
+    <!-- Status Bar iOS + Dynamic Island -->
+    <header class="ios-statusbar" id="statusBar" title="Klik/Tarik untuk Control Center">
+      <span class="sb-time" id="sbTime">04.22</span>
+      <div class="dynamic-island" id="dynamicIsland">
+        <div class="di-camera"></div>
+      </div>
+      <div class="sb-right">
+        <!-- Sinyal 5G -->
+        <svg class="sb-icon" viewBox="0 0 18 12"><rect x="1" y="8" width="2.5" height="4" rx="1"/><rect x="5" y="6" width="2.5" height="6" rx="1"/><rect x="9" y="3.5" width="2.5" height="8.5" rx="1"/><rect x="13" y="1" width="2.5" height="11" rx="1"/></svg>
+        <span class="sb-5g">5G</span>
+        <!-- Baterai iOS -->
+        <div class="sb-battery"><div class="sb-battery-fill"></div></div>
+      </div>
+    </header>
+
+    <!-- 1. LOCK SCREEN -->
+    <section class="screen lock-screen active" id="lockScreen">
+      <div class="lock-top">
+        <p class="lock-date" id="lockDate">Thu 7, 18°</p>
+        <h1 class="lock-clock" id="lockClock">04.22</h1>
+      </div>
+
+      <div class="lock-bottom">
+        <div class="lock-notifs" id="lockNotifs"></div>
+        <div class="lock-shortcuts">
+          <button class="shortcut-btn" type="button" aria-label="Flashlight">🔦</button>
+          <span class="swipe-hint" id="unlockTrigger">Ketuk atau usap ke atas untuk membuka</span>
+          <button class="shortcut-btn" type="button" aria-label="Camera">📷</button>
+        </div>
+      </div>
+      <div class="home-indicator"></div>
+    </section>
+
+    <!-- 2. LAYAR KATA SANDI (iOS Blurred + Virtual Keyboard) -->
+    <section class="screen pass-screen" id="passScreen">
+      <div class="pass-center">
+        <div class="lock-padlock">🔒</div>
+        <h2 class="pass-title" id="passHint">Ketik sandi untuk membuka iPhone</h2>
+        <div class="pass-input-box" id="passInputBox">
+          <input type="password" id="passDisplay" readonly placeholder="Kata sandi" />
+          <button type="button" id="togglePassEye">👁️</button>
+        </div>
+        <p class="pass-error" id="passError"></p>
+      </div>
+
+      <div class="pass-actions">
+        <button type="button" class="pass-link" id="emergencyBtn">Emergency</button>
+        <button type="button" class="pass-link" id="cancelPassBtn">Cancel</button>
+      </div>
+
+      <!-- iOS Virtual Keyboard (Dipakai di Sandi & Auto-Typing WA) -->
+      <div class="ios-keyboard" id="passKeyboard"></div>
+      <div class="home-indicator"></div>
+    </section>
+
+    <!-- 3. HOME SCREEN (2 HALAMAN GESER) -->
+    <section class="screen home-screen" id="homeScreen">
+      <div class="home-pages" id="homePages">
+        <!-- Halaman 1: Sesuai Tata Letak Referensi -->
+        <div class="home-page">
+          <!-- Baris 1-2: Widget Jam Analog (2x2) + 4 Ikon -->
+          <div class="widget-clock-analog">
+            <div class="clock-face">
+              <span class="n12">12</span><span class="n3">3</span><span class="n6">6</span><span class="n9">9</span>
+              <div class="hand hour"></div>
+              <div class="hand min"></div>
+              <div class="hand sec"></div>
+            </div>
+          </div>
+          <div class="app-icon" data-toast="Kalender: Jadwal Sarapan 06.10">
+            <div class="icon-box cal-icon"><small>WED</small><b>28</b></div>
+            <span>Calendar</span>
+          </div>
+          <div class="app-icon" data-toast="Maps: Rute terakhir ke Roti Gempol">
+            <div class="icon-box maps-icon">🧭</div>
+            <span>Maps</span>
+          </div>
+          <div class="app-icon" data-toast="X: Tidak ada koneksi baru">
+            <div class="icon-box x-icon">𝕏</div>
+            <span>X</span>
+          </div>
+          <div class="app-icon" data-toast="FaceTime: Tidak ada panggilan aktif">
+            <div class="icon-box ft-icon">📹</div>
+            <span>FaceTime</span>
+          </div>
+
+          <!-- Baris 3-4: 4 Ikon + Widget Foto 1 (2x2) -->
+          <div class="app-icon" data-toast="Notes: Catatan dikunci">
+            <div class="icon-box notes-icon">📝</div>
+            <span>Notes</span>
+          </div>
+          <div class="app-icon" id="openSettingsBtn">
+            <div class="icon-box settings-icon">⚙️</div>
+            <span>Settings</span>
+          </div>
+          <div class="app-icon" data-toast="Contacts: 42 kontak tersimpan">
+            <div class="icon-box contacts-icon">👤</div>
+            <span>Contacts</span>
+          </div>
+          <div class="app-icon" data-toast="Mail: Semua pesan sudah terbaca">
+            <div class="icon-box mail-icon">✉️</div>
+            <span>Mail</span>
+          </div>
+          <div class="widget-photo" id="widgetPhoto1"></div>
+
+          <!-- Baris 5-6: Widget Foto 2 (2x2) + 4 Ikon -->
+          <div class="widget-photo" id="widgetPhoto2"></div>
+          <div class="app-icon" id="openPhotosBtn">
+            <div class="icon-box photos-icon">🌸</div>
+            <span>Photos</span>
+          </div>
+          <div class="app-icon" data-toast="Camera siap digunakan">
+            <div class="icon-box cam-icon">📷</div>
+            <span>Camera</span>
+          </div>
+          <div class="app-icon" data-toast="Reminders: 1 pengingat hari ini">
+            <div class="icon-box rem-icon">📋</div>
+            <span>Reminders</span>
+          </div>
+          <div class="app-icon" data-toast="Instagram: Akun privat">
+            <div class="icon-box ig-icon">📸</div>
+            <span>Instagram</span>
+          </div>
+        </div>
+
+        <!-- Halaman 2: WhatsApp & Aplikasi Tambahan -->
+        <div class="home-page">
+          <div class="app-icon" id="openWhatsAppBtn">
+            <div class="icon-box wa-icon">💬<span class="badge">7</span></div>
+            <span>WhatsApp</span>
+          </div>
+          <div class="app-icon" data-toast="Files: Folder rahasia kosong">
+            <div class="icon-box files-icon">📁</div>
+            <span>Files</span>
+          </div>
+          <div class="app-icon" data-toast="Voice Memos: 1 rekaman tersimpan">
+            <div class="icon-box voice-icon">🎙️</div>
+            <span>Voice Memos</span>
+          </div>
+          <div class="app-icon" id="lockAgainBtn">
+            <div class="icon-box lock-icon">🔒</div>
+            <span>Kunci Layar</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Indikator Halaman -->
+      <div class="page-dots">
+        <span class="dot active" data-page="0"></span>
+        <span class="dot" data-page="1"></span>
+      </div>
+
+      <!-- Bottom Dock iOS -->
+      <div class="ios-dock">
+        <div class="app-icon" id="dockPhoneBtn"><div class="icon-box phone-icon">📞</div></div>
+        <div class="app-icon" data-toast="Safari: Mode Privat Aktif"><div class="icon-box safari-icon">🧭</div></div>
+        <div class="app-icon" id="dockWaBtn"><div class="icon-box msg-icon">💬<span class="badge">1</span></div></div>
+        <div class="app-icon" data-toast="Music: Sedang dijeda"><div class="icon-box music-icon">🎵</div></div>
+      </div>
+      <div class="home-indicator"></div>
+    </section>
+
+    <!-- 4. CONTROL CENTER (Tarik dari Status Bar Atas) -->
+    <div class="control-center" id="controlCenter">
+      <div class="cc-grid">
+        <div class="cc-box cc-conn">
+          <span>✈️</span><span>📶</span><span>🛜</span><span>🔵</span>
+        </div>
+        <div class="cc-box cc-media">
+          <small>Not Playing</small>
+          <div>⏮️ ▶️ ⏭️</div>
+        </div>
+        <div class="cc-slider-wrap">
+          <label>☀️</label>
+          <input type="range" id="brightnessSlider" min="35" max="100" value="100" />
+        </div>
+        <div class="cc-box cc-toggles">
+          <button type="button" id="toggleDarkBtn">🌙 Dark</button>
+          <button type="button" id="closeCcBtn">✕ Tutup</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. APLIKASI WHATSAPP -->
+    <section class="screen wa-app" id="waApp">
+      <!-- Daftar Chat -->
+      <div class="wa-view active" id="waChatsView">
+        <div class="wa-topbar">
+          <h2 class="wa-logo">WhatsApp</h2>
+          <div class="wa-top-icons"><span>📷</span><span>⋮</span></div>
+        </div>
+        <div class="wa-search">🔍 Ask Meta AI or Search</div>
+        <div class="wa-filters">
+          <span class="pill active">All</span>
+          <span class="pill">Unread 7</span>
+          <span class="pill">Favourites</span>
+          <span class="pill">Groups</span>
+        </div>
+        <div class="wa-chat-list" id="waChatList"></div>
+      </div>
+
+      <!-- Tab Calls -->
+      <div class="wa-view" id="waCallsView">
+        <div class="wa-topbar">
+          <h2>Calls</h2>
+          <div class="wa-top-icons"><span>🔍</span><span>⋮</span></div>
+        </div>
+        <div class="wa-call-shortcuts">
+          <div><span>📞</span><small>Call</small></div>
+          <div><span>📅</span><small>Schedule</small></div>
+          <div><span>🔢</span><small>Keypad</small></div>
+          <div><span>🤍</span><small>Favourites</small></div>
+        </div>
+        <h4 class="wa-sec-title">Recent</h4>
+        <div class="wa-call-list" id="waCallList"></div>
+      </div>
+
+      <!-- Navigasi Bawah WhatsApp -->
+      <nav class="wa-bottom-nav" id="waBottomNav">
+        <button type="button" class="active" data-tab="waChatsView">💬<span>Chats</span></button>
+        <button type="button" data-tab="waCallsView">📞<span>Calls</span></button>
+        <button type="button" id="exitWaBtn">🏠<span>Home</span></button>
+      </nav>
+
+      <!-- ROOM CHAT (Personal & Group + Auto-Typing) -->
+      <div class="wa-room" id="waRoom">
+        <div class="wa-room-header">
+          <button type="button" class="back-btn" id="backToChatsBtn">←</button>
+          <img id="roomPfp" src="" alt="pfp" />
+          <div class="room-meta">
+            <h3 id="roomName">Nama</h3>
+            <small id="roomStatus">online</small>
+          </div>
+          <div class="room-actions"><span>📹</span><span>📞</span><span>⋮</span></div>
+        </div>
+
+        <div class="wa-messages" id="waMessages"></div>
+
+        <div class="wa-input-area">
+          <div class="wa-input-pill">
+            <span>😊</span>
+            <input type="text" id="waInputBox" readonly placeholder="Message" />
+            <span>📎</span>
+            <span>📷</span>
+          </div>
+          <button type="button" class="wa-send-btn" id="waSendBtn">🎤</button>
+        </div>
+
+        <!-- Keyboard Virtual untuk Simulasi Auto-Typing -->
+        <div class="ios-keyboard hidden" id="chatKeyboard"></div>
+      </div>
+      <div class="home-indicator dark" id="waHomeBar"></div>
+    </section>
+
+    <!-- Notifikasi Toast Bawah -->
+    <div class="ios-toast" id="iosToast"></div>
+  </div>
+
+  <script src="story.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
