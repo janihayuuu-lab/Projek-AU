@@ -8,13 +8,13 @@ document.addEventListener("DOMContentLoaded", () => {
     passwordHint: "Ketik sandi untuk membuka iPhone",
     notifications: []
   };
-  const threadsData = (data.messagesApp && data.messagesApp.threads) || (data.whatsapp && data.whatsapp.chats) || [];
+  const threadsData = (data.messagesApp && data.messagesApp.threads) || [];
 
-  // Cadangan otomatis jika folder assets/ belum diisi foto
+  // Cadangan foto otomatis sebelum kamu unggah fotomu sendiri
   const fallbackLock = "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80";
   const fallbackHome = "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=800&q=80";
   const fallbackW1 = "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80";
-  const fallbackW2 = "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80";
+  const fallbackW2 = "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80";
   const fallbackW3 = "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=80";
   const fallbackPfp = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80";
 
@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
   bindImageWithFallback(document.getElementById("widgetImg2"), images.widgetPhoto2, fallbackW2);
   bindImageWithFallback(document.getElementById("widgetImg3"), images.widgetPhoto3, fallbackW3);
 
-  // Isi Waktu, Tanggal & Notifikasi Lock Screen
+  // Waktu, Tanggal & Notifikasi Lock Screen
   document.getElementById("sbTime").textContent = phone.time.replace(".", ":");
   document.getElementById("lockClock").textContent = phone.time;
   document.getElementById("lockDate").textContent = phone.dateWeather;
@@ -58,10 +58,10 @@ document.addEventListener("DOMContentLoaded", () => {
   lockNotifsEl.innerHTML = "";
   (phone.notifications || []).forEach(n => {
     const iconHtml = n.app === "Calendar"
-      ? `<div class="notif-icon"><small style="font-size:9px;color:#ff3b30;letter-spacing:0.3px">WED</small><span style="font-size:18px;font-weight:400;line-height:1">28</span></div>`
-      : `<div class="notif-icon notif-msg-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.13 1.05 4.06 2.75 5.49L4 21l4.75-2.05c1.03.27 2.12.42 3.25.42 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg></div>`;
+      ? `<div class="notif-icon"><small style="font-size:8px;letter-spacing:0.3px">WED</small><span style="font-size:17px;font-weight:500;line-height:1">28</span></div>`
+      : `<div class="notif-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.13 1.05 4.06 2.75 5.49L4 21l4.75-2.05c1.03.27 2.12.42 3.25.42 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg></div>`;
     lockNotifsEl.innerHTML += `
-      <div class="notif-card" data-notif-app="${n.app}">
+      <div class="notif-card liquid-glass" data-notif-app="${n.app}">
         ${iconHtml}
         <div class="notif-body">
           <div class="notif-head"><span>${n.title}</span><small>${n.time}</small></div>
@@ -71,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
   });
 
-  // Bangun iOS Virtual Keyboard
+  // Keyboard Virtual iOS
   const KB_ROWS = [
     ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
     ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
@@ -99,9 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
         else if (key === "OK") { btn.textContent = "OK"; btn.classList.add("ok-key"); }
         else { btn.textContent = key.toLowerCase(); }
 
-        if (interactive) {
-          btn.addEventListener("click", () => handlePassKey(key));
-        }
+        if (interactive) btn.addEventListener("click", () => handlePassKey(key));
         rowDiv.appendChild(btn);
       });
       container.appendChild(rowDiv);
@@ -111,7 +109,7 @@ document.addEventListener("DOMContentLoaded", () => {
   buildKeyboard("passKeyboard", true);
   buildKeyboard("chatKeyboard", false);
 
-  // Navigasi & Gestur Usap
+  // Navigasi Layar & Gestur Usap
   const lockScreen = document.getElementById("lockScreen");
   const passScreen = document.getElementById("passScreen");
   const homeScreen = document.getElementById("homeScreen");
@@ -128,27 +126,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   let startY = 0;
-
-  // Gestur Usap ke Atas di Lock Screen (Sentuh & Mouse)
-  lockScreen.addEventListener("touchstart", e => {
-    startY = e.touches[0].clientY;
-  }, { passive: true });
-
+  lockScreen.addEventListener("touchstart", e => { startY = e.touches[0].clientY; }, { passive: true });
   lockScreen.addEventListener("touchend", e => {
-    const deltaY = startY - e.changedTouches[0].clientY;
-    if (deltaY > 30) showScreen(passScreen);
+    if (startY - e.changedTouches[0].clientY > 30) showScreen(passScreen);
   });
-
   lockScreen.addEventListener("click", e => {
     if (!e.target.closest(".shortcut-btn")) showScreen(passScreen);
   });
 
-  // Gestur Tarik Control Center dari Atas
   const shell = document.getElementById("iphoneShell");
-  shell.addEventListener("touchstart", e => {
-    startY = e.touches[0].clientY;
-  }, { passive: true });
-
+  shell.addEventListener("touchstart", e => { startY = e.touches[0].clientY; }, { passive: true });
   shell.addEventListener("touchend", e => {
     const diffY = e.changedTouches[0].clientY - startY;
     if (startY < 75 && diffY > 50) controlCenter.classList.add("open");
@@ -170,6 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.getElementById("lockAgainBtn").addEventListener("click", () => {
     passDisplay.value = "";
+    controlCenter.classList.remove("open");
     showScreen(lockScreen);
   });
   document.getElementById("togglePassEye").addEventListener("click", () => {
@@ -193,22 +181,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     } else if (key.length === 1) passDisplay.value += key.toLowerCase();
   }
-
-  // Home Screen Swipe + Page Dots
-  const homePages = document.getElementById("homePages");
-  const dots = document.querySelectorAll(".dot");
-
-  homePages.addEventListener("scroll", () => {
-    const pageIndex = Math.round(homePages.scrollLeft / homePages.clientWidth);
-    dots.forEach((d, idx) => d.classList.toggle("active", idx === pageIndex));
-  });
-
-  dots.forEach(dot => {
-    dot.addEventListener("click", () => {
-      const idx = Number(dot.dataset.page);
-      homePages.scrollTo({ left: idx * homePages.clientWidth, behavior: "smooth" });
-    });
-  });
 
   // Control Center
   statusBar.addEventListener("click", () => controlCenter.classList.toggle("open"));
@@ -241,12 +213,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const msgSendBtn = document.getElementById("msgSendBtn");
   const chatKeyboard = document.getElementById("chatKeyboard");
 
-  document.getElementById("openMessagesBtn").addEventListener("click", () => {
-    showScreen(msgApp, true);
-  });
-  document.getElementById("exitMsgBtn").addEventListener("click", () => {
-    showScreen(homeScreen, false);
-  });
+  document.getElementById("openMessagesBtn").addEventListener("click", () => showScreen(msgApp, true));
+  document.getElementById("exitMsgBtn").addEventListener("click", () => showScreen(homeScreen, false));
 
   function renderThreads() {
     msgThreadList.innerHTML = "";
@@ -266,10 +234,10 @@ document.addEventListener("DOMContentLoaded", () => {
       `;
     });
 
-    const dockBadge = document.getElementById("msgDockBadge");
-    if (dockBadge) {
-      dockBadge.textContent = totalUnread;
-      dockBadge.style.display = totalUnread > 0 ? "block" : "none";
+    const msgBadge = document.getElementById("msgBadge");
+    if (msgBadge) {
+      msgBadge.textContent = totalUnread;
+      msgBadge.style.display = totalUnread > 0 ? "grid" : "none";
     }
 
     document.querySelectorAll(".thread-item").forEach(item => {
@@ -308,11 +276,8 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderBubbles() {
     msgBubbles.innerHTML = "";
     (activeThread.messages || []).forEach(m => {
-      if (m.type === "date") {
-        msgBubbles.innerHTML += `<div class="date-chip">${m.text}</div>`;
-      } else {
-        msgBubbles.innerHTML += `<div class="imsg-bubble ${m.sender}">${m.text}</div>`;
-      }
+      if (m.type === "date") msgBubbles.innerHTML += `<div class="date-chip">${m.text}</div>`;
+      else msgBubbles.innerHTML += `<div class="imsg-bubble ${m.sender}">${m.text}</div>`;
     });
     msgBubbles.scrollTop = msgBubbles.scrollHeight;
   }
