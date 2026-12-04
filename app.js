@@ -204,7 +204,7 @@ document.addEventListener("DOMContentLoaded", () => {
     el.addEventListener("click", () => showToast(el.dataset.toast));
   });
 
-  // APLIKASI MESSAGES (iMessage + Auto-Typing)
+  // APLIKASI MESSAGES (Grup Partner in Crime & Personal Mama)
   const msgThreadList = document.getElementById("msgThreadList");
   const msgRoom = document.getElementById("msgRoom");
   const msgBubbles = document.getElementById("msgBubbles");
@@ -275,8 +275,14 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderBubbles() {
     msgBubbles.innerHTML = "";
     (activeThread.messages || []).forEach(m => {
-      if (m.type === "date") msgBubbles.innerHTML += `<div class="date-chip">${m.text}</div>`;
-      else msgBubbles.innerHTML += `<div class="imsg-bubble ${m.sender}">${m.text}</div>`;
+      if (m.type === "date") {
+        msgBubbles.innerHTML += `<div class="date-chip">${m.text}</div>`;
+      } else {
+        const senderTag = (activeThread.isGroup && m.sender === "them" && m.senderName)
+          ? `<span style="display:block;font-size:11px;font-weight:600;opacity:0.65;margin-bottom:2px;">${m.senderName}</span>`
+          : "";
+        msgBubbles.innerHTML += `<div class="imsg-bubble ${m.sender}">${senderTag}${m.text}</div>`;
+      }
     });
     msgBubbles.scrollTop = msgBubbles.scrollHeight;
   }
