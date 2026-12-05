@@ -1,81 +1,266 @@
 const AU_DATA = {
   // ==========================================
-  // 1. PUSAT FOTO (Wallpaper, Widget & Profil)
+  // 1. PUSAT FOTO (Wallpaper, Widget & Profil - Tetap)
   // ==========================================
   images: {
     lockWallpaper: "./assets/lockscreen.jpg",
     homeWallpaper: "./assets/homescreen.jpg",
 
-    // 3 Widget Foto Halaman 1
-    widgetPhoto1: "./assets/widget1.jpg", // Kotak 2x2 kiri atas
-    widgetPhoto2: "./assets/widget2.jpg", // Persegi panjang lebar 4x2 tengah
-    widgetPhoto3: "./assets/widget3.jpg", // Kotak 2x2 kanan bawah
+    // 3 Widget Foto
+    widgetPhoto1: "./assets/widget1.jpg",
+    widgetPhoto2: "./assets/widget2.jpg",
+    widgetPhoto3: "./assets/widget3.jpg",
 
-    // Foto Profil Grup & Anggota
+    // Foto Profil Grup & Kontak Teman
     pfpGroup: "./assets/pfp-pic.jpg",
-    pfpAuriga: "./assets/pfp-auriga.jpg",
-    pfpKaivan: "./assets/pfp-kaivan.jpg",
-    pfpBentala: "./assets/pfp-bentala.jpg"
+    pfpAlexo: "./assets/pfp-alexo.jpg",
+    pfpSasha: "./assets/pfp-sasha.jpg",
+    pfpEzekiel: "./assets/pfp-ezekiel.jpg",
+    pfpNathaniel: "./assets/pfp-nathaniel.jpg"
   },
 
   // ==========================================
-  // 2. PENGATURAN LOCK SCREEN & SANDI
+  // 2. PENGATURAN LOCK SCREEN & SANDI (HP Eleazar)
   // ==========================================
   phone: {
-    time: "04.22",
-    dateWeather: "Thu 7, 18°",
+    owner: "Eleazar Gabriel Windsor",
+    time: "12.30",
+    dateWeather: "Thu 7, 24°",
     password: "senja",
     passwordHint: "Ketik sandi untuk membuka iPhone",
     notifications: [
       {
-        app: "Calendar",
-        title: "Calendar",
-        body: "06.10 - Sarapan di Roti Gempol",
+        app: "Books",
+        title: "01. Whispers Under the Noon Sun",
+        body: "Buka kunci lalu buka aplikasi Books untuk mulai membaca",
         time: "now"
       },
       {
-        app: "Messages",
-        title: "Partner in Crime",
-        body: "Auriga: Awas kalau nanti pagi telat lagi ke Roti Gempol",
-        time: "now"
+        app: "Calendar",
+        title: "Calendar",
+        body: "16.30 - Latihan Sore & Kumpul Asrama Solis",
+        time: "15m ago"
       }
     ]
   },
 
   // ==========================================
-  // 3. DATA MESSAGES (Khusus Group Chat)
+  // 3. DATA BAB NARASI (Aplikasi Books)
+  // ==========================================
+  booksApp: {
+    chapters: [
+      {
+        id: "ch-01",
+        num: "01",
+        title: "Whispers Under the Noon Sun",
+        unlocked: true,
+        nextAction: "next-chapter",
+        nextChapterId: "ch-02",
+        buttonLabel: "Lanjut ke 02 — An Uninvited Roommate",
+        paragraphs: [
+          "Cahaya matahari tengah hari menembus dinding kaca raksasa di sisi timur kantin Akademi Aethelgard, memantulkan kilau keemasan di atas meja marmer panjang yang ditempati oleh Astral Bloodline. Suasana istirahat kedua siang itu berjalan seperti biasa—riuh rendah percakapan para siswa berpadu dengan denting alat makan yang beradu. Di meja sudut yang menghadap langsung ke taman luar, kelima anggota lingkaran elite tersebut tengah menikmati hidangan makan siang mereka dalam ketenangan yang santai.",
+          "Namun, ketenangan itu mendadak terhenti ketika Alexander Tristan Llewellyn meletakkan garpunya dengan gerakan cukup keras. Pemuda berstatus Alpha Dominan itu menatap keempat rekannya satu per satu dengan sorot mata yang tidak biasanya terlihat begitu serius.",
+          "\"Kalian harus tahu apa yang aku alami kemarin malam,\" ucapnya dengan penuh kesungguhan, sebelum memasukkan satu butir daging giling yang dibentuk bulat ke dalam mulutnya terlebih dahulu, mengunyahnya perlahan seolah sedang membangun ketegangan.",
+          "Belum sempat Alexander melanjutkan kalimatnya, Sasha Dimitri Volkov yang duduk di seberangnya langsung menyela dengan nada datar. \"Kemarin malam, bukankah kau hanya tidur?\"",
+          "Sontak Alexander menaikkan sebelah alisnya dan menatap Sasha dengan ekspresi heran. Ia menunjuk dadanya sendiri dengan telunjuk. \"Apa? Aku hanya tidur? Kemarin malam aku pergi ke perpustakaan, tahu!\"",
+          "Sasha ikut mengerutkan kening, tampak benar-benar bingung dengan bantahan rekannya itu. \"Tetapi aku bersumpah, kemarin malam aku berpapasan denganmu di koridor asrama. Kau bahkan mengatakan hendak tidur lebih awal, dan aku juga melihatmu masuk ke dalam kamarmu dengan mata kepalaku sendiri.\"",
+          "Alexander tentu saja tetap mengelak. Faktanya, ia memang menghabiskan waktu berjam-jam di ruang baca utama hingga larut malam. \"Aku juga sungguh-sungguh berada di perpustakaan kemarin. Aku belum menyelesaikan pencarian referensi untuk tugas sejarah.\"",
+          "\"Lalu, sosok yang kulihat semalam itu siapa?\" tanya Sasha, suaranya mulai merendah.",
+          "\"Hentikan dulu pembahasan itu!\" potong Alexander cepat sembari mengangkat sebelah tangannya. \"Sekarang aku ingin menceritakan pengalamanku terlebih dahulu. Malam itu, sekitar pukul sepuluh lebih tiga puluh menit, aku baru saja melangkah keluar dari pintu perpustakaan. Begitu aku keluar, aku merasa suasananya langsung berubah drastis dibandingkan saat di dalam ruangan. Udara tiba-tiba terasa sangat dingin dan sunyi sekali—benar-benar sunyi tanpa suara apa pun.\"",
+          "Keempat rekannya kini sepenuhnya memusatkan perhatian kepadanya. Makanan di piring masing-masing seolah terlupakan sejenak.",
+          "\"Aku tentu saja tidak ingin ambil pusing,\" lanjut Alexander, suaranya sedikit merendah saat mengingat kembali sensasi tersebut. \"Jadi, aku mempercepat langkah untuk segera kembali ke Asrama Solis. Namun, baru beberapa langkah aku berjalan, aku merasa dari arah belakang ada yang memanggilku, 'Alexo', tetapi suara itu bukan milik salah satu dari kalian. Suaranya pelan dan mendayu-dayu. Lama-kelamaan suara itu terdengar semakin dekat, rasanya seperti bisikan yang berada tepat di sebelah telingaku, padahal aku sama sekali tidak mendengar suara langkah kaki apa pun. Seketika bulu kudukku meremang.\"",
+          "Eleazar Gabriel Windsor yang sedari tadi menyimak sambil menyandarkan punggungnya ke kursi, sedikit mencondongkan tubuh ke depan, sementara saudara kembarnya, Ezekiel Raphael Aldridge, hanya diam mengamati perubahan raut wajah Alexander.",
+          "\"Dengan segenap jiwaku yang rasanya hampir melayang, aku memberanikan diri untuk menoleh ke belakang dan... tidak ada siapa-siapa di sana,\" tutur Alexander. \"Antara semakin takut atau heran, aku pun kembali melangkah cepat. Akan tetapi, rasanya masih ada sesuatu yang membuntuti dari belakang. Punggungku terasa sangat dingin seolah sedang ditempeli es, sebelum akhirnya sensasi itu menghilang begitu saja.\"",
+          "Sasha terdiam beberapa detik mencerna cerita tersebut, lalu bergumam pelan, \"Jadi, sosok yang kulihat masuk ke kamarmu waktu itu juga penampakan.\"",
+          "\"Tepat sekali, karena pada jam segitu aku masih berkutat dengan buku-buku di perpustakaan,\" sahut Alexander, sebelum matanya melebar sedikit seolah baru menyadari sebuah keterkaitan yang mengerikan. \"Tunggu dulu... lalu yang masuk ke kamarku semalam itu apa? Jangan-jangan yang menggerakkan gelas tadi dini hari adalah sosok itu!\"",
+          "Nathaniel Gideon Pemberton, yang sejak awal lebih banyak mendengarkan dalam diam, menatap Alexander dengan sorot mata tajam namun tenang. \"Ada apa dengan gelas?\"",
+          "\"Nah, aku sempat melupakannya karena terlalu mengantuk, tetapi baru saja dini hari tadi—sekitar pukul tiga—aku terbangun karena merasa haus,\" jelas Alexander sambil menghela napas panjang. \"Saat tanganku hendak meraih gelas di atas nakas, gelas itu tiba-tiba jatuh begitu saja, padahal aku yakin sekali belum menyentuhnya sama sekali. Anehnya lagi, gelas kaca itu tidak pecah saat menyentuh lantai, melainkan bergerak-gerak dan berputar sendiri seperti sedang dimainkan oleh seseorang.\"",
+          "\"Lalu apa yang kau lakukan?\" tanya Ezekiel, kali ini ikut bersuara dengan nada penasaran.",
+          "\"Dalam hati aku hanya membatin, 'Apa lagi ini?'\" jawab Alexander dengan wajah datar. \"Setelah itu, aku langsung memungut gelas tersebut, tidak peduli lagi dengan rasa hausku, lalu segera naik ke tempat tidur dan memejamkan mata, mengabaikan apa pun yang terjadi di sekitarku.\"",
+          "Keheningan sejenak menyelimuti meja Astral Bloodline. Di luar dinding kaca, sinar matahari siang bersinar begitu terik, menerangi dedaunan hijau yang bergoyang pelan tertiup angin musim panas. Namun, kontras dengan pemandangan cerah di balik kaca tersebut, hawa dingin seolah merambat pelan di tengkuk mereka masing-masing.",
+          "Eleazar menghela napas pelan sambil menggelengkan kepala. \"Entah harus menyebutmu sangat berani atau terlalu pasrah karena bisa kembali tidur setelah melihat gelas bergerak sendiri, Alexo.\"",
+          "\"Setidaknya kita tahu satu hal,\" ujar Nathaniel pelan, pandangannya beralih menatap pantulan bayangan mereka di dinding kaca kantin yang terang benderang. \"Di akademi sebesar dan setua ini, tidak semua penghuninya tunduk pada aturan siang ataupun malam.\"",
+          "Alexander hanya bergidik pelan, lalu kembali mengambil garpunya, berusaha mengusir sisa merinding yang entah mengapa masih terasa nyata meski matahari berada tepat di atas kepala."
+        ]
+      },
+      {
+        id: "ch-02",
+        num: "02",
+        title: "An Uninvited Roommate",
+        unlocked: true,
+        nextAction: "trigger-chat",
+        buttonLabel: "Selesai Bab 02 & Kembali ke Beranda",
+        paragraphs: [
+          "Alexander kembali menusuk sepotong daging di piringnya, meski selera makannya tampak sedikit berkurang setelah menceritakan kejadian semalam. Di sampingnya, Ezekiel menatap tajam ke arah tumpukan buku catatan yang tergeletak di ujung meja marmer, tepat di sebelah nampan makan milik Alexander.",
+          "\"Setelah ini, apakah kau masih harus mencari referensi lagi?\" tanya Ezekiel dengan nada tenang, namun menyiratkan rasa penasaran.",
+          "Alexander menghela napas panjang sembari menyandarkan punggungnya ke sandaran kursi. \"Iya, dan aku terpaksa harus pergi ke perpustakaan pada malam hari lagi, sebab hari ini aku ada kegiatan ekstrakurikuler hingga sore menjelang petang.\"",
+          "Mendengar jawaban tersebut, Eleazar yang duduk berdampingan dengan saudara kembarnya langsung menimpali dengan gerakan yang nyaris identik—menopang dagu dengan sebelah tangan. \"Kau tidak takut?\"",
+          "\"Tidak takut?\" ulang Alexander dengan nada suara yang sedikit meninggi, menatap Eleazar seolah pertanyaan itu terdengar mustahil. \"Jantungku sudah hampir copot rasanya setiap kali mengingat lorong gelap di depan perpustakaan itu. Namun, jantungku akan sungguhan copot apabila tugas sejarahku tidak selesai tepat waktu.\"",
+          "Keempat rekannya hanya bertukar pandang, menahan senyum tipis melihat seorang Alpha Dominan yang biasanya tampak gagah di lapangan justru terlihat begitu tertekan oleh urusan tugas dan makhluk tak kasatmata. Namun, ekspresi Alexander segera berubah menjadi lebih gelisah saat ia mencondongkan tubuh ke tengah meja, merendahkan suaranya agar tidak terdengar oleh siswa dari meja sebelah.",
+          "\"Akan tetapi, ada satu hal yang jauh lebih kupikirkan daripada pergi ke perpustakaan,\" ujar Alexander penuh harap sambil menatap keempat temannya secara bergantian. \"Aku masih memikirkan sosok yang berada di dalam kamarku. Bagaimana jika dia terus-terusan berada di sana dan kembali menggangguku malam ini? Tolong kalian usirkan, ya! Masa aku harus berduaan dengannya di dalam kamar? Huh, merinding sekali membayangkannya!\"",
+          "Sasha tersedak pelan saat hendak menyesap minumannya, lalu meletakkan gelasnya dengan ekspresi tak percaya. \"Kau meminta kami mengusir penampakan? Alexo, feromon kasta atas sekalipun tidak dirancang untuk mengintimidasi hantu.\"",
+          "\"Setidaknya kalian memiliki aura yang jauh lebih mengintimidasi daripada diriku,\" balas Alexander tidak mau kalah, melirik ke arah si kembar Aethel dan Nathaniel secara bergantian. \"Siapa tahu hantu itu segan melihat kalian berempat masuk ke kamarku.\"",
+          "Ezekiel dan Eleazar saling melirik sejenak dalam diam—komunikasi tanpa kata yang sudah menjadi kebiasaan alami bagi kedua saudara kembar tersebut—sebelum akhirnya Eleazar mengangguk kecil.",
+          "\"Baiklah, sepulang dari kegiatan ekstrakurikuler nanti, kami akan mampir sebentar ke kamarmu untuk memeriksa keadaan,\" ujar Ezekiel datar, meski sudut bibirnya terangkat sedikit menahan tawa.",
+          "\"Benarkah? Terima kasih banyak, kalian memang penyelamatku!\" seru Alexander dengan wajah yang seketika kembali cerah, beban di pundaknya terasa jauh lebih ringan.",
+          "Nathaniel hanya menggelengkan kepala pelan sambil menutup buku catatannya. \"Pastikan saja nanti malam kau benar-benar pulang ke kamar sendirian, Alexo, bukan versi lain dari dirimu yang sudah lebih dulu tidur di balik selimut.\"",
+          "Kalimat tenang dari Nathaniel itu sontak membuat senyum di wajah Alexander kembali luntur, sementara cahaya matahari siang di balik dinding kaca kantin terasa tidak lagi sehangat beberapa menit yang lalu."
+        ]
+      },
+      {
+        id: "ch-03",
+        num: "03",
+        title: "An Unnatural Stillness",
+        unlocked: false,
+        nextAction: "finish",
+        buttonLabel: "Selesai Membaca Bagian 03",
+        paragraphs: [
+          "Lonceng penanda berakhirnya jam pelajaran berdentang nyaring membelah langit sore Akademi Aethelgard yang mulai merona jingga. Para siswa berhamburan keluar dari gedung kelas utama, memenuhi selasar dengan langkah kaki yang tergesa menuju asrama masing-masing ataupun ruang kegiatan ekstrakurikuler.",
+          "Di tengah keramaian koridor lantai dua, layar ponsel milik Eleazar bergetar pelan, menampilkan beberapa notifikasi beruntun dari ruang obrolan grup Astral Bloodline.",
+          { type: "quote", text: "Alexo: Teman-timun, kalian saja, ya, yang mengecek kamarku, soalnya aku dan Ezekiel ada rapat MPK dadakan." },
+          "Eleazar menghentikan langkahnya sejenak, menatap layar ponsel dengan sebelah alis terangkat sebelum menghela napas panjang. Tidak lama kemudian, balasan dari kedua rekannya yang lain bermunculan di layar.",
+          { type: "quote", text: "Sasha: Teman-timun? Kau bahkan masih sempat membuat plesetan di saat seperti ini.\nEleazar: Baiklah, kebetulan aku juga tidak ada jadwal latihan sore ini. Aku akan menyusul ke Asrama Solis bersama kalian.\nNathaniel: Aku sudah berada di lobi asrama. Kutunggu di depan pintu kamar Alexo.\nAlexo: Terima kasih banyak! Jangan lupa periksa bagian kolong meja dan lemari pakaiannya." },
+          "Eleazar mengunci layar ponselnya dan memasukkannya ke dalam saku jas seragam, lalu bergegas berjalan menuju sayap timur tempat Asrama Solis berdiri megah. Setibanya di lantai tiga asrama, Sasha dan Nathaniel sudah berdiri menunggu di depan pintu kamar bernomor 304.",
+          "Tanpa banyak bicara, Eleazar memutar kenop pintu menggunakan kunci cadangan yang memang selalu disimpan oleh anggota lingkaran mereka untuk keadaan darurat, lalu mendorong daun pintu kayu mahoni itu hingga terbuka lebar.",
+          "Ketiganya melangkah masuk secara bersamaan. Suasana di dalam kamar tampak rapi dan normal sebagaimana mestinya kamar seorang siswa tingkat sebelas. Cahaya matahari sore menyelinap masuk melalui celah tirai jendela, menerangi meja belajar yang dipenuhi tumpukan buku sejarah serta sebuah gelas kaca bening yang berdiri tegak di atas nakas di samping tempat tidur.",
+          "Sasha berjalan menuju sisi ranjang dan memeriksa bagian kolongnya dengan saksama, sementara Nathaniel membuka pintu lemari pakaian dan melirik ke dalam kamar mandi. Eleazar sendiri berdiri di tengah ruangan, mengedarkan pandangannya ke setiap sudut langit-langit dan jendela yang terkunci rapat.",
+          "Tidak ada apa-apa di sana. Tidak ada benda yang berpindah tempat, tidak ada bayangan mencurigakan, dan tidak ada tanda-tanda keberadaan siapa pun selain mereka bertiga.",
+          "Namun, seiring berlalunya beberapa detik dalam diam, ketiganya menyadari satu hal yang terasa janggal.",
+          "Kamar itu terasa sunyi. Teramat sangat sunyi.",
+          "Bukan sekadar hening karena tidak ada orang yang berbicara, melainkan kesunyian yang terasa pekat dan tidak wajar. Suara langkah kaki penghuni asrama lain yang biasanya terdengar samar dari balik dinding koridor seolah lenyap sepenuhnya. Bahkan, deru angin sore yang menggoyangkan pepohonan di luar jendela pun tidak menghasilkan suara sedikit pun di dalam ruangan tersebut—seolah seluruh kamar itu terisolasi dalam ruang hampa udara.",
+          "Sasha berdiri tegak kembali, menatap sekeliling ruangan dengan kening berkerut tipis. Sebagai seorang Ultima yang memiliki kepekaan insting di atas rata-rata, ia bisa merasakan atmosfer yang terasa dingin dan berat, meskipun tidak ada ancaman nyata yang terlihat oleh mata.",
+          "\"Tidak ada apa-apa,\" ujar Nathaniel memecah keheningan yang mencekam itu, suaranya terdengar begitu jelas memantul di dinding kamar.",
+          "Eleazar mengangguk pelan, meski ia sempat melirik sekilas ke arah gelas kaca di atas nakas sebelum berbalik menuju pintu keluar. \"Ya, semuanya terlihat bersih dan normal. Sebaiknya kita segera keluar dan mengabari Alexo agar dia tidak terus-terusan gelisah saat rapat.\"",
+          "Mereka bertiga pun melangkah keluar dari kamar dan menutup kembali pintunya dengan rapat. Begitu pintu terkunci, suara riuh rendah aktivitas siswa dari lantai bawah kembali terdengar jelas di telinga mereka, menghapus seketika rasa sunyi yang aneh tadi. Meskipun tidak terjadi peristiwa apa pun di dalam sana, kesan hening yang ganjil itu masih menyisakan tanda tanya kecil di benak ketiganya saat mereka beranjak meninggalkan koridor tersebut."
+        ]
+      }
+    ]
+  },
+
+  // ==========================================
+  // 4. DATA MESSAGES (Grup Astral Bloodline & Kontak Teman)
   // ==========================================
   messagesApp: {
     threads: [
       {
-        id: "partner-in-crime",
-        name: "Partner in Crime",
+        id: "astral-bloodline",
+        name: "Astral Bloodline",
         isGroup: true,
         pfp: "pfpGroup",
-        time: "04:22",
-        unread: 1,
-        preview: "Auriga: Awas kalau nanti pagi telat lagi ke Roti Gempol",
+        time: "12:30",
+        unread: 0,
+        preview: "Alexo: Nanti sore jangan lupa mampir ke kamar 304 ya",
         messages: [
-          { type: "date", text: "Today 04:20" },
-          { sender: "them", senderName: "Kaivan", text: "Udah pada bangun belum?", time: "04:20" },
-          { sender: "them", senderName: "Auriga", text: "Awas kalau nanti pagi telat lagi ke Roti Gempol", time: "04:22" }
+          { type: "date", text: "Today 12:28" },
+          { sender: "them", senderName: "Sasha", pfp: "pfpSasha", text: "Referensi sejarahmu sudah ketemu sebagian?", time: "12:28" },
+          { sender: "them", senderName: "Alexo", pfp: "pfpAlexo", text: "Baru setengah, sisanya harus kuambil malam ini di ruang baca utama.", time: "12:29" },
+          { sender: "them", senderName: "Alexo", pfp: "pfpAlexo", text: "Nanti sore jangan lupa mampir ke kamar 304 ya", time: "12:30" }
+        ],
+        // Pesan pembuka saat Stage 2 (setelah Bab 02) aktif
+        incomingOnStage2: [
+          { type: "date", text: "Today 16:45" },
+          {
+            sender: "them",
+            senderName: "Alexo",
+            pfp: "pfpAlexo",
+            text: "Teman-timun, kalian saja, ya, yang mengecek kamarku, soalnya aku dan Ezekiel ada rapat MPK dadakan.",
+            time: "16:45"
+          }
         ],
         script: [
           {
-            text: "Udah bangun kok, ini baru siap-siap jalan",
-            time: "04:23",
+            text: "Baiklah, kebetulan aku juga tidak ada jadwal latihan sore ini. Aku akan menyusul ke Asrama Solis bersama kalian.",
+            time: "16:46",
+            preReplies: [
+              {
+                sender: "them",
+                senderName: "Sasha",
+                pfp: "pfpSasha",
+                text: "Teman-timun? Kau bahkan masih sempat membuat plesetan di saat seperti ini.",
+                time: "16:46"
+              }
+            ],
             replies: [
-              { sender: "them", senderName: "Bentala", text: "Bagus, yang lain udah pada nunggu di depan.", time: "04:23" }
-            ]
-          },
-          {
-            text: "Oke 10 menit lagi sampai",
-            time: "04:24",
-            replies: [
-              { sender: "them", senderName: "Auriga", text: "Hati-hati di jalan.", time: "04:24" }
+              {
+                sender: "them",
+                senderName: "Nathaniel",
+                pfp: "pfpNathaniel",
+                text: "Aku sudah berada di lobi asrama. Kutunggu di depan pintu kamar Alexo.",
+                time: "16:47"
+              },
+              {
+                sender: "them",
+                senderName: "Alexo",
+                pfp: "pfpAlexo",
+                text: "Terima kasih banyak! Jangan lupa periksa bagian kolong meja dan lemari pakaiannya.",
+                time: "16:47"
+              }
             ]
           }
         ]
+      },
+      {
+        id: "alexo",
+        name: "Alexander Tristan",
+        isGroup: false,
+        pfp: "pfpAlexo",
+        time: "11:45",
+        unread: 0,
+        preview: "Nanti di kantin duduk di meja sudut biasa ya",
+        messages: [
+          { type: "date", text: "Today 11:42" },
+          { sender: "them", text: "Eleazar, kau sudah selesai kelas pagi?", time: "11:42" },
+          { sender: "me", text: "Baru keluar kelas. Aku langsung ke kantin timur.", time: "11:44" },
+          { sender: "them", text: "Nanti di kantin duduk di meja sudut biasa ya", time: "11:45" }
+        ],
+        script: []
+      },
+      {
+        id: "ezekiel",
+        name: "Ezekiel Raphael",
+        isGroup: false,
+        pfp: "pfpEzekiel",
+        time: "10:15",
+        unread: 0,
+        preview: "Kunci cadangan kamar 304 masih di saku jasmu?",
+        messages: [
+          { type: "date", text: "Today 10:12" },
+          { sender: "them", text: "Kunci cadangan kamar 304 masih di saku jasmu?", time: "10:12" },
+          { sender: "me", text: "Masih kusimpan. Kenapa memangnya?", time: "10:14" },
+          { sender: "them", text: "Hanya memastikan untuk berjaga-jaga.", time: "10:15" }
+        ],
+        script: []
+      },
+      {
+        id: "sasha",
+        name: "Sasha Dimitri",
+        isGroup: false,
+        pfp: "pfpSasha",
+        time: "Yesterday",
+        unread: 0,
+        preview: "Aku baru saja berpapasan dengan Alexo di koridor asrama",
+        messages: [
+          { type: "date", text: "Yesterday 22:34" },
+          { sender: "them", text: "Aku baru saja berpapasan dengan Alexo di koridor asrama", time: "22:34" },
+          { sender: "them", text: "Dia bilang mau tidur lebih awal malam ini.", time: "22:35" },
+          { sender: "me", text: "Tumben sekali, bukannya tugas sejarahnya belum selesai?", time: "22:38" }
+        ],
+        script: []
+      },
+      {
+        id: "nathaniel",
+        name: "Nathaniel Gideon",
+        isGroup: false,
+        pfp: "pfpNathaniel",
+        time: "Yesterday",
+        unread: 0,
+        preview: "Catatan arsip sayap timur sudah kurangkum",
+        messages: [
+          { type: "date", text: "Yesterday 19:20" },
+          { sender: "me", text: "Nath, jadwal piket asrama minggu ini sudah keluar?", time: "19:18" },
+          { sender: "them", text: "Sudah, bagian kita hari Kamis sore. Catatan arsip sayap timur juga sudah kurangkum.", time: "19:20" }
+        ],
+        script: []
       }
     ]
   }
