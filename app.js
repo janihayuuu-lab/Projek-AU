@@ -15,6 +15,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const fallbackW1 = "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80";
   const fallbackW2 = "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80";
   const fallbackW3 = "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=80";
+  const fallbackW4 = "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80";
+  const fallbackW5 = "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80";
   const fallbackPfp = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80";
 
   function bindImageWithFallback(imgEl, primarySrc, fallbackSrc) {
@@ -24,6 +26,14 @@ document.addEventListener("DOMContentLoaded", () => {
       imgEl.src = fallbackSrc;
     };
     imgEl.src = primarySrc || fallbackSrc;
+  }
+
+  function pickExtraImage(preferredKeys, fallbackSrc) {
+    for (const k of preferredKeys) {
+      if (images[k]) return images[k];
+    }
+    const vals = Object.values(images).filter(Boolean);
+    return vals.length > 0 ? vals[vals.length - 1] : fallbackSrc;
   }
 
   function setBgWithFallback(el, primaryUrl, fallbackUrl) {
@@ -52,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return fallbackPfp;
   }
 
-  // Terapkan Wallpaper & 3 Widget Foto
+  // Terapkan Wallpaper & Widget Foto (Halaman 1 & Halaman 2)
   setBgWithFallback(document.getElementById("lockScreen"), images.lockWallpaper, fallbackLock);
   setBgWithFallback(document.getElementById("passScreen"), images.lockWallpaper, fallbackLock);
   setBgWithFallback(document.getElementById("homeScreen"), images.homeWallpaper, fallbackHome);
@@ -60,6 +70,16 @@ document.addEventListener("DOMContentLoaded", () => {
   bindImageWithFallback(document.getElementById("widgetImg1"), images.widgetPhoto1, fallbackW1);
   bindImageWithFallback(document.getElementById("widgetImg2"), images.widgetPhoto2, fallbackW2);
   bindImageWithFallback(document.getElementById("widgetImg3"), images.widgetPhoto3, fallbackW3);
+  bindImageWithFallback(
+    document.getElementById("widgetImg4"),
+    pickExtraImage(["widgetPhoto4", "auriga", "kaivan", "bentala", "widgetPhoto1"], fallbackW4),
+    fallbackW4
+  );
+  bindImageWithFallback(
+    document.getElementById("widgetImg5"),
+    pickExtraImage(["widgetPhoto5", "abyaz", "cakra", "widgetPhoto2"], fallbackW5),
+    fallbackW5
+  );
 
   // Waktu, Tanggal & Notifikasi Lock Screen
   document.getElementById("sbTime").textContent = phone.time.replace(".", ":");
@@ -216,14 +236,39 @@ document.addEventListener("DOMContentLoaded", () => {
   const passDisplay = document.getElementById("passDisplay");
   const passError = document.getElementById("passError");
 
+  // Navigasi Halaman 1 <-> Halaman 2 Home Screen
+  const homePagesTrack = document.getElementById("homePagesTrack");
+  const homePageDots = document.querySelectorAll("#homePageDots .page-dot");
+  let currentHomePage = 0;
+
+  function setHomePage(pageIndex) {
+    currentHomePage = Math.max(0, Math.min(1, pageIndex));
+    if (homePagesTrack) {
+      homePagesTrack.style.transform = `translateX(-${currentHomePage * 50}%)`;
+    }
+    homePageDots.forEach((dot, idx) => {
+      dot.classList.toggle("active", idx === currentHomePage);
+    });
+  }
+
+  homePageDots.forEach(dot => {
+    dot.addEventListener("click", () => setHomePage(Number(dot.dataset.page)));
+  });
+
   function showScreen(target, darkStatus = false) {
     [lockScreen, passScreen, homeScreen, msgApp].forEach(s => s && s.classList.remove("active"));
     if (target) target.classList.add("active");
+    if (target === homeScreen) setHomePage(0);
     statusBar.classList.toggle("dark-text", darkStatus);
   }
 
+  let startX = 0;
   let startY = 0;
-  lockScreen.addEventListener("touchstart", e => { startY = e.touches[0].clientY; }, { passive: true });
+
+  lockScreen.addEventListener("touchstart", e => {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
   lockScreen.addEventListener("touchend", e => {
     if (startY - e.changedTouches[0].clientY > 30) showScreen(passScreen);
   });
@@ -231,8 +276,24 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!e.target.closest(".shortcut-btn")) showScreen(passScreen);
   });
 
+  homeScreen.addEventListener("touchstart", e => {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+  homeScreen.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0 && currentHomePage === 0) setHomePage(1);
+      else if (dx > 0 && currentHomePage === 1) setHomePage(0);
+    }
+  });
+
   const shell = document.getElementById("iphoneShell");
-  shell.addEventListener("touchstart", e => { startY = e.touches[0].clientY; }, { passive: true });
+  shell.addEventListener("touchstart", e => {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
   shell.addEventListener("touchend", e => {
     const diffY = e.changedTouches[0].clientY - startY;
     if (startY < 75 && diffY > 50) controlCenter.classList.add("open");
@@ -242,6 +303,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("click", e => {
     if (e.target.closest(".home-indicator") || e.target.closest(".kb-home-bar")) {
       if (lockScreen.classList.contains("active")) showScreen(passScreen);
+      else if (homeScreen.classList.contains("active") && currentHomePage === 1) setHomePage(0);
       else if (msgApp.classList.contains("active")) showScreen(homeScreen, false);
       else if (controlCenter.classList.contains("open")) controlCenter.classList.remove("open");
     }
