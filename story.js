@@ -1,19 +1,21 @@
 const AU_DATA = {
   // ==========================================
-  // 1. PUSAT FOTO (Ubah foto widget, wallpaper & profil kontak di sini)
+  // 1. PUSAT FOTO (Wallpaper, Widget & Profil)
   // ==========================================
   images: {
     lockWallpaper: "./assets/lockscreen.jpg",
     homeWallpaper: "./assets/homescreen.jpg",
 
-    // 3 Widget Foto
+    // 3 Widget Foto Halaman 1
     widgetPhoto1: "./assets/widget1.jpg", // Kotak 2x2 kiri atas
     widgetPhoto2: "./assets/widget2.jpg", // Persegi panjang lebar 4x2 tengah
     widgetPhoto3: "./assets/widget3.jpg", // Kotak 2x2 kanan bawah
 
-    // Foto Profil Kontak Messages
-    pfpGroup: "./assets/pfp-pic.jpg", // Foto grup Partner in Crime
-    pfpMama: "./assets/pfp-mama.jpg"    // Foto kontak personal Mama
+    // Foto Profil Grup & Anggota
+    pfpGroup: "./assets/pfp-pic.jpg",
+    pfpAuriga: "./assets/pfp-auriga.jpg",
+    pfpKaivan: "./assets/pfp-kaivan.jpg",
+    pfpBentala: "./assets/pfp-bentala.jpg"
   },
 
   // ==========================================
@@ -34,14 +36,14 @@ const AU_DATA = {
       {
         app: "Messages",
         title: "Partner in Crime",
-        body: "Awas kalau nanti pagi telat lagi ...",
+        body: "Auriga: Awas kalau nanti pagi telat lagi ke Roti Gempol",
         time: "now"
       }
     ]
   },
 
   // ==========================================
-  // 3. DATA MESSAGES (Grup Partner in Crime & Mama)
+  // 3. DATA MESSAGES (Khusus Group Chat)
   // ==========================================
   messagesApp: {
     threads: [
@@ -52,43 +54,28 @@ const AU_DATA = {
         pfp: "pfpGroup",
         time: "04:22",
         unread: 1,
-        preview: "Awas kalau nanti pagi telat lagi",
+        preview: "Auriga: Awas kalau nanti pagi telat lagi ke Roti Gempol",
         messages: [
           { type: "date", text: "Today 04:20" },
-          { sender: "them", senderName: "Raka", text: "Udah pada bangun belum?", time: "04:20" },
-          { sender: "them", senderName: "Bima", text: "Awas kalau nanti pagi telat lagi ke Roti Gempol", time: "04:22" }
+          { sender: "them", senderName: "Kaivan", text: "Udah pada bangun belum?", time: "04:20" },
+          { sender: "them", senderName: "Auriga", text: "Awas kalau nanti pagi telat lagi ke Roti Gempol", time: "04:22" }
         ],
         script: [
           {
             text: "Udah bangun kok, ini baru siap-siap jalan",
             time: "04:23",
             replies: [
-              { sender: "them", senderName: "Raka", text: "Bagus, yang lain udah pada nunggu di depan.", time: "04:23" }
+              { sender: "them", senderName: "Bentala", text: "Bagus, yang lain udah pada nunggu di depan.", time: "04:23" }
             ]
           },
           {
             text: "Oke 10 menit lagi sampai",
             time: "04:24",
             replies: [
-              { sender: "them", senderName: "Bima", text: "Hati-hati di jalan.", time: "04:24" }
+              { sender: "them", senderName: "Auriga", text: "Hati-hati di jalan.", time: "04:24" }
             ]
           }
         ]
-      },
-      {
-        id: "mama",
-        name: "Mama",
-        isGroup: false,
-        pfp: "pfpMama",
-        time: "Yesterday",
-        unread: 0,
-        preview: "Jangan lupa bawa kunci cadangan ya",
-        messages: [
-          { type: "date", text: "Yesterday 21:15" },
-          { sender: "them", text: "Jangan lupa bawa kunci cadangan ya", time: "21:15" },
-          { sender: "me", text: "Siap Ma, udah dimasukin tas", time: "21:17" }
-        ],
-        script: []
       }
     ]
   }
