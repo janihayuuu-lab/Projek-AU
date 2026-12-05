@@ -60,6 +60,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (msg.pfp && images[msg.pfp]) return images[msg.pfp];
     if (msg.senderName) {
       const lower = msg.senderName.toLowerCase();
+      if (lower.includes("alexander") || lower.includes("alexo")) {
+        return images.pfpAlexo || fallbackPfp;
+      }
       for (const [key, val] of Object.entries(images)) {
         if (lower.includes(key.toLowerCase()) || key.toLowerCase().includes(lower.split(" ")[0])) {
           return val;
@@ -117,10 +120,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // ============================================================
   // SISTEM ALUR CERITA BERTAHAP (NOTIFIKASI + EFEK MEREDUP APP)
   // ============================================================
-  // Stage 1: Buka Books & baca Bab 01 - 02
-  // Stage 2: Notifikasi Astral Bloodline masuk -> Buka Messages -> Chat
-  // Stage 3: Bab 03 terbuka -> Buka Books & baca Bab 03
-  // Stage 4: Selesai bagian ini
   let storyStage = 1;
   let currentChapterIndex = 0;
 
@@ -159,7 +158,7 @@ document.addEventListener("DOMContentLoaded", () => {
       showTopBanner(
         "messages",
         "Messages • Astral Bloodline",
-        "Alexo",
+        "Alexander",
         "Teman-timun, kalian saja, ya, yang mengecek kamarku, soalnya aku dan Ezekiel ada rapat MPK dadakan."
       );
     } else if (storyStage === 3) {
@@ -197,7 +196,6 @@ document.addEventListener("DOMContentLoaded", () => {
     iosBanner.classList.add("hidden");
   }
 
-  // Ketuk Banner Notifikasi Atas -> Langsung arahkan sesuai urutan cerita
   iosBanner.addEventListener("click", () => {
     if (lockScreen.classList.contains("active") || passScreen.classList.contains("active")) {
       showScreen(passScreen);
@@ -553,7 +551,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const nextIdx = chapters.findIndex(c => c.id === ch.nextChapterId);
         if (nextIdx !== -1) renderChapter(nextIdx);
       } else if (ch.nextAction === "trigger-chat") {
-        // Selesai Bab 02 -> Masuk Stage 2 (Messages Astral Bloodline)
         if (storyStage === 1) {
           storyStage = 2;
           setPhoneTime("16.45");
@@ -596,7 +593,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ============================================================
-  // APLIKASI MESSAGES (Astral Bloodline & Kontak Teman)
+  // APLIKASI MESSAGES (Astral Bloodline & Kontak Nama Depan)
   // ============================================================
   const msgThreadList = document.getElementById("msgThreadList");
   const msgSearchBox = document.getElementById("msgSearchBox");
