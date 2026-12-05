@@ -112,8 +112,8 @@ const AU_DATA = {
         num: "03",
         title: "An Unnatural Stillness",
         unlocked: false,
-        nextAction: "finish",
-        buttonLabel: "Selesai Membaca Bagian 03",
+        nextAction: "trigger-chat-2",
+        buttonLabel: "Selesai Bab 03 & Kabari Grup",
         paragraphs: [
           "Begitu pesan terakhir terbaca di ruang obrolan grup Astral Bloodline, Eleazar segera mengunci layar ponselnya dan memasukkannya ke dalam saku jas seragam. Tanpa membuang waktu, pemuda berstatus Aethel itu bergegas melangkah keluar dari keramaian koridor gedung kelas menuju sayap timur, tempat Asrama Solis berdiri megah di tengah cahaya langit sore yang mulai merona jingga.",
           "Setibanya di lantai tiga asrama, Sasha dan Nathaniel ternyata sudah berdiri menunggu di depan pintu kamar bernomor 304. Tanpa banyak bicara, Eleazar mengeluarkan kunci cadangan yang memang selalu disimpan oleh anggota lingkaran mereka untuk keadaan darurat, memutarnya di lubang kunci, lalu mendorong daun pintu kayu mahoni itu hingga terbuka lebar.",
@@ -151,6 +151,7 @@ const AU_DATA = {
           { sender: "them", senderName: "Alexander", pfp: "pfpAlexo", text: "Baru setengah, sisanya harus kuambil malam ini di ruang baca utama.", time: "12:29" },
           { sender: "them", senderName: "Alexander", pfp: "pfpAlexo", text: "Nanti sore jangan lupa mampir ke kamar 304 ya", time: "12:30" }
         ],
+        // Pemicu Stage 2 (Setelah Bab 02)
         incomingOnStage2: [
           { type: "date", text: "Today 16:45" },
           {
@@ -161,8 +162,14 @@ const AU_DATA = {
             time: "16:45"
           }
         ],
+        // Pembatas adegan Stage 4 (Setelah Bab 03 — The Unfiltered Report)
+        incomingOnStage4: [
+          { type: "date", text: "Today 17:25 • The Unfiltered Report" }
+        ],
         script: [
+          // --- STAGE 2: Sebelum mengecek Kamar 304 ---
           {
+            stage: 2,
             text: "Baiklah, kebetulan aku juga tidak ada jadwal latihan sore ini. Aku akan menyusul ke Asrama Solis bersama kalian.",
             time: "16:46",
             preReplies: [
@@ -188,6 +195,141 @@ const AU_DATA = {
                 pfp: "pfpAlexo",
                 text: "Terima kasih banyak! Jangan lupa periksa bagian kolong meja dan lemari pakaiannya.",
                 time: "16:47"
+              }
+            ]
+          },
+
+          // --- STAGE 4: Setelah Bab 03 (The Unfiltered Report) ---
+          {
+            stage: 4,
+            text: "Kami baru saja selesai memeriksa kamarmu. Tidak ada siapa-siapa di sana, kolong tempat tidur maupun lemari pakaian semuanya kosong. Gelas di atas nakas juga berada di tempatnya dengan aman.",
+            time: "17:25",
+            replies: [
+              {
+                sender: "them",
+                senderName: "Alexander",
+                pfp: "pfpAlexo",
+                text: "Benarkah?! Syukurlah kalau begitu. Aku benar-benar lega mendengarnya. Terima kasih banyak, kawan-kawan.",
+                time: "17:25"
+              }
+            ]
+          },
+          {
+            stage: 4,
+            text: "Sama-sama. Namun, sejujurnya suasananya sangat sunyi. Sunyi sekali hingga terasa tidak wajar. Suara langkah kaki di koridor maupun embusan angin di luar jendela sama sekali tidak terdengar dari dalam, seolah kamarmu terisolasi dalam ruang hampa.",
+            time: "17:26",
+            replies: [
+              {
+                sender: "them",
+                senderName: "Alexander",
+                pfp: "pfpAlexo",
+                text: "...",
+                time: "17:26"
+              },
+              {
+                sender: "them",
+                senderName: "Alexander",
+                pfp: "pfpAlexo",
+                text: "Eleazar, apakah kau memang harus sejujur itu?!",
+                time: "17:26"
+              },
+              {
+                sender: "them",
+                senderName: "Alexander",
+                pfp: "pfpAlexo",
+                text: "Aku tidak jadi bersyukur sekarang! Rasa legaku langsung menguap begitu saja!",
+                time: "17:26"
+              },
+              {
+                sender: "them",
+                senderName: "Sasha",
+                pfp: "pfpSasha",
+                text: "Dia hanya menyampaikan fakta di lapangan, Alexo. Memang hening sekali tadi di dalam, bahkan hawa dinginnya terasa cukup pekat.",
+                time: "17:27"
+              },
+              {
+                sender: "them",
+                senderName: "Nathaniel",
+                pfp: "pfpNathaniel",
+                text: "Benar. Begitu kami menutup pintu dari luar, suara keramaian asrama baru terdengar kembali. Seakan-akan ada sesuatu di dalam sana yang meredam seluruh suara dari luar.",
+                time: "17:27"
+              },
+              {
+                sender: "them",
+                senderName: "Alexander",
+                pfp: "pfpAlexo",
+                text: "Kalian berdua bukannya menenangkanku malah memperkeruh suasana! Bagaimana aku bisa fokus mengikuti rapat MPK kalau pikiranku terus tertuju pada kamar yang terisolasi dalam ruang hampa?!",
+                time: "17:28"
+              },
+              {
+                sender: "them",
+                senderName: "Ezekiel",
+                pfp: "pfpEzekiel",
+                text: "Pantas saja sejak tadi kau mengetuk-ngetuk pulpen ke meja dengan wajah pucat. Fokuslah terlebih dahulu pada pembahasan anggaran acara, Alexo. Ketua MPK sudah melirik ke arah kita.",
+                time: "17:28"
+              },
+              {
+                sender: "them",
+                senderName: "Alexander",
+                pfp: "pfpAlexo",
+                text: "Bagaimana aku bisa fokus jika saudara kembarmu sendiri baru saja merusak ketenangan batinku?!",
+                time: "17:28"
+              }
+            ]
+          },
+          {
+            stage: 4,
+            text: "Maaf, aku hanya tidak ingin berbohong kepadamu. Lagipula, tidak terjadi hal aneh apa pun selama kami berada di sana.",
+            time: "17:29",
+            replies: [
+              {
+                sender: "them",
+                senderName: "Sasha",
+                pfp: "pfpSasha",
+                text: "Ya, setidaknya sosok itu tidak menampakkan diri di hadapan kami. Mungkin dia hanya menyukaimu saja, Alexo.",
+                time: "17:29"
+              },
+              {
+                sender: "them",
+                senderName: "Alexander",
+                pfp: "pfpAlexo",
+                text: "Diamlah, Sasha! Jangan membuatku semakin merinding di tengah ruang rapat!",
+                time: "17:29"
+              },
+              {
+                sender: "them",
+                senderName: "Nathaniel",
+                pfp: "pfpNathaniel",
+                text: "Anggap saja kamarmu memiliki sistem kedap suara yang sangat baik. Bukankah itu justru menguntungkan agar kau bisa tidur nyenyak malam ini?",
+                time: "17:30"
+              },
+              {
+                sender: "them",
+                senderName: "Alexander",
+                pfp: "pfpAlexo",
+                text: "Tidur nyenyak apanya?! Aku bahkan mulai mempertimbangkan untuk menginap di kamar salah satu dari kalian malam ini!",
+                time: "17:30"
+              },
+              {
+                sender: "them",
+                senderName: "Ezekiel",
+                pfp: "pfpEzekiel",
+                text: "Kamar kami penuh. Selesaikan rapat ini dulu, baru kita bicarakan lagi nanti.",
+                time: "17:30"
+              }
+            ]
+          },
+          {
+            stage: 4,
+            text: "Semangat rapatnya, Alexo. Jangan lupa setelah ini kau masih harus ke perpustakaan.",
+            time: "17:31",
+            replies: [
+              {
+                sender: "them",
+                senderName: "Alexander",
+                pfp: "pfpAlexo",
+                text: "Kalian semua benar-benar tidak punya empati!",
+                time: "17:31"
               }
             ]
           }
