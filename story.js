@@ -115,11 +115,7 @@ const AU_DATA = {
         nextAction: "finish",
         buttonLabel: "Selesai Membaca Bagian 03",
         paragraphs: [
-          "Lonceng penanda berakhirnya jam pelajaran berdentang nyaring membelah langit sore Akademi Aethelgard yang mulai merona jingga. Para siswa berhamburan keluar dari gedung kelas utama, memenuhi selasar dengan langkah kaki yang tergesa menuju asrama masing-masing ataupun ruang kegiatan ekstrakurikuler.",
-          "Di tengah keramaian koridor lantai dua, layar ponsel milik Eleazar bergetar pelan, menampilkan beberapa notifikasi beruntun dari ruang obrolan grup Astral Bloodline.",
-          { type: "quote", text: "Alexo: Teman-timun, kalian saja, ya, yang mengecek kamarku, soalnya aku dan Ezekiel ada rapat MPK dadakan." },
           "Eleazar menghentikan langkahnya sejenak, menatap layar ponsel dengan sebelah alis terangkat sebelum menghela napas panjang. Tidak lama kemudian, balasan dari kedua rekannya yang lain bermunculan di layar.",
-          { type: "quote", text: "Sasha: Teman-timun? Kau bahkan masih sempat membuat plesetan di saat seperti ini.\nEleazar: Baiklah, kebetulan aku juga tidak ada jadwal latihan sore ini. Aku akan menyusul ke Asrama Solis bersama kalian.\nNathaniel: Aku sudah berada di lobi asrama. Kutunggu di depan pintu kamar Alexo.\nAlexo: Terima kasih banyak! Jangan lupa periksa bagian kolong meja dan lemari pakaiannya." },
           "Eleazar mengunci layar ponselnya dan memasukkannya ke dalam saku jas seragam, lalu bergegas berjalan menuju sayap timur tempat Asrama Solis berdiri megah. Setibanya di lantai tiga asrama, Sasha dan Nathaniel sudah berdiri menunggu di depan pintu kamar bernomor 304.",
           "Tanpa banyak bicara, Eleazar memutar kenop pintu menggunakan kunci cadangan yang memang selalu disimpan oleh anggota lingkaran mereka untuk keadaan darurat, lalu mendorong daun pintu kayu mahoni itu hingga terbuka lebar.",
           "Ketiganya melangkah masuk secara bersamaan. Suasana di dalam kamar tampak rapi dan normal sebagaimana mestinya kamar seorang siswa tingkat sebelas. Cahaya matahari sore menyelinap masuk melalui celah tirai jendela, menerangi meja belajar yang dipenuhi tumpukan buku sejarah serta sebuah gelas kaca bening yang berdiri tegak di atas nakas di samping tempat tidur.",
@@ -138,7 +134,7 @@ const AU_DATA = {
   },
 
   // ==========================================
-  // 4. DATA MESSAGES (Grup Astral Bloodline & Kontak Teman)
+  // 4. DATA MESSAGES (Grup Astral Bloodline & Kontak Nama Depan)
   // ==========================================
   messagesApp: {
     threads: [
@@ -149,19 +145,18 @@ const AU_DATA = {
         pfp: "pfpGroup",
         time: "12:30",
         unread: 0,
-        preview: "Alexo: Nanti sore jangan lupa mampir ke kamar 304 ya",
+        preview: "Alexander: Nanti sore jangan lupa mampir ke kamar 304 ya",
         messages: [
           { type: "date", text: "Today 12:28" },
           { sender: "them", senderName: "Sasha", pfp: "pfpSasha", text: "Referensi sejarahmu sudah ketemu sebagian?", time: "12:28" },
-          { sender: "them", senderName: "Alexo", pfp: "pfpAlexo", text: "Baru setengah, sisanya harus kuambil malam ini di ruang baca utama.", time: "12:29" },
-          { sender: "them", senderName: "Alexo", pfp: "pfpAlexo", text: "Nanti sore jangan lupa mampir ke kamar 304 ya", time: "12:30" }
+          { sender: "them", senderName: "Alexander", pfp: "pfpAlexo", text: "Baru setengah, sisanya harus kuambil malam ini di ruang baca utama.", time: "12:29" },
+          { sender: "them", senderName: "Alexander", pfp: "pfpAlexo", text: "Nanti sore jangan lupa mampir ke kamar 304 ya", time: "12:30" }
         ],
-        // Pesan pembuka saat Stage 2 (setelah Bab 02) aktif
         incomingOnStage2: [
           { type: "date", text: "Today 16:45" },
           {
             sender: "them",
-            senderName: "Alexo",
+            senderName: "Alexander",
             pfp: "pfpAlexo",
             text: "Teman-timun, kalian saja, ya, yang mengecek kamarku, soalnya aku dan Ezekiel ada rapat MPK dadakan.",
             time: "16:45"
@@ -190,7 +185,7 @@ const AU_DATA = {
               },
               {
                 sender: "them",
-                senderName: "Alexo",
+                senderName: "Alexander",
                 pfp: "pfpAlexo",
                 text: "Terima kasih banyak! Jangan lupa periksa bagian kolong meja dan lemari pakaiannya.",
                 time: "16:47"
@@ -200,8 +195,8 @@ const AU_DATA = {
         ]
       },
       {
-        id: "alexo",
-        name: "Alexander Tristan",
+        id: "alexander",
+        name: "Alexander",
         isGroup: false,
         pfp: "pfpAlexo",
         time: "11:45",
@@ -217,12 +212,12 @@ const AU_DATA = {
       },
       {
         id: "ezekiel",
-        name: "Ezekiel Raphael",
+        name: "Ezekiel",
         isGroup: false,
         pfp: "pfpEzekiel",
         time: "10:15",
         unread: 0,
-        preview: "Kunci cadangan kamar 304 masih di saku jasmu?",
+        preview: "Hanya memastikan untuk berjaga-jaga.",
         messages: [
           { type: "date", text: "Today 10:12" },
           { sender: "them", text: "Kunci cadangan kamar 304 masih di saku jasmu?", time: "10:12" },
@@ -233,12 +228,12 @@ const AU_DATA = {
       },
       {
         id: "sasha",
-        name: "Sasha Dimitri",
+        name: "Sasha",
         isGroup: false,
         pfp: "pfpSasha",
         time: "Yesterday",
         unread: 0,
-        preview: "Aku baru saja berpapasan dengan Alexo di koridor asrama",
+        preview: "Tumben sekali, bukannya tugas sejarahnya belum selesai?",
         messages: [
           { type: "date", text: "Yesterday 22:34" },
           { sender: "them", text: "Aku baru saja berpapasan dengan Alexo di koridor asrama", time: "22:34" },
@@ -249,12 +244,12 @@ const AU_DATA = {
       },
       {
         id: "nathaniel",
-        name: "Nathaniel Gideon",
+        name: "Nathaniel",
         isGroup: false,
         pfp: "pfpNathaniel",
         time: "Yesterday",
         unread: 0,
-        preview: "Catatan arsip sayap timur sudah kurangkum",
+        preview: "Sudah, bagian kita hari Kamis sore. Catatan arsip sayap timur juga sudah kurangkum.",
         messages: [
           { type: "date", text: "Yesterday 19:20" },
           { sender: "me", text: "Nath, jadwal piket asrama minggu ini sudah keluar?", time: "19:18" },
