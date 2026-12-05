@@ -548,6 +548,10 @@ body {
   align-items: start;
 }
 
+.page2-grid {
+  row-gap: 13px;
+}
+
 .photo-widget {
   position: relative;
   width: 100%;
@@ -702,29 +706,78 @@ body {
 
 .icon-photos,
 .icon-safari,
-.icon-mail {
+.icon-files,
+.icon-health {
   background: #ffffff;
 }
 
 .icon-camera,
-.icon-clock {
-  background: #1c1c1e;
-}
-
-.icon-weather {
-  background: #0284c7;
-}
-
-.icon-files {
-  background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
-}
-
+.icon-wallet,
+.icon-fitness,
+.icon-watch,
 .icon-voicememos {
   background: #1c1c1e;
 }
 
+.icon-weather,
+.icon-mail {
+  background: #007aff;
+}
+
+.icon-findmy,
+.icon-contacts,
+.icon-translate {
+  background: #f2f2f7;
+}
+
+.icon-podcasts {
+  background: #7e22ce;
+}
+
+.icon-books {
+  background: #ff6b00;
+}
+
+.icon-freeform {
+  background: #134e5e;
+}
+
 .icon-journal {
-  background: linear-gradient(180deg, #2e1065 0%, #1e1b4b 100%);
+  background: #141326;
+}
+
+.icon-tips {
+  background: #f59e0b;
+}
+
+.icon-folder {
+  background: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 7px;
+}
+
+.folder-mini-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+}
+
+.mini-app {
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mini-app i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
 }
 
 .icon-reminders {
