@@ -8,15 +8,34 @@ document.addEventListener("DOMContentLoaded", () => {
     passwordHint: "Ketik sandi untuk membuka iPhone",
     notifications: []
   };
-  const threadsData = (data.messagesApp && data.messagesApp.threads) || [];
+
+  function syncThreadPreview(thread) {
+    const msgs = (thread.messages || []).filter(m => m.type !== "date");
+    if (msgs.length === 0) return;
+    const last = msgs[msgs.length - 1];
+    if (last.sender === "me") {
+      thread.preview = last.text;
+    } else if (thread.isGroup && last.senderName) {
+      thread.preview = `${last.senderName}: ${last.text}`;
+    } else {
+      thread.preview = last.text;
+    }
+    if (last.time) thread.time = last.time;
+  }
+
+  // Sisakan hanya group chat (hapus chat pribadi / Mama) & sinkronkan pengirim terakhir
+  const rawThreads = (data.messagesApp && data.messagesApp.threads) || [];
+  const threadsData = rawThreads.filter(t => {
+    const isMama = (t.id || "").toLowerCase().includes("mama") || (t.name || "").toLowerCase().includes("mama");
+    return t.isGroup && !isMama;
+  });
+  threadsData.forEach(syncThreadPreview);
 
   const fallbackLock = "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80";
   const fallbackHome = "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=800&q=80";
   const fallbackW1 = "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80";
   const fallbackW2 = "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80";
   const fallbackW3 = "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=80";
-  const fallbackW4 = "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80";
-  const fallbackW5 = "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80";
   const fallbackPfp = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80";
 
   function bindImageWithFallback(imgEl, primarySrc, fallbackSrc) {
@@ -26,14 +45,6 @@ document.addEventListener("DOMContentLoaded", () => {
       imgEl.src = fallbackSrc;
     };
     imgEl.src = primarySrc || fallbackSrc;
-  }
-
-  function pickExtraImage(preferredKeys, fallbackSrc) {
-    for (const k of preferredKeys) {
-      if (images[k]) return images[k];
-    }
-    const vals = Object.values(images).filter(Boolean);
-    return vals.length > 0 ? vals[vals.length - 1] : fallbackSrc;
   }
 
   function setBgWithFallback(el, primaryUrl, fallbackUrl) {
@@ -62,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return fallbackPfp;
   }
 
-  // Terapkan Wallpaper & Widget Foto (Halaman 1 & Halaman 2)
+  // Terapkan Wallpaper & Widget Foto Halaman 1
   setBgWithFallback(document.getElementById("lockScreen"), images.lockWallpaper, fallbackLock);
   setBgWithFallback(document.getElementById("passScreen"), images.lockWallpaper, fallbackLock);
   setBgWithFallback(document.getElementById("homeScreen"), images.homeWallpaper, fallbackHome);
@@ -70,18 +81,8 @@ document.addEventListener("DOMContentLoaded", () => {
   bindImageWithFallback(document.getElementById("widgetImg1"), images.widgetPhoto1, fallbackW1);
   bindImageWithFallback(document.getElementById("widgetImg2"), images.widgetPhoto2, fallbackW2);
   bindImageWithFallback(document.getElementById("widgetImg3"), images.widgetPhoto3, fallbackW3);
-  bindImageWithFallback(
-    document.getElementById("widgetImg4"),
-    pickExtraImage(["widgetPhoto4", "auriga", "kaivan", "bentala", "widgetPhoto1"], fallbackW4),
-    fallbackW4
-  );
-  bindImageWithFallback(
-    document.getElementById("widgetImg5"),
-    pickExtraImage(["widgetPhoto5", "abyaz", "cakra", "widgetPhoto2"], fallbackW5),
-    fallbackW5
-  );
 
-  // Waktu, Tanggal & Notifikasi Lock Screen
+  // Waktu, Tanggal & Notifikasi Lock Screen (tanpa notifikasi dari Mama)
   document.getElementById("sbTime").textContent = phone.time.replace(".", ":");
   document.getElementById("lockClock").textContent = phone.time;
   document.getElementById("lockDate").textContent = phone.dateWeather;
@@ -89,7 +90,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const lockNotifsEl = document.getElementById("lockNotifs");
   lockNotifsEl.innerHTML = "";
-  (phone.notifications || []).forEach(n => {
+  const activeNotifs = (phone.notifications || []).filter(n => !(n.title || "").toLowerCase().includes("mama"));
+  activeNotifs.forEach(n => {
     const iconHtml = n.app === "Calendar"
       ? `<div class="notif-icon"><small style="font-size:8px;color:#ff3b30;letter-spacing:0.3px">WED</small><span style="font-size:17px;font-weight:400;line-height:1">28</span></div>`
       : `<div class="notif-icon notif-msg-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.13 1.05 4.06 2.75 5.49L4 21l4.75-2.05c1.03.27 2.12.42 3.25.42 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg></div>`;
@@ -370,7 +372,7 @@ document.addEventListener("DOMContentLoaded", () => {
     el.addEventListener("click", () => showToast(el.dataset.toast));
   });
 
-  // APLIKASI MESSAGES (Sistem Terang: Group Chat, Personal Chat, & Typing Indicator)
+  // APLIKASI MESSAGES (Group Chat & Typing Indicator)
   const msgThreadList = document.getElementById("msgThreadList");
   const msgSearchBox = document.getElementById("msgSearchBox");
   const msgSearchInput = document.getElementById("msgSearchInput");
@@ -482,11 +484,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (activeThread && pendingReplies.length > 0) {
       pendingReplies.forEach(r => {
         activeThread.messages.push(r);
-        if (r.type !== "date") {
-          activeThread.preview = r.senderName ? `${r.senderName}: ${r.text}` : r.text;
-          activeThread.time = r.time;
-        }
       });
+      syncThreadPreview(activeThread);
       pendingReplies = [];
       renderThreads(msgSearchInput ? msgSearchInput.value.trim().toLowerCase() : "");
     }
@@ -641,8 +640,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!delivered || !activeThread) return;
 
       activeThread.messages.push(delivered);
-      activeThread.preview = delivered.senderName ? `${delivered.senderName}: ${delivered.text}` : delivered.text;
-      activeThread.time = delivered.time;
+      syncThreadPreview(activeThread);
       renderBubbles();
       renderThreads(msgSearchInput ? msgSearchInput.value.trim().toLowerCase() : "");
 
@@ -697,8 +695,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!step) return;
 
     activeThread.messages.push({ sender: "me", text: step.text, time: step.time });
-    activeThread.preview = step.text;
-    activeThread.time = step.time;
+    syncThreadPreview(activeThread);
     renderBubbles();
     renderThreads(msgSearchInput ? msgSearchInput.value.trim().toLowerCase() : "");
 
