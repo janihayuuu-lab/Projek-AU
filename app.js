@@ -120,6 +120,11 @@ document.addEventListener("DOMContentLoaded", () => {
   // ============================================================
   // SISTEM ALUR CERITA BERTAHAP (NOTIFIKASI + EFEK MEREDUP APP)
   // ============================================================
+  // Stage 1: Books (Bab 01 & 02)
+  // Stage 2: Messages Astral Bloodline (Sebelum cek kamar 304)
+  // Stage 3: Books (Bab 03 — An Unnatural Stillness)
+  // Stage 4: Messages Astral Bloodline (04 — The Unfiltered Report)
+  // Stage 5: Selesai
   let storyStage = 1;
   let currentChapterIndex = 0;
 
@@ -173,6 +178,16 @@ document.addEventListener("DOMContentLoaded", () => {
         "03. An Unnatural Stillness",
         "Bab baru terbuka — ketuk Books untuk melanjutkan cerita"
       );
+    } else if (storyStage === 4) {
+      openMessagesBtn.classList.add("target-guided");
+      booksBadge.style.display = "none";
+
+      showTopBanner(
+        "messages",
+        "Messages • Astral Bloodline",
+        "04. The Unfiltered Report",
+        "Ketuk Messages untuk mengabarkan kondisi kamar 304 ke grup"
+      );
     } else {
       booksBadge.style.display = "none";
       hideTopBanner();
@@ -204,7 +219,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (storyStage === 1) {
       openBooksApp(0);
-    } else if (storyStage === 2) {
+    } else if (storyStage === 2 || storyStage === 4) {
       showScreen(msgApp, true);
       openThread("astral-bloodline");
     } else if (storyStage === 3) {
@@ -558,11 +573,19 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         setHomePage(0);
         showScreen(homeScreen, false);
-      } else if (ch.nextAction === "finish") {
-        storyStage = 4;
+      } else if (ch.nextAction === "trigger-chat-2") {
+        if (storyStage === 3) {
+          storyStage = 4;
+          setPhoneTime("17.25");
+          activateStage4Messages();
+        }
         setHomePage(0);
         showScreen(homeScreen, false);
-        showToast("Bagian 01–03 selesai dibaca");
+      } else if (ch.nextAction === "finish") {
+        storyStage = 5;
+        setHomePage(0);
+        showScreen(homeScreen, false);
+        showToast("Cerita selesai dibaca");
       }
     });
 
@@ -616,6 +639,20 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     groupThread.unread = 1;
     syncThreadPreview(groupThread);
+    renderThreads(msgSearchInput ? msgSearchInput.value.trim().toLowerCase() : "");
+  }
+
+  function activateStage4Messages() {
+    const groupThread = threadsData.find(t => t.id === "astral-bloodline");
+    if (!groupThread || groupThread._stage4Injected) return;
+    groupThread._stage4Injected = true;
+
+    (groupThread.incomingOnStage4 || []).forEach(m => {
+      groupThread.messages.push(m);
+    });
+    groupThread.unread = 1;
+    groupThread.time = "17:25";
+    groupThread.preview = "04 — The Unfiltered Report";
     renderThreads(msgSearchInput ? msgSearchInput.value.trim().toLowerCase() : "");
   }
 
@@ -888,7 +925,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     showTypingIndicator(nextReply);
-    const typingDuration = Math.min(1800, Math.max(950, (nextReply.text || "").length * 30));
+    const typingDuration = Math.min(1650, Math.max(700, (nextReply.text || "").length * 26));
 
     replyTimer = setTimeout(() => {
       removeTypingIndicator();
@@ -902,7 +939,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       replyTimer = setTimeout(() => {
         processNextPendingReply();
-      }, 280);
+      }, 260);
     }, typingDuration);
   }
 
@@ -919,6 +956,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => {
       chatKeyboard.classList.remove("hidden");
       let idx = 0;
+      const speed = step.text.length > 100 ? 32 : 48;
       typingTimer = setInterval(() => {
         if (idx < step.text.length) {
           const ch = step.text[idx];
@@ -930,8 +968,8 @@ document.addEventListener("DOMContentLoaded", () => {
           readyToSend = true;
           msgSendBtn.classList.add("ready");
         }
-      }, 55);
-    }, 500);
+      }, speed);
+    }, 450);
   }
 
   function triggerNextAutoType() {
@@ -941,7 +979,7 @@ document.addEventListener("DOMContentLoaded", () => {
     msgSendBtn.classList.remove("ready");
 
     const step = (activeThread.script || [])[scriptIndex];
-    if (!step) {
+    if (!step || (step.stage && step.stage > storyStage)) {
       chatKeyboard.classList.add("hidden");
       return;
     }
@@ -983,6 +1021,16 @@ document.addEventListener("DOMContentLoaded", () => {
         setTimeout(() => {
           updateGuidedUI();
         }, 700);
+      } else if (
+        activeThread &&
+        activeThread.id === "astral-bloodline" &&
+        storyStage === 4 &&
+        scriptIndex >= (activeThread.script || []).length
+      ) {
+        storyStage = 5;
+        setPhoneTime("17.31");
+        updateGuidedUI();
+        showToast("04 — The Unfiltered Report selesai");
       } else {
         triggerNextAutoType();
       }
@@ -993,7 +1041,7 @@ document.addEventListener("DOMContentLoaded", () => {
       onQueueEmptyCallback = finishChatStage;
       replyTimer = setTimeout(() => {
         processNextPendingReply();
-      }, 380);
+      }, 360);
     } else {
       finishChatStage();
     }
