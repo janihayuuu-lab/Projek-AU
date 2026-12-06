@@ -420,6 +420,22 @@ document.addEventListener("DOMContentLoaded", () => {
   const msgSendBtn = document.getElementById("msgSendBtn");
   const chatKeyboard = document.getElementById("chatKeyboard");
 
+  function autoResizeComposer() {
+    if (!msgInputBox) return;
+    msgInputBox.style.height = "auto";
+    const nextHeight = Math.min(msgInputBox.scrollHeight, 112);
+    msgInputBox.style.height = (nextHeight > 0 ? nextHeight : 22) + "px";
+    msgInputBox.scrollTop = msgInputBox.scrollHeight;
+    if (msgBubbles) {
+      msgBubbles.scrollTop = msgBubbles.scrollHeight;
+    }
+  }
+
+  function setComposerText(text) {
+    msgInputBox.value = text;
+    autoResizeComposer();
+  }
+
   function handleSearchKey(key) {
     if (key === "DEL") {
       msgSearchInput.value = msgSearchInput.value.slice(0, -1);
@@ -482,7 +498,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       msgThreadList.innerHTML += `
         <div class="thread-item" data-id="${t.id}">
-          <img src="${pfpSrc}" onerror="this.src='${fallbackPfp}'" alt="${t.name}" />
+          <div class="thread-avatar-wrap">
+            <img src="${pfpSrc}" onerror="this.src='${fallbackPfp}'" alt="${t.name}" />
+          </div>
           <div class="thread-info">
             <div class="thread-row1">
               <b>${t.name}</b>
@@ -534,7 +552,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function openThread(id) {
     flushPendingReplies();
-    clearInterval(typingTimer);
+    clearTimeout(typingTimer);
 
     activeThread = threadsData.find(t => t.id === id);
     if (!activeThread) return;
@@ -558,7 +576,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.getElementById("backToThreadsBtn").addEventListener("click", () => {
-    clearInterval(typingTimer);
+    clearTimeout(typingTimer);
     flushPendingReplies();
     msgRoom.classList.remove("open");
     chatKeyboard.classList.add("hidden");
@@ -661,6 +679,15 @@ document.addEventListener("DOMContentLoaded", () => {
     msgBubbles.scrollTop = msgBubbles.scrollHeight;
   }
 
+  // Hitung durasi mengetik (•••) anggota lain sesuai panjang kalimat & jumlah kata
+  function computeMemberTypingDuration(text) {
+    const clean = (text || "").trim();
+    const chars = Array.from(clean).length;
+    const words = clean.split(/\s+/).filter(Boolean).length;
+    const duration = 900 + chars * 36 + words * 75;
+    return Math.min(4600, Math.max(1150, duration));
+  }
+
   function processNextPendingReply() {
     if (!activeThread || pendingReplies.length === 0) {
       removeTypingIndicator();
@@ -678,7 +705,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     showTypingIndicator(nextReply);
-    const typingDuration = Math.min(1250, Math.max(600, (nextReply.text || "").length * 22));
+    const typingDuration = computeMemberTypingDuration(nextReply.text);
 
     replyTimer = setTimeout(() => {
       removeTypingIndicator();
@@ -691,9 +718,10 @@ document.addEventListener("DOMContentLoaded", () => {
       renderBubbles();
       renderThreads(msgSearchInput ? msgSearchInput.value.trim().toLowerCase() : "");
 
+      const pauseBeforeNext = pendingReplies.length > 0 ? 420 : 250;
       replyTimer = setTimeout(() => {
         processNextPendingReply();
-      }, 200);
+      }, pauseBeforeNext);
     }, typingDuration);
   }
 
@@ -702,14 +730,31 @@ document.addEventListener("DOMContentLoaded", () => {
     const keyBtn = chatKeyboard.querySelector(`.kb-key[data-key="${upper}"]`);
     if (keyBtn) {
       keyBtn.classList.add("active-key");
-      setTimeout(() => keyBtn.classList.remove("active-key"), 100);
+      setTimeout(() => keyBtn.classList.remove("active-key"), 120);
     }
   }
 
+  // Hitung jeda per karakter untuk auto-type Alsaki agar terasa natural & terbaca
+  function computeNextCharDelay(ch, totalChars, totalWords) {
+    const baseDelay = totalWords <= 2
+      ? 95
+      : totalChars > 60
+        ? 68
+        : 76;
+
+    if (ch === "," || ch === "." || ch === "?" || ch === "!") {
+      return baseDelay + 170;
+    }
+    if (ch === " ") {
+      return baseDelay + 35;
+    }
+    return baseDelay + Math.floor(Math.random() * 20);
+  }
+
   function triggerNextAutoType() {
-    clearInterval(typingTimer);
+    clearTimeout(typingTimer);
     readyToSend = false;
-    msgInputBox.value = "";
+    setComposerText("");
     msgSendBtn.classList.remove("ready");
 
     const step = (activeThread.script || [])[scriptIndex];
@@ -718,24 +763,33 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    setTimeout(() => {
+    typingTimer = setTimeout(() => {
       chatKeyboard.classList.remove("hidden");
+      autoResizeComposer();
+
       const chars = Array.from(step.text);
+      const totalWords = step.text.trim().split(/\s+/).filter(Boolean).length;
       let idx = 0;
-      const speed = chars.length > 55 ? 36 : 50;
-      typingTimer = setInterval(() => {
+
+      function typeStepChar() {
+        if (!activeThread || !msgRoom.classList.contains("open")) return;
+
         if (idx < chars.length) {
           const ch = chars[idx];
-          msgInputBox.value += ch;
+          setComposerText(msgInputBox.value + ch);
           flashVirtualKey(ch);
           idx++;
+
+          const delay = computeNextCharDelay(ch, chars.length, totalWords);
+          typingTimer = setTimeout(typeStepChar, delay);
         } else {
-          clearInterval(typingTimer);
           readyToSend = true;
           msgSendBtn.classList.add("ready");
         }
-      }, speed);
-    }, 550);
+      }
+
+      typeStepChar();
+    }, 650);
   }
 
   msgSendBtn.addEventListener("click", () => {
@@ -750,7 +804,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderThreads(msgSearchInput ? msgSearchInput.value.trim().toLowerCase() : "");
 
     readyToSend = false;
-    msgInputBox.value = "";
+    setComposerText("");
     msgSendBtn.classList.remove("ready");
     chatKeyboard.classList.add("hidden");
 
@@ -761,7 +815,7 @@ document.addEventListener("DOMContentLoaded", () => {
       pendingReplies = [...step.replies];
       replyTimer = setTimeout(() => {
         processNextPendingReply();
-      }, 300);
+      }, 480);
     } else {
       triggerNextAutoType();
     }
