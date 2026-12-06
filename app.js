@@ -420,20 +420,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const msgSendBtn = document.getElementById("msgSendBtn");
   const chatKeyboard = document.getElementById("chatKeyboard");
 
-  function autoResizeComposer() {
+  function autoResizeComposer(scrollToBottom = true) {
     if (!msgInputBox) return;
     msgInputBox.style.height = "auto";
     const nextHeight = Math.min(msgInputBox.scrollHeight, 112);
     msgInputBox.style.height = (nextHeight > 0 ? nextHeight : 22) + "px";
     msgInputBox.scrollTop = msgInputBox.scrollHeight;
-    if (msgBubbles) {
+    if (scrollToBottom && msgBubbles) {
       msgBubbles.scrollTop = msgBubbles.scrollHeight;
     }
   }
 
-  function setComposerText(text) {
+  function setComposerText(text, scrollToBottom = true) {
     msgInputBox.value = text;
-    autoResizeComposer();
+    autoResizeComposer(scrollToBottom);
   }
 
   function handleSearchKey(key) {
@@ -535,6 +535,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let replyTimer = null;
   let pendingReplies = [];
   let readyToSend = false;
+  let preserveInitialReadPosition = false;
 
   function flushPendingReplies() {
     clearTimeout(replyTimer);
@@ -550,12 +551,28 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  function scrollToAnchorMessage(keyword) {
+    if (!msgBubbles) return;
+    const rows = msgBubbles.querySelectorAll(".bubble-row");
+    for (const row of rows) {
+      if (row.textContent && row.textContent.includes(keyword)) {
+        const prevEl = row.previousElementSibling;
+        const targetEl = (prevEl && prevEl.classList.contains("bubble-sender-name")) ? prevEl : row;
+        msgBubbles.scrollTop = Math.max(0, targetEl.offsetTop - 10);
+        return;
+      }
+    }
+    msgBubbles.scrollTop = msgBubbles.scrollHeight;
+  }
+
   function openThread(id) {
     flushPendingReplies();
     clearTimeout(typingTimer);
 
     activeThread = threadsData.find(t => t.id === id);
     if (!activeThread) return;
+
+    const isFirstOpenGroup = activeThread.id === "tahu-bulat" && !groupOpenedOnce;
 
     if (activeThread.id === "tahu-bulat") {
       groupOpenedOnce = true;
@@ -568,8 +585,17 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("roomName").textContent = activeThread.name;
     bindImageWithFallback(document.getElementById("roomPfp"), images[activeThread.pfp], fallbackPfp);
 
-    renderBubbles();
+    renderBubbles(!isFirstOpenGroup);
     msgRoom.classList.add("open");
+
+    if (isFirstOpenGroup) {
+      preserveInitialReadPosition = true;
+      requestAnimationFrame(() => {
+        scrollToAnchorMessage("Jadi waktu itu sekitar jam 11 malem");
+      });
+    } else {
+      preserveInitialReadPosition = false;
+    }
 
     scriptIndex = activeThread._progress || 0;
     triggerNextAutoType();
@@ -578,11 +604,12 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("backToThreadsBtn").addEventListener("click", () => {
     clearTimeout(typingTimer);
     flushPendingReplies();
+    preserveInitialReadPosition = false;
     msgRoom.classList.remove("open");
     chatKeyboard.classList.add("hidden");
   });
 
-  function renderBubbles() {
+  function renderBubbles(scrollToBottom = true) {
     msgBubbles.innerHTML = "";
     const msgs = activeThread.messages || [];
 
@@ -631,7 +658,9 @@ document.addEventListener("DOMContentLoaded", () => {
       `;
     });
 
-    msgBubbles.scrollTop = msgBubbles.scrollHeight;
+    if (scrollToBottom) {
+      msgBubbles.scrollTop = msgBubbles.scrollHeight;
+    }
   }
 
   function removeTypingIndicator() {
@@ -698,7 +727,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (nextReply.type === "date") {
       pendingReplies.shift();
       activeThread.messages.push(nextReply);
-      renderBubbles();
+      renderBubbles(true);
       processNextPendingReply();
       return;
     }
@@ -714,7 +743,7 @@ document.addEventListener("DOMContentLoaded", () => {
       activeThread.messages.push(delivered);
       syncThreadPreview(activeThread);
       if (delivered.time) setPhoneTime(delivered.time.replace(":", "."));
-      renderBubbles();
+      renderBubbles(true);
       renderThreads(msgSearchInput ? msgSearchInput.value.trim().toLowerCase() : "");
 
       const pauseBeforeNext = pendingReplies.length > 0 ? 420 : 250;
@@ -752,7 +781,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function triggerNextAutoType() {
     clearTimeout(typingTimer);
     readyToSend = false;
-    setComposerText("");
+    setComposerText("", !preserveInitialReadPosition);
     msgSendBtn.classList.remove("ready");
 
     const step = (activeThread.script || [])[scriptIndex];
@@ -763,7 +792,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     typingTimer = setTimeout(() => {
       chatKeyboard.classList.remove("hidden");
-      autoResizeComposer();
+      autoResizeComposer(!preserveInitialReadPosition);
 
       const chars = Array.from(step.text);
       const totalWords = step.text.trim().split(/\s+/).filter(Boolean).length;
@@ -774,7 +803,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (idx < chars.length) {
           const ch = chars[idx];
-          setComposerText(msgInputBox.value + ch);
+          setComposerText(msgInputBox.value + ch, !preserveInitialReadPosition);
           flashVirtualKey(ch);
           idx++;
 
@@ -795,14 +824,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const step = activeThread.script[scriptIndex];
     if (!step) return;
 
+    preserveInitialReadPosition = false;
     activeThread.messages.push({ sender: "me", text: step.text, time: step.time });
     syncThreadPreview(activeThread);
     if (step.time) setPhoneTime(step.time.replace(":", "."));
-    renderBubbles();
+    renderBubbles(true);
     renderThreads(msgSearchInput ? msgSearchInput.value.trim().toLowerCase() : "");
 
     readyToSend = false;
-    setComposerText("");
+    setComposerText("", true);
     msgSendBtn.classList.remove("ready");
     chatKeyboard.classList.add("hidden");
 
