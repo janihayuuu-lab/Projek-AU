@@ -39,18 +39,12 @@ const AU_DATA = {
         title: "Tahu Bulat 500-an",
         body: "Manggala: Nah, akhirnya ada temennya. Lu ngalamin apa, Vez?",
         time: "now"
-      },
-      {
-        app: "Messages",
-        title: "Kavi",
-        body: "Ki, lu jadi pulang malem ini apa nginep di tempat temen lu?",
-        time: "18m ago"
       }
     ]
   },
 
   // ==========================================
-  // 3. DATA MESSAGES (Grup Tahu Bulat 500-an)
+  // 3. DATA MESSAGES (Hanya 1 Grup Chat Saja)
   // ==========================================
   messagesApp: {
     threads: [
@@ -60,9 +54,9 @@ const AU_DATA = {
         isGroup: true,
         pfp: "pfpGroup",
         time: "21:06",
-        unread: 4,
+        unread: 1,
         preview: "Manggala: Nah, akhirnya ada temennya. Lu ngalamin apa, Vez?",
-        // Riwayat chat yang sudah ada saat Alsaki baru buka grup
+        // Riwayat chat awal saat Alsaki pertama kali membuka grup
         messages: [
           { type: "date", text: "Today 21:05" },
           { sender: "them", senderName: "Manggala", pfp: "pfpManggala", text: "Woi, udah pada di kamar masing-masing kan?", time: "21:05" },
@@ -72,10 +66,10 @@ const AU_DATA = {
           { sender: "them", senderName: "Parvez", pfp: "pfpParvez", text: "Gua juga diem-diem aja soalnya takut dikira halu", time: "21:06" },
           { sender: "them", senderName: "Manggala", pfp: "pfpManggala", text: "Nah, akhirnya ada temennya. Lu ngalamin apa, Vez?", time: "21:06" }
         ],
-        // Kelanjutan cerita/skrip otomatis setelah Alsaki masuk dan menunggu balasan Parvez
+        // Parvez langsung mengetik melanjutkan cerita saat Alsaki masuk
         script: [
           {
-            text: "", // Alsaki hanya membaca dulu (pemicu agar Parvez mulai ngetik dan cerita)
+            text: "", // Alsaki masuk dan langsung nunggu Parvez lanjut ngetik
             time: "21:07",
             replies: [
               { sender: "them", senderName: "Parvez", pfp: "pfpParvez", text: "Jadi waktu itu sekitar jam 11 malem, gua baru keluar dari kamar mandi bawah", time: "21:07" },
@@ -209,23 +203,6 @@ const AU_DATA = {
             ]
           }
         ]
-      },
-      // Kontak pribadi lainnya tetap aman...
-      {
-        id: "kavi",
-        name: "Kavi",
-        isGroup: false,
-        pfp: "pfpKavi",
-        time: "21:00",
-        unread: 0,
-        preview: "Aman Vi, kabarin aja kalo butuh apa-apa",
-        messages: [
-          { type: "date", text: "Today 20:58" },
-          { sender: "them", text: "Ki, lu jadi pulang malem ini apa nginep di tempat temen lu?", time: "20:58" },
-          { sender: "me", text: "Belum tau nih Vi, masih ngerjain tugas bareng", time: "20:59" },
-          { sender: "them", text: "Aman Vi, kabarin aja kalo butuh apa-apa", time: "21:00" }
-        ],
-        script: []
       }
     ]
   }
