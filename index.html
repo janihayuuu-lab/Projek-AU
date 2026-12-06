@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Projek AU — Astral Bloodline</title>
+  <title>Tahu Bulat 500-an</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -13,20 +13,24 @@
 
     <!-- TOP GUIDED NOTIFICATION BANNER -->
     <div class="ios-banner hidden" id="iosBanner">
-      <div class="banner-icon" id="bannerIcon"></div>
+      <div class="banner-icon messages" id="bannerIcon">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="#ffffff">
+          <path d="M12 3C6.48 3 2 6.58 2 11c0 2.13 1.05 4.06 2.75 5.49L4 21l4.75-2.05c1.03.27 2.12.42 3.25.42 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+        </svg>
+      </div>
       <div class="banner-content">
         <div class="banner-top">
-          <span class="banner-app" id="bannerApp">Books</span>
+          <span class="banner-app" id="bannerApp">Messages</span>
           <span class="banner-time">now</span>
         </div>
-        <div class="banner-title" id="bannerTitle">01. Whispers Under the Noon Sun</div>
-        <div class="banner-body" id="bannerBody">Ketuk untuk mulai membaca narasi</div>
+        <div class="banner-title" id="bannerTitle">Tahu Bulat 500-an</div>
+        <div class="banner-body" id="bannerBody">Manggala: Jogja lagi rame banget kayaknya, takut penuh di mana-mana</div>
       </div>
     </div>
 
     <!-- STATUS BAR -->
     <div class="status-bar" id="statusBar">
-      <span class="sb-time" id="sbTime">12:30</span>
+      <span class="sb-time" id="sbTime">12:45</span>
       <div class="sb-right">
         <svg width="17" height="11" viewBox="0 0 17 11" fill="none">
           <rect x="0.5" y="7" width="2.8" height="4" rx="1" fill="currentColor" />
@@ -54,8 +58,8 @@
             <rect x="1.5" y="7" width="11" height="9" rx="2.5" fill="white"/>
           </svg>
         </div>
-        <div class="lock-date" id="lockDate">Thu 7, 24°</div>
-        <div class="lock-clock" id="lockClock">12.30</div>
+        <div class="lock-date" id="lockDate">Thu 12, 31°</div>
+        <div class="lock-clock" id="lockClock">12.45</div>
       </div>
 
       <div class="lock-notifs" id="lockNotifs"></div>
@@ -115,8 +119,8 @@
 
               <div class="app-item" data-toast="Calendar">
                 <div class="app-squircle icon-calendar">
-                  <span class="cal-day">WED</span>
-                  <span class="cal-date">28</span>
+                  <span class="cal-day">THU</span>
+                  <span class="cal-date">12</span>
                 </div>
                 <span class="app-label">Calendar</span>
               </div>
@@ -332,7 +336,7 @@
                 <span class="app-label">Podcasts</span>
               </div>
 
-              <div class="app-item" id="openBooksBtn" data-app="books">
+              <div class="app-item" data-toast="Books">
                 <div class="app-squircle icon-books">
                   <svg viewBox="0 0 60 60">
                     <defs>
@@ -346,7 +350,6 @@
                     <line x1="30" y1="21" x2="30" y2="44" stroke="#ff8800" stroke-width="1.6" />
                   </svg>
                 </div>
-                <span class="app-badge" id="booksBadge"></span>
                 <span class="app-label">Books</span>
               </div>
 
@@ -572,7 +575,7 @@
             </div>
           </div>
 
-          <div class="app-item" id="openMessagesBtn" data-app="messages">
+          <div class="app-item" id="openMessagesBtn">
             <div class="app-squircle icon-messages">
               <svg viewBox="0 0 60 60">
                 <path
@@ -607,46 +610,7 @@
       </div>
     </section>
 
-    <!-- 4. BOOKS APP (RUANG BACA NARASI) -->
-    <section class="screen books-app" id="booksApp">
-      <div class="books-nav">
-        <button type="button" class="ios-link-btn home-back-btn" id="exitBooksBtn">
-          <svg width="10" height="17" viewBox="0 0 10 17" fill="none">
-            <path d="M8.5 1.5L1.5 8.5L8.5 15.5" stroke="#ff7a00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>Home</span>
-        </button>
-
-        <span class="books-nav-title" id="booksNavTitle">Library</span>
-
-        <button type="button" class="books-toc-btn" id="toggleTocBtn" aria-label="Daftar Bab">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ff7a00" stroke-width="2" stroke-linecap="round">
-            <line x1="4" y1="6" x2="20" y2="6" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="18" x2="14" y2="18" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Drawer Daftar Bab -->
-      <div class="books-toc-drawer hidden" id="booksTocDrawer">
-        <div class="toc-header">Daftar Bab</div>
-        <div class="toc-list" id="booksTocList"></div>
-      </div>
-
-      <!-- Konten Bab Aktif -->
-      <div class="books-reader" id="booksReader">
-        <div class="chapter-meta">
-          <span class="chapter-num" id="chapterNum">01</span>
-          <h2 class="chapter-title" id="chapterTitle">Whispers Under the Noon Sun</h2>
-          <div class="chapter-divider"></div>
-        </div>
-        <div class="chapter-body" id="chapterBody"></div>
-        <div class="chapter-footer" id="chapterFooter"></div>
-      </div>
-    </section>
-
-    <!-- 5. MESSAGES APP (SISTEM TERANG iOS) -->
+    <!-- 4. MESSAGES APP (SISTEM TERANG iOS) -->
     <section class="screen msg-app" id="msgApp">
       <div class="msg-list-view">
         <div class="msg-top-nav">
@@ -733,7 +697,7 @@
       </div>
     </section>
 
-    <!-- 6. CONTROL CENTER -->
+    <!-- 5. CONTROL CENTER -->
     <div class="control-center" id="controlCenter">
       <div class="cc-panel">
         <div class="cc-header">
