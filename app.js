@@ -2,13 +2,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const data = typeof AU_DATA !== "undefined" ? AU_DATA : {};
   const images = data.images || {};
   const phone = data.phone || {
-    time: "12.30",
-    dateWeather: "Thu 7, 24°",
+    time: "12.45",
+    dateWeather: "Thu 12, 31°",
     password: "senja",
     passwordHint: "Ketik sandi untuk membuka iPhone",
     notifications: []
   };
-  const chapters = (data.booksApp && data.booksApp.chapters) || [];
   const threadsData = (data.messagesApp && data.messagesApp.threads) || [];
 
   function syncThreadPreview(thread) {
@@ -60,9 +59,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (msg.pfp && images[msg.pfp]) return images[msg.pfp];
     if (msg.senderName) {
       const lower = msg.senderName.toLowerCase();
-      if (lower.includes("alexander") || lower.includes("alexo")) {
-        return images.pfpAlexo || fallbackPfp;
-      }
       for (const [key, val] of Object.entries(images)) {
         if (lower.includes(key.toLowerCase()) || key.toLowerCase().includes(lower.split(" ")[0])) {
           return val;
@@ -72,7 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return fallbackPfp;
   }
 
-  // Terapkan Wallpaper & Widget Foto (Tetap seperti semula)
+  // Terapkan Wallpaper & Widget Foto
   setBgWithFallback(document.getElementById("lockScreen"), images.lockWallpaper, fallbackLock);
   setBgWithFallback(document.getElementById("passScreen"), images.lockWallpaper, fallbackLock);
   setBgWithFallback(document.getElementById("homeScreen"), images.homeWallpaper, fallbackHome);
@@ -98,14 +94,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const lockNotifsEl = document.getElementById("lockNotifs");
   lockNotifsEl.innerHTML = "";
   (phone.notifications || []).forEach(n => {
-    let iconHtml = "";
-    if (n.app === "Calendar") {
-      iconHtml = `<div class="notif-icon"><small style="font-size:8px;color:#ff3b30;letter-spacing:0.3px">WED</small><span style="font-size:17px;font-weight:400;line-height:1">28</span></div>`;
-    } else if (n.app === "Books") {
-      iconHtml = `<div class="notif-icon notif-book-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M4 6c3-1 6-.5 8 1 2-1.5 5-2 8-1v12c-3-1-6-.5-8 1-2-1.5-5-2-8-1V6z"/></svg></div>`;
-    } else {
-      iconHtml = `<div class="notif-icon notif-msg-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.13 1.05 4.06 2.75 5.49L4 21l4.75-2.05c1.03.27 2.12.42 3.25.42 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg></div>`;
-    }
+    const iconHtml = n.app === "Calendar"
+      ? `<div class="notif-icon"><small style="font-size:8px;color:#ff3b30;letter-spacing:0.3px">THU</small><span style="font-size:17px;font-weight:400;line-height:1">12</span></div>`
+      : `<div class="notif-icon notif-msg-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.13 1.05 4.06 2.75 5.49L4 21l4.75-2.05c1.03.27 2.12.42 3.25.42 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg></div>`;
     lockNotifsEl.innerHTML += `
       <div class="notif-card liquid-glass" data-notif-app="${n.app}">
         ${iconHtml}
@@ -118,97 +109,20 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ============================================================
-  // SISTEM ALUR CERITA BERTAHAP (NOTIFIKASI + EFEK MEREDUP APP)
+  // PETUNJUK NOTIFIKASI & EFEK IKON MESSAGES MEREDUP-TERANG
   // ============================================================
-  // Stage 1: Books (Bab 01 & 02)
-  // Stage 2: Messages Astral Bloodline (Sebelum cek kamar 304)
-  // Stage 3: Books (Bab 03 — An Unnatural Stillness)
-  // Stage 4: Messages Astral Bloodline (04 — The Unfiltered Report)
-  // Stage 5: Selesai
-  let storyStage = 1;
-  let currentChapterIndex = 0;
-
+  let groupOpenedOnce = false;
   const iosBanner = document.getElementById("iosBanner");
-  const bannerIcon = document.getElementById("bannerIcon");
-  const bannerApp = document.getElementById("bannerApp");
-  const bannerTitle = document.getElementById("bannerTitle");
-  const bannerBody = document.getElementById("bannerBody");
-
-  const openBooksBtn = document.getElementById("openBooksBtn");
   const openMessagesBtn = document.getElementById("openMessagesBtn");
-  const booksBadge = document.getElementById("booksBadge");
-  const pageDot2 = document.querySelector('#homePageDots .page-dot[data-page="1"]');
 
   function updateGuidedUI() {
-    openBooksBtn.classList.remove("target-guided");
-    openMessagesBtn.classList.remove("target-guided");
-    if (pageDot2) pageDot2.classList.remove("target-dot");
-
-    if (storyStage === 1) {
-      openBooksBtn.classList.add("target-guided");
-      if (pageDot2) pageDot2.classList.add("target-dot");
-      booksBadge.textContent = "1";
-      booksBadge.style.display = "grid";
-
-      showTopBanner(
-        "books",
-        "Books",
-        "01. Whispers Under the Noon Sun",
-        "Geser ke halaman 2 & ketuk Books untuk mulai membaca"
-      );
-    } else if (storyStage === 2) {
+    if (!groupOpenedOnce) {
       openMessagesBtn.classList.add("target-guided");
-      booksBadge.style.display = "none";
-
-      showTopBanner(
-        "messages",
-        "Messages • Astral Bloodline",
-        "Alexander",
-        "Teman-timun, kalian saja, ya, yang mengecek kamarku, soalnya aku dan Ezekiel ada rapat MPK dadakan."
-      );
-    } else if (storyStage === 3) {
-      openBooksBtn.classList.add("target-guided");
-      if (pageDot2) pageDot2.classList.add("target-dot");
-      booksBadge.textContent = "1";
-      booksBadge.style.display = "grid";
-
-      showTopBanner(
-        "books",
-        "Books",
-        "03. An Unnatural Stillness",
-        "Bab baru terbuka — ketuk Books untuk melanjutkan cerita"
-      );
-    } else if (storyStage === 4) {
-      openMessagesBtn.classList.add("target-guided");
-      booksBadge.style.display = "none";
-
-      showTopBanner(
-        "messages",
-        "Messages • Astral Bloodline",
-        "04. The Unfiltered Report",
-        "Ketuk Messages untuk mengabarkan kondisi kamar 304 ke grup"
-      );
+      iosBanner.classList.remove("hidden");
     } else {
-      booksBadge.style.display = "none";
-      hideTopBanner();
+      openMessagesBtn.classList.remove("target-guided");
+      iosBanner.classList.add("hidden");
     }
-  }
-
-  function showTopBanner(type, appLabel, title, body) {
-    bannerIcon.className = "banner-icon " + type;
-    if (type === "books") {
-      bannerIcon.innerHTML = `<svg viewBox="0 0 24 24" width="21" height="21" fill="#ffffff"><path d="M4 6c3-1 6-.5 8 1 2-1.5 5-2 8-1v12c-3-1-6-.5-8 1-2-1.5-5-2-8-1V6z"/></svg>`;
-    } else {
-      bannerIcon.innerHTML = `<svg viewBox="0 0 24 24" width="21" height="21" fill="#ffffff"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.13 1.05 4.06 2.75 5.49L4 21l4.75-2.05c1.03.27 2.12.42 3.25.42 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>`;
-    }
-    bannerApp.textContent = appLabel;
-    bannerTitle.textContent = title;
-    bannerBody.textContent = body;
-    iosBanner.classList.remove("hidden");
-  }
-
-  function hideTopBanner() {
-    iosBanner.classList.add("hidden");
   }
 
   iosBanner.addEventListener("click", () => {
@@ -216,15 +130,8 @@ document.addEventListener("DOMContentLoaded", () => {
       showScreen(passScreen);
       return;
     }
-
-    if (storyStage === 1) {
-      openBooksApp(0);
-    } else if (storyStage === 2 || storyStage === 4) {
-      showScreen(msgApp, true);
-      openThread("astral-bloodline");
-    } else if (storyStage === 3) {
-      openBooksApp(2);
-    }
+    showScreen(msgApp, true);
+    openThread("tahu-bulat");
   });
 
   // ============================================================
@@ -349,13 +256,10 @@ document.addEventListener("DOMContentLoaded", () => {
     render();
   }
 
-  // ============================================================
-  // NAVIGASI LAYAR & GESTUR USAP
-  // ============================================================
+  // Navigasi Layar & Gestur Usap
   const lockScreen = document.getElementById("lockScreen");
   const passScreen = document.getElementById("passScreen");
   const homeScreen = document.getElementById("homeScreen");
-  const booksApp = document.getElementById("booksApp");
   const msgApp = document.getElementById("msgApp");
   const statusBar = document.getElementById("statusBar");
   const controlCenter = document.getElementById("controlCenter");
@@ -381,14 +285,14 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   function showScreen(target, darkStatus = false) {
-    [lockScreen, passScreen, homeScreen, booksApp, msgApp].forEach(s => s && s.classList.remove("active"));
+    [lockScreen, passScreen, homeScreen, msgApp].forEach(s => s && s.classList.remove("active"));
     if (target) target.classList.add("active");
     statusBar.classList.toggle("dark-text", darkStatus);
 
     if (target === homeScreen) {
       updateGuidedUI();
-    } else if (target === booksApp || target === msgApp) {
-      hideTopBanner();
+    } else if (target === msgApp) {
+      iosBanner.classList.add("hidden");
     }
   }
 
@@ -434,7 +338,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.target.closest(".home-indicator") || e.target.closest(".kb-home-bar")) {
       if (lockScreen.classList.contains("active")) showScreen(passScreen);
       else if (homeScreen.classList.contains("active") && currentHomePage === 1) setHomePage(0);
-      else if (booksApp.classList.contains("active") || msgApp.classList.contains("active")) showScreen(homeScreen, false);
+      else if (msgApp.classList.contains("active")) showScreen(homeScreen, false);
       else if (controlCenter.classList.contains("open")) controlCenter.classList.remove("open");
     }
   });
@@ -447,7 +351,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("lockAgainBtn").addEventListener("click", () => {
     passDisplay.value = "";
     controlCenter.classList.remove("open");
-    hideTopBanner();
+    iosBanner.classList.add("hidden");
     showScreen(lockScreen);
   });
   document.getElementById("togglePassEye").addEventListener("click", () => {
@@ -503,120 +407,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ============================================================
-  // APLIKASI BOOKS (RUANG BACA NARASI BERURUTAN)
-  // ============================================================
-  const booksReader = document.getElementById("booksReader");
-  const booksNavTitle = document.getElementById("booksNavTitle");
-  const chapterNumEl = document.getElementById("chapterNum");
-  const chapterTitleEl = document.getElementById("chapterTitle");
-  const chapterBodyEl = document.getElementById("chapterBody");
-  const chapterFooterEl = document.getElementById("chapterFooter");
-  const booksTocDrawer = document.getElementById("booksTocDrawer");
-  const booksTocList = document.getElementById("booksTocList");
-
-  function renderToc() {
-    booksTocList.innerHTML = "";
-    chapters.forEach((ch, idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "toc-item" + (idx === currentChapterIndex ? " active" : "") + (!ch.unlocked ? " locked" : "");
-      btn.innerHTML = `<span>${ch.num} — ${ch.title}</span><small>${ch.unlocked ? "Buka" : "Terkunci"}</small>`;
-      btn.addEventListener("click", () => {
-        if (!ch.unlocked) {
-          showToast("Selesaikan percakapan terlebih dahulu");
-          return;
-        }
-        booksTocDrawer.classList.add("hidden");
-        renderChapter(idx);
-      });
-      booksTocList.appendChild(btn);
-    });
-  }
-
-  function renderChapter(idx) {
-    const ch = chapters[idx];
-    if (!ch) return;
-    currentChapterIndex = idx;
-    booksNavTitle.textContent = `Bab ${ch.num}`;
-    chapterNumEl.textContent = ch.num;
-    chapterTitleEl.textContent = ch.title;
-
-    chapterBodyEl.innerHTML = "";
-    (ch.paragraphs || []).forEach(p => {
-      if (typeof p === "object" && p.type === "quote") {
-        const q = document.createElement("p");
-        q.className = "chat-quote";
-        q.innerHTML = p.text.replace(/\n/g, "<br>");
-        chapterBodyEl.appendChild(q);
-      } else {
-        const el = document.createElement("p");
-        el.textContent = p;
-        chapterBodyEl.appendChild(el);
-      }
-    });
-
-    chapterFooterEl.innerHTML = "";
-    const actionBtn = document.createElement("button");
-    actionBtn.type = "button";
-    actionBtn.className = "book-action-btn primary";
-    actionBtn.textContent = ch.buttonLabel || "Lanjut";
-
-    actionBtn.addEventListener("click", () => {
-      if (ch.nextAction === "next-chapter") {
-        const nextIdx = chapters.findIndex(c => c.id === ch.nextChapterId);
-        if (nextIdx !== -1) renderChapter(nextIdx);
-      } else if (ch.nextAction === "trigger-chat") {
-        if (storyStage === 1) {
-          storyStage = 2;
-          setPhoneTime("16.45");
-          activateStage2Messages();
-        }
-        setHomePage(0);
-        showScreen(homeScreen, false);
-      } else if (ch.nextAction === "trigger-chat-2") {
-        if (storyStage === 3) {
-          storyStage = 4;
-          setPhoneTime("17.25");
-          activateStage4Messages();
-        }
-        setHomePage(0);
-        showScreen(homeScreen, false);
-      } else if (ch.nextAction === "finish") {
-        storyStage = 5;
-        setHomePage(0);
-        showScreen(homeScreen, false);
-        showToast("Cerita selesai dibaca");
-      }
-    });
-
-    chapterFooterEl.appendChild(actionBtn);
-    booksReader.scrollTop = 0;
-    renderToc();
-  }
-
-  function openBooksApp(forcedIndex = null) {
-    booksTocDrawer.classList.add("hidden");
-    if (forcedIndex !== null && chapters[forcedIndex] && chapters[forcedIndex].unlocked) {
-      renderChapter(forcedIndex);
-    } else if (storyStage === 3 && chapters[2] && chapters[2].unlocked) {
-      renderChapter(2);
-    } else {
-      renderChapter(currentChapterIndex);
-    }
-    showScreen(booksApp, true);
-  }
-
-  openBooksBtn.addEventListener("click", () => openBooksApp());
-  document.getElementById("exitBooksBtn").addEventListener("click", () => {
-    booksTocDrawer.classList.add("hidden");
-    showScreen(homeScreen, false);
-  });
-  document.getElementById("toggleTocBtn").addEventListener("click", () => {
-    booksTocDrawer.classList.toggle("hidden");
-  });
-
-  // ============================================================
-  // APLIKASI MESSAGES (Astral Bloodline & Kontak Nama Depan)
+  // APLIKASI MESSAGES (Grup Tahu Bulat 500-an — POV Alsaki)
   // ============================================================
   const msgThreadList = document.getElementById("msgThreadList");
   const msgSearchBox = document.getElementById("msgSearchBox");
@@ -628,33 +419,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const msgInputBox = document.getElementById("msgInputBox");
   const msgSendBtn = document.getElementById("msgSendBtn");
   const chatKeyboard = document.getElementById("chatKeyboard");
-
-  function activateStage2Messages() {
-    const groupThread = threadsData.find(t => t.id === "astral-bloodline");
-    if (!groupThread || groupThread._stage2Injected) return;
-    groupThread._stage2Injected = true;
-
-    (groupThread.incomingOnStage2 || []).forEach(m => {
-      groupThread.messages.push(m);
-    });
-    groupThread.unread = 1;
-    syncThreadPreview(groupThread);
-    renderThreads(msgSearchInput ? msgSearchInput.value.trim().toLowerCase() : "");
-  }
-
-  function activateStage4Messages() {
-    const groupThread = threadsData.find(t => t.id === "astral-bloodline");
-    if (!groupThread || groupThread._stage4Injected) return;
-    groupThread._stage4Injected = true;
-
-    (groupThread.incomingOnStage4 || []).forEach(m => {
-      groupThread.messages.push(m);
-    });
-    groupThread.unread = 1;
-    groupThread.time = "17:25";
-    groupThread.preview = "04 — The Unfiltered Report";
-    renderThreads(msgSearchInput ? msgSearchInput.value.trim().toLowerCase() : "");
-  }
 
   function handleSearchKey(key) {
     if (key === "DEL") {
@@ -752,7 +516,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let typingTimer = null;
   let replyTimer = null;
   let pendingReplies = [];
-  let onQueueEmptyCallback = null;
   let readyToSend = false;
 
   function flushPendingReplies() {
@@ -763,13 +526,9 @@ document.addEventListener("DOMContentLoaded", () => {
         activeThread.messages.push(r);
       });
       syncThreadPreview(activeThread);
+      if (activeThread.time) setPhoneTime(activeThread.time.replace(":", "."));
       pendingReplies = [];
       renderThreads(msgSearchInput ? msgSearchInput.value.trim().toLowerCase() : "");
-      if (onQueueEmptyCallback) {
-        const cb = onQueueEmptyCallback;
-        onQueueEmptyCallback = null;
-        cb();
-      }
     }
   }
 
@@ -779,6 +538,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     activeThread = threadsData.find(t => t.id === id);
     if (!activeThread) return;
+
+    if (activeThread.id === "tahu-bulat") {
+      groupOpenedOnce = true;
+      openMessagesBtn.classList.remove("target-guided");
+    }
 
     activeThread.unread = 0;
     renderThreads(msgSearchInput ? msgSearchInput.value.trim().toLowerCase() : "");
@@ -790,14 +554,7 @@ document.addEventListener("DOMContentLoaded", () => {
     msgRoom.classList.add("open");
 
     scriptIndex = activeThread._progress || 0;
-
-    if (activeThread.id === "astral-bloodline" && storyStage >= 2) {
-      triggerNextAutoType();
-    } else {
-      chatKeyboard.classList.add("hidden");
-      msgInputBox.value = "";
-      readyToSend = false;
-    }
+    triggerNextAutoType();
   }
 
   document.getElementById("backToThreadsBtn").addEventListener("click", () => {
@@ -907,11 +664,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function processNextPendingReply() {
     if (!activeThread || pendingReplies.length === 0) {
       removeTypingIndicator();
-      if (onQueueEmptyCallback) {
-        const cb = onQueueEmptyCallback;
-        onQueueEmptyCallback = null;
-        cb();
-      }
+      triggerNextAutoType();
       return;
     }
 
@@ -925,7 +678,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     showTypingIndicator(nextReply);
-    const typingDuration = Math.min(1650, Math.max(700, (nextReply.text || "").length * 26));
+    const typingDuration = Math.min(1250, Math.max(600, (nextReply.text || "").length * 22));
 
     replyTimer = setTimeout(() => {
       removeTypingIndicator();
@@ -934,12 +687,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
       activeThread.messages.push(delivered);
       syncThreadPreview(activeThread);
+      if (delivered.time) setPhoneTime(delivered.time.replace(":", "."));
       renderBubbles();
       renderThreads(msgSearchInput ? msgSearchInput.value.trim().toLowerCase() : "");
 
       replyTimer = setTimeout(() => {
         processNextPendingReply();
-      }, 260);
+      }, 200);
     }, typingDuration);
   }
 
@@ -948,28 +702,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const keyBtn = chatKeyboard.querySelector(`.kb-key[data-key="${upper}"]`);
     if (keyBtn) {
       keyBtn.classList.add("active-key");
-      setTimeout(() => keyBtn.classList.remove("active-key"), 110);
+      setTimeout(() => keyBtn.classList.remove("active-key"), 100);
     }
-  }
-
-  function startTypingEleazarMessage(step) {
-    setTimeout(() => {
-      chatKeyboard.classList.remove("hidden");
-      let idx = 0;
-      const speed = step.text.length > 100 ? 32 : 48;
-      typingTimer = setInterval(() => {
-        if (idx < step.text.length) {
-          const ch = step.text[idx];
-          msgInputBox.value += ch;
-          flashVirtualKey(ch);
-          idx++;
-        } else {
-          clearInterval(typingTimer);
-          readyToSend = true;
-          msgSendBtn.classList.add("ready");
-        }
-      }, speed);
-    }, 450);
   }
 
   function triggerNextAutoType() {
@@ -979,19 +713,29 @@ document.addEventListener("DOMContentLoaded", () => {
     msgSendBtn.classList.remove("ready");
 
     const step = (activeThread.script || [])[scriptIndex];
-    if (!step || (step.stage && step.stage > storyStage)) {
+    if (!step) {
       chatKeyboard.classList.add("hidden");
       return;
     }
 
-    if (step.preReplies && step.preReplies.length > 0 && !step._preDone) {
-      step._preDone = true;
-      pendingReplies = [...step.preReplies];
-      onQueueEmptyCallback = () => startTypingEleazarMessage(step);
-      replyTimer = setTimeout(() => processNextPendingReply(), 450);
-    } else {
-      startTypingEleazarMessage(step);
-    }
+    setTimeout(() => {
+      chatKeyboard.classList.remove("hidden");
+      const chars = Array.from(step.text);
+      let idx = 0;
+      const speed = chars.length > 55 ? 36 : 50;
+      typingTimer = setInterval(() => {
+        if (idx < chars.length) {
+          const ch = chars[idx];
+          msgInputBox.value += ch;
+          flashVirtualKey(ch);
+          idx++;
+        } else {
+          clearInterval(typingTimer);
+          readyToSend = true;
+          msgSendBtn.classList.add("ready");
+        }
+      }, speed);
+    }, 550);
   }
 
   msgSendBtn.addEventListener("click", () => {
@@ -1001,6 +745,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     activeThread.messages.push({ sender: "me", text: step.text, time: step.time });
     syncThreadPreview(activeThread);
+    if (step.time) setPhoneTime(step.time.replace(":", "."));
     renderBubbles();
     renderThreads(msgSearchInput ? msgSearchInput.value.trim().toLowerCase() : "");
 
@@ -1012,41 +757,15 @@ document.addEventListener("DOMContentLoaded", () => {
     scriptIndex++;
     activeThread._progress = scriptIndex;
 
-    const finishChatStage = () => {
-      if (activeThread && activeThread.id === "astral-bloodline" && storyStage === 2) {
-        if (chapters[2]) chapters[2].unlocked = true;
-        storyStage = 3;
-        setPhoneTime("17.10");
-        renderToc();
-        setTimeout(() => {
-          updateGuidedUI();
-        }, 700);
-      } else if (
-        activeThread &&
-        activeThread.id === "astral-bloodline" &&
-        storyStage === 4 &&
-        scriptIndex >= (activeThread.script || []).length
-      ) {
-        storyStage = 5;
-        setPhoneTime("17.31");
-        updateGuidedUI();
-        showToast("04 — The Unfiltered Report selesai");
-      } else {
-        triggerNextAutoType();
-      }
-    };
-
     if (step.replies && step.replies.length > 0) {
       pendingReplies = [...step.replies];
-      onQueueEmptyCallback = finishChatStage;
       replyTimer = setTimeout(() => {
         processNextPendingReply();
-      }, 360);
+      }, 300);
     } else {
-      finishChatStage();
+      triggerNextAutoType();
     }
   });
 
   renderThreads();
-  renderToc();
 });
