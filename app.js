@@ -2,8 +2,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const data = typeof AU_DATA !== "undefined" ? AU_DATA : {};
   const images = data.images || {};
   const phone = data.phone || {
-    time: "12.45",
-    dateWeather: "Thu 12, 31°",
+    time: "21.18",
+    dateWeather: "Thu 12, 24°",
     password: "senja",
     passwordHint: "Ketik sandi untuk membuka iPhone",
     notifications: []
@@ -26,8 +26,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   threadsData.forEach(syncThreadPreview);
 
-  const fallbackLock = "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80";
-  const fallbackHome = "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=800&q=80";
+  const fallbackLock = "https://images.unsplash.com/photo-1509773896068-7fd415d91e2e?auto=format&fit=crop&w=900&q=80";
+  const fallbackHome = "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80";
   const fallbackW1 = "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80";
   const fallbackW2 = "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80";
   const fallbackW3 = "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=80";
@@ -679,7 +679,6 @@ document.addEventListener("DOMContentLoaded", () => {
     msgBubbles.scrollTop = msgBubbles.scrollHeight;
   }
 
-  // Hitung durasi mengetik (•••) anggota lain sesuai panjang kalimat & jumlah kata
   function computeMemberTypingDuration(text) {
     const clean = (text || "").trim();
     const chars = Array.from(clean).length;
@@ -734,7 +733,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Hitung jeda per karakter untuk auto-type Alsaki agar terasa natural & terbaca
   function computeNextCharDelay(ch, totalChars, totalWords) {
     const baseDelay = totalWords <= 2
       ? 95
