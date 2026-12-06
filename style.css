@@ -1132,12 +1132,26 @@ body {
   background: #f2f2f7;
 }
 
-.thread-item img {
+/* Foto Profil Bulat Sempurna (1:1) */
+.thread-avatar-wrap {
   width: 50px;
   height: 50px;
+  min-width: 50px;
+  min-height: 50px;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
-  object-fit: cover;
+  overflow: hidden;
   flex-shrink: 0;
+  background: #e5e5ea;
+}
+
+.thread-avatar-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+  display: block;
 }
 
 .thread-info {
@@ -1221,6 +1235,7 @@ body {
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 0.5px solid #d1d1d6;
+  flex-shrink: 0;
 }
 
 .room-back-btn {
@@ -1236,14 +1251,28 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
 }
 
-.room-profile img {
+.room-avatar-wrap {
   width: 36px;
   height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #e5e5ea;
+}
+
+.room-avatar-wrap img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+  display: block;
 }
 
 .room-name-row {
@@ -1262,6 +1291,7 @@ body {
 
 .msg-bubbles {
   flex: 1;
+  min-height: 0;
   padding: 12px 14px 14px;
   background: #ffffff;
   overflow-y: auto;
@@ -1311,16 +1341,22 @@ body {
 .bubble-avatar-slot {
   width: 28px;
   height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
   flex-shrink: 0;
-  display: flex;
-  align-items: flex-end;
+  display: block;
 }
 
 .bubble-avatar-slot img {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+  display: block;
 }
 
 .imsg-bubble {
@@ -1459,13 +1495,14 @@ body {
   }
 }
 
-/* ================= COMPOSER BAR TERANG ================= */
+/* ================= COMPOSER BAR TERANG (AUTO-EXPAND KE BAWAH) ================= */
 .msg-composer-wrap {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: 8px;
   padding: 8px 12px 10px;
   background: #ffffff;
+  flex-shrink: 0;
 }
 
 .plus-circle-btn {
@@ -1477,30 +1514,40 @@ body {
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  margin-bottom: 2px;
   cursor: pointer;
 }
 
 .imsg-pill {
   flex: 1;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
+  gap: 6px;
   background: #ffffff;
   border: 1px solid #d1d1d6;
-  border-radius: 999px;
-  padding: 4px 5px 4px 14px;
+  border-radius: 20px;
+  padding: 5px 5px 5px 14px;
   min-height: 36px;
 }
 
-.imsg-pill input {
+.imsg-pill textarea {
   flex: 1;
   border: none;
   background: transparent;
   outline: none;
+  resize: none;
+  font-family: inherit;
   font-size: 15px;
+  line-height: 1.35;
   color: #000000;
+  max-height: 112px;
+  overflow-y: auto;
+  padding: 2px 0;
+  margin: 0;
+  display: block;
 }
 
-.imsg-pill input::placeholder {
+.imsg-pill textarea::placeholder {
   color: #8e8e93;
 }
 
