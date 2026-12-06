@@ -663,7 +663,9 @@
           </button>
 
           <div class="room-profile">
-            <img id="roomPfp" alt="Profil" />
+            <div class="room-avatar-wrap">
+              <img id="roomPfp" alt="Profil" />
+            </div>
             <div class="room-name-row">
               <span id="roomName">Chat</span>
               <span class="room-chevron">›</span>
@@ -683,7 +685,7 @@
           </button>
 
           <div class="imsg-pill">
-            <input type="text" id="msgInputBox" readonly placeholder="iMessage" />
+            <textarea id="msgInputBox" rows="1" readonly placeholder="iMessage"></textarea>
             <button type="button" class="send-btn" id="msgSendBtn" aria-label="Kirim">
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
                 <path d="M8 13V3M8 3L3.5 7.5M8 3L12.5 7.5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
