@@ -29,22 +29,22 @@ const AU_DATA = {
   // ==========================================
   phone: {
     owner: "Alsaki",
-    time: "12.45",
-    dateWeather: "Thu 12, 31°",
+    time: "21.18",
+    dateWeather: "Thu 12, 24°",
     password: "senja",
     passwordHint: "Ketik sandi untuk membuka iPhone",
     notifications: [
       {
         app: "Messages",
         title: "Tahu Bulat 500-an",
-        body: "Manggala: Jogja lagi rame banget kayaknya, takut penuh di mana-mana",
+        body: "Varen: Yang otomatis perlahan gua mundur teratur dan langsung kabur ke kamar sebelum dia sadar gua liat",
         time: "now"
       },
       {
-        app: "Calendar",
-        title: "Calendar",
-        body: "Libur Akhir Semester 3",
-        time: "10m ago"
+        app: "Messages",
+        title: "Kavi",
+        body: "Ki, lu jadi pulang malem ini apa nginep di tempat temen lu?",
+        time: "18m ago"
       }
     ]
   },
@@ -59,101 +59,210 @@ const AU_DATA = {
         name: "Tahu Bulat 500-an",
         isGroup: true,
         pfp: "pfpGroup",
-        time: "12:45",
-        unread: 1,
-        preview: "Manggala: Jogja lagi rame banget kayaknya, takut penuh di mana-mana",
+        time: "21:18",
+        unread: 5,
+        preview: "Varen: Yang otomatis perlahan gua mundur teratur dan langsung kabur ke kamar sebelum dia sadar gua liat",
         messages: [
-          { type: "date", text: "Today 12:40" },
-          { sender: "them", senderName: "Caraka", pfp: "pfpCaraka", text: "Akhirnya UAS selesai", time: "12:40" },
-          { sender: "them", senderName: "Davka", pfp: "pfpDavka", text: "GASS, RENCANAIN LIBURAN!", time: "12:40" },
-          { sender: "them", senderName: "Varen", pfp: "pfpVaren", text: "Wacana mulu lu Dav, kemarin-kemarin juga bilangnya gass ujung-ujungnya molor di kosan", time: "12:41" },
-          { sender: "them", senderName: "Davka", pfp: "pfpDavka", text: "Kali ini beneran anjir, otak gua udah ngebul banget ini butuh udara segar", time: "12:41" },
-          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Magic Art 3D Museum", time: "12:41" },
-          { sender: "them", senderName: "Manggala", pfp: "pfpManggala", text: "Ya ampun Sar, jauh-jauh libur semester malah ke Kotu", time: "12:42" },
-          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Kan deket, tinggal naik KRL doang, hemat ongkos", time: "12:42" },
-          { sender: "them", senderName: "Kavi", pfp: "pfpKavi", text: "Luar kota saja", time: "12:42" },
-          { sender: "them", senderName: "Kavi", pfp: "pfpKavi", text: "Bosen gua liat gedung-gedung Jakarta mulu, berasa masih mau berangkat ngampus", time: "12:42" },
-          { sender: "them", senderName: "Yasa", pfp: "pfpYasa", text: "Setuju sama Kavi, masa semester 3 liburan cuma muter-muter Jakarta doang", time: "12:43" },
-          { sender: "them", senderName: "Manggala", pfp: "pfpManggala", text: "Ke mana?", time: "12:43" },
-          { sender: "them", senderName: "Varen", pfp: "pfpVaren", text: "Bandung", time: "12:43" },
-          { sender: "them", senderName: "Davka", pfp: "pfpDavka", text: "Bandung macetnya sebelas dua belas sama Sudirman jam pulang kerja, Ren", time: "12:44" },
-          { sender: "them", senderName: "Varen", pfp: "pfpVaren", text: "Ya kan nyari ademnya doang, ngopi di Lembang", time: "12:44" },
-          { sender: "them", senderName: "Yasa", pfp: "pfpYasa", text: "Jogja", time: "12:44" },
-          { sender: "them", senderName: "Manggala", pfp: "pfpManggala", text: "Jogja lagi rame banget kayaknya, takut penuh di mana-mana", time: "12:45" }
+          { type: "date", text: "Today 21:05" },
+          { sender: "them", senderName: "Manggala", pfp: "pfpManggala", text: "Woi, udah pada di kamar masing-masing kan?", time: "21:05" },
+          { sender: "them", senderName: "Manggala", pfp: "pfpManggala", text: "Gua penasaran deh, selama tinggal di kosan ini, kalian pernah gak sih ngalamin hal aneh atau ganjil?", time: "21:05" },
+          { sender: "them", senderName: "Manggala", pfp: "pfpManggala", text: "Jujur gua sering ngalamin, cuma selama ini gua tahan cerita karena takut bikin kalian parno", time: "21:05" },
+
+          { sender: "them", senderName: "Parvez", pfp: "pfpParvez", text: "Lah, sama anjir, gua kira gua doang yang ngerasa", time: "21:06" },
+          { sender: "them", senderName: "Parvez", pfp: "pfpParvez", text: "Gua juga diem-diem aja soalnya takut dikira halu", time: "21:06" },
+
+          { sender: "them", senderName: "Manggala", pfp: "pfpManggala", text: "Nah, akhirnya ada temennya. Lu ngalamin apa, Vez?", time: "21:06" },
+
+          { sender: "them", senderName: "Parvez", pfp: "pfpParvez", text: "Jadi waktu itu sekitar jam 11 malem, gua baru keluar dari kamar mandi bawah", time: "21:07" },
+          { sender: "them", senderName: "Parvez", pfp: "pfpParvez", text: "Pas jalan di lorong mau naik tangga, gua papasan tuh sama Davka", time: "21:07" },
+          { sender: "them", senderName: "Parvez", pfp: "pfpParvez", text: "Gua sapa kan, tapi dia cuma senyum tipis doang terus jalan lurus ke arah dapur", time: "21:07" },
+          { sender: "them", senderName: "Parvez", pfp: "pfpParvez", text: "Eh pas gua nyampe lantai atas dan mau masuk kamar, gua kaget setengah mati", time: "21:08" },
+          { sender: "them", senderName: "Parvez", pfp: "pfpParvez", text: "Davka baru aja buka pintu kamarnya dari dalem sambil bawa handuk", time: "21:08" },
+          { sender: "them", senderName: "Parvez", pfp: "pfpParvez", text: "Gua tanya dong, dan dia bilang dia baru mau turun mandi. Merinding seketika gua anjir", time: "21:08" },
+          { sender: "them", senderName: "Parvez", pfp: "pfpParvez", text: "Terus yang papasan sama gua di lorong tadi siapa?! Gua belom cerita apa-apa sih ke Davka sampe sekarang", time: "21:08" },
+
+          { sender: "them", senderName: "Catra", pfp: "pfpCatra", text: "Shit! Real merinding gua bacanya", time: "21:09" },
+
+          { sender: "them", senderName: "Davka", pfp: "pfpDavka", text: "ANJIR VEZ SERIUS LU?!", time: "21:09" },
+          { sender: "them", senderName: "Davka", pfp: "pfpDavka", text: "Kenapa baru bilang sekarang gila?!", time: "21:09" },
+          { sender: "them", senderName: "Davka", pfp: "pfpDavka", text: "Pantesan malem itu pas gua turun ke dapur, lampu dapurnya kedip-kedip sendiri padahal gak ada orang", time: "21:09" },
+
+          { sender: "them", senderName: "Varen", pfp: "pfpVaren", text: "Gak beres nih kosan, gua juga mau ngaku deh mumpung semuanya lagi buka kartu", time: "21:10" },
+
+          { sender: "them", senderName: "Yasa", pfp: "pfpYasa", text: "Gua juga pernah woi, sumpah ini bikin gua susah tidur tiap malem", time: "21:10" },
+
+          { sender: "them", senderName: "Varen", pfp: "pfpVaren", text: "Lu kenapa Yas?", time: "21:10" },
+
+          { sender: "them", senderName: "Yasa", pfp: "pfpYasa", text: "Gua sering banget ngerasa kayak ada yang ngawasin dari luar jendela kamar gua", time: "21:10" },
+          { sender: "them", senderName: "Yasa", pfp: "pfpYasa", text: "Mana gorden kamar gua tipis banget kan tembus pandang kalo lampu kamar nyala", time: "21:10" },
+          { sender: "them", senderName: "Yasa", pfp: "pfpYasa", text: "Pernah sekali gua nekat ngintip dari balik selimut pas tengah malem, dan beneran ada bayangan item tinggi berdiri persis di depan kaca", time: "21:11" },
+          { sender: "them", senderName: "Yasa", pfp: "pfpYasa", text: "Damn! Langsung gua tutupin seluruh badan gua pake selimut sampe pagi", time: "21:11" },
+
+          { sender: "them", senderName: "Catra", pfp: "pfpCatra", text: "Yas, kamar lu kan di lantai bawah paling pojok, sebelahnya langsung kebun belakang yang gelap itu...", time: "21:11" },
+
+          { sender: "them", senderName: "Davka", pfp: "pfpDavka", text: "Anjir kebun belakang kosan kita kan pohonnya rimbun banget, gak ada lampu lagi", time: "21:11" },
+
+          { sender: "them", senderName: "Yasa", pfp: "pfpYasa", text: "Justru itu yang bikin gua lemes tiap malem, mana jendela kamar gua ngadep langsung ke kebun itu", time: "21:11" },
+
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Kalo gua lebih ke sering diganggu anak kecil sih", time: "21:12" },
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Dari awal gua pindah ke sini, gua sering banget denger suara bocah lagi main-main gitu", time: "21:12" },
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Awalnya gua pikir itu cucunya Ibu kos yang kebetulan lagi berkunjung, soalnya suaranya kedengeran dari lantai bawah", time: "21:12" },
+
+          { sender: "them", senderName: "Davka", pfp: "pfpDavka", text: "Oh iya, Ibu kos kan emang punya cucu ya, kadang suka main ke sini", time: "21:12" },
+
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Nah makanya gua santai aja awalnya, gua kira emang cucunya lagi nginep", time: "21:12" },
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Tapi lama-lama aneh, tiap gua mau tidur pasti sayup-sayup kedengeran suara anak kecil ketawa. Jelas banget", time: "21:12" },
+
+          { sender: "them", senderName: "Kavi", pfp: "pfpKavi", text: "Tapi kok gua gak pernah denger apa-apa ya Sar? Padahal kamar kita kan sebelahan...", time: "21:13" },
+
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Itu dia Vi yang bikin gua mulai mikir macem-macem", time: "21:13" },
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Puncaknya tuh suatu malem, gua ketiduran dengan posisi tangan terlentang di kasur", time: "21:13" },
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Gua ngerasa jelas banget ada tangan kecil yang mainin jari-jari gua", time: "21:13" },
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Waktu itu karena gua ngantuk berat ya gua pikir cuma perasaan gua aja", time: "21:13" },
+
+          { sender: "them", senderName: "Kavi", pfp: "pfpKavi", text: "Anjir merinding gua", time: "21:13" },
+
+          { sender: "them", senderName: "Catra", pfp: "pfpCatra", text: "Terus terus, lu apain Sar?!", time: "21:13" },
+
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Karena gua mulai takut sendirian di kamar, akhirnya gua beli hamster kan yang waktu itu loh", time: "21:14" },
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Niatnya biar ada temen aja di kamar biar gak sepi-sepi amat", time: "21:14" },
+
+          { sender: "them", senderName: "Caraka", pfp: "pfpCaraka", text: "Oh iya gua inget, yang lu taruh di kandang deket meja belajar kan?", time: "21:14" },
+
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Iya Ka", time: "21:14" },
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Nah, kalian mau tau gak ke mana hilangnya hamster gua?", time: "21:14" },
+
+          { sender: "them", senderName: "Davka", pfp: "pfpDavka", text: "Ke mana woi?! Bukannya lu kasih ke temen lu?!", time: "21:14" },
+
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Nggak Dav...", time: "21:15" },
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Hamster itu cuma bertahan 3 hari di kamar gua", time: "21:15" },
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Di hari ketiga pas gua cek, gua nemuin hamster gua udah mati dengan keadaan perutnya bolong", time: "21:15" },
+
+          { sender: "them", senderName: "Catra", pfp: "pfpCatra", text: "SYOK GUA", time: "21:15" },
+          { sender: "them", senderName: "Catra", pfp: "pfpCatra", text: "DEMI APA?!", time: "21:15" },
+
+          { sender: "them", senderName: "Parvez", pfp: "pfpParvez", text: "Gila, dimakan tikus kali Sar?", time: "21:15" },
+
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Kandangnya ketutup rapet Vez, gak mungkin tikus bisa masuk", time: "21:16" },
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Heranlah gua, masa kalian pelakunya, gak mungkin kan. Di situ gua masih coba positif thinking kalau pelakunya pasti hewan liar atau apa, terus gua buanglah bangkai hamster gua", time: "21:16" },
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Akhirnya gak lama dari situ, pas gua pulang cepet, kejadian lagi", time: "21:16" },
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Baru aja gua mau masukin kunci ke lubang pintu kamar gua", time: "21:16" },
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Tiba-tiba ada yang gedor pintu kenceng banget dari dalem kamar gua", time: "21:16" },
+
+          { sender: "them", senderName: "Varen", pfp: "pfpVaren", text: "HAH?! Padahal kamar lu dikunci dari luar?!", time: "21:16" },
+
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Iya Ren, kuncinya jelas-jelas ada di tangan gua! Lah siapa yang masuk kamar gua?!", time: "21:16" },
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Setelah gedorannya hilang, dengan segenap jiwa gua yang rasanya udah melayang setengah, gua nekat buka kunci pintunya", time: "21:17" },
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Dan pas kebuka... kosong melompong. Bahkan kamar gua juga rapi banget persis kayak sebelum gua tinggal", time: "21:17" },
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Asli gua gemeteran banget di depan pintu, antara mau masuk atau kabur", time: "21:17" },
+
+          { sender: "them", senderName: "Caraka", pfp: "pfpCaraka", text: "Terus lu jadi masuk Sar?", time: "21:17" },
+
+          { sender: "them", senderName: "Aksara", pfp: "pfpAksara", text: "Masuk Ka, soalnya gua bingung mau ke mana lagi. Tapi malem itu gua tidur sambil nyalain lampu sama muter murottal sampe pagi", time: "21:17" },
+
+          { sender: "them", senderName: "Davka", pfp: "pfpDavka", text: "Gila sih, gua kira kamar lantai atas paling aman...", time: "21:17" },
+          { sender: "them", senderName: "Davka", pfp: "pfpDavka", text: "Oh iya, lu tadi mau cerita apa Ren?", time: "21:17" },
+
+          { sender: "them", senderName: "Varen", pfp: "pfpVaren", text: "Nah, ini nih yang bikin gua tremor sampe sekarang", time: "21:18" },
+          { sender: "them", senderName: "Varen", pfp: "pfpVaren", text: "Gua pernah liat di dapur ada cewek, tapi wujudnya transparan gitu", time: "21:18" },
+          { sender: "them", senderName: "Varen", pfp: "pfpVaren", text: "Posisinya lagi berdiri membelakangi gua di depan wastafel", time: "21:18" },
+          { sender: "them", senderName: "Varen", pfp: "pfpVaren", text: "Yang otomatis perlahan gua mundur teratur dan langsung kabur ke kamar sebelum dia sadar gua liat", time: "21:18" }
         ],
         script: [
           {
-            text: "SOLO",
-            time: "12:45",
-            replies: [
-              { sender: "them", senderName: "Kavi", pfp: "pfpKavi", text: "Nah, Solo menarik tuh", time: "12:45" },
-              { sender: "them", senderName: "Yasa", pfp: "pfpYasa", text: "Boleh juga, deket dari Jogja tapi lebih santai suasananya", time: "12:46" },
-              { sender: "them", senderName: "Catra", pfp: "pfpCatra", text: "Toko Roti Aren 🤤", time: "12:46" },
-              { sender: "them", senderName: "Catra", pfp: "pfpCatra", text: "SUMPAH. KALIAN BENER-BENER WAJIB COBA.", time: "12:46" },
-              { sender: "them", senderName: "Varen", pfp: "pfpVaren", text: "Buset langsung ngegas, emang lu udah pernah ke Solo Cat?", time: "12:46" },
-              { sender: "them", senderName: "Catra", pfp: "pfpCatra", text: "Udah dong, waktu itu numpang lewat doang sih tapi sempet mampir ke situ", time: "12:47" },
-              { sender: "them", senderName: "Catra", pfp: "pfpCatra", text: "Rotinya gila enak banget, gua sampe nyesel kemaren cuma beli dikit", time: "12:47" },
-              { sender: "them", senderName: "Parvez", pfp: "pfpParvez", text: "Boleh, tuh", time: "12:47" },
-              { sender: "them", senderName: "Parvez", pfp: "pfpParvez", text: "Aku juga penasaran sih sama kuliner Solo, katanya murah-murah ya?", time: "12:47" },
-              { sender: "them", senderName: "Yasa", pfp: "pfpYasa", text: "Murah banget Vez, aman buat kantong mahasiswa", time: "12:48" }
-            ]
-          },
-          {
-            text: "Jangan lupa TFP Warung Kopi 🤤",
-            time: "12:48",
+            text: "Stop, please...",
+            time: "21:19",
             replies: []
           },
           {
-            text: "Waktu itu lu belum sempet ke sana kan Cat? Fix harus mampir sih kalau jadi ke Solo",
-            time: "12:48",
+            text: "Gua belum pulang, nih",
+            time: "21:19",
+            replies: []
+          },
+          {
+            text: "😭😭😭😭",
+            time: "21:19",
+            replies: []
+          },
+          {
+            text: "Ini masih di rumah temen gua",
+            time: "21:19",
+            replies: []
+          },
+          {
+            text: "Kayaknya gua nginep di rumah temen gua aja deh malem ini",
+            time: "21:19",
+            replies: []
+          },
+          {
+            text: "Gua terlanjur parno baca chat kalian semua",
+            time: "21:19",
             replies: [
-              { sender: "them", senderName: "Catra", pfp: "pfpCatra", text: "Belum anjir, kemaren waktunya mepet banget cuma keburu bungkus roti aren doang", time: "12:49" },
-              { sender: "them", senderName: "Catra", pfp: "pfpCatra", text: "🤤🤤🤤", time: "12:49" },
-              { sender: "them", senderName: "Catra", pfp: "pfpCatra", text: "Sial, udah ngiler gua", time: "12:49" },
-              { sender: "them", senderName: "Manggala", pfp: "pfpManggala", text: "Ini fix jadinya ke Solo nih? Naik kereta apa bawa mobil?", time: "12:49" },
-              { sender: "them", senderName: "Kavi", pfp: "pfpKavi", text: "Kereta aja lah biar nggak capek nyetir, tinggal tidur tau-tau nyampe", time: "12:50" },
-              { sender: "them", senderName: "Davka", pfp: "pfpDavka", text: "Kapan?", time: "12:50" },
-              { sender: "them", senderName: "Kavi", pfp: "pfpKavi", text: "Weekend besok", time: "12:50" },
-              { sender: "them", senderName: "Varen", pfp: "pfpVaren", text: "Lama", time: "12:50" },
-              { sender: "them", senderName: "Varen", pfp: "pfpVaren", text: "Ini baru hari Kamis woi, masa nunggu Sabtu kelamaan", time: "12:51" },
-              { sender: "them", senderName: "Catra", pfp: "pfpCatra", text: "Besok saja", time: "12:51" },
-              { sender: "them", senderName: "Catra", pfp: "pfpCatra", text: "Jumat pagi kita cabut, biar puas kelilingnya", time: "12:51" }
+              { sender: "them", senderName: "Caraka", pfp: "pfpCaraka", text: "Yah, kirain lu udah di kamar Ki", time: "21:20" },
+              { sender: "them", senderName: "Caraka", pfp: "pfpCaraka", text: "Gua juga mau cerita sekalian deh biar lega", time: "21:20" },
+              { sender: "them", senderName: "Caraka", pfp: "pfpCaraka", text: "Kalian sadar gak sih plafon lantai atas tuh tipis? Tiap jam 1 malem, gua sering denger suara langkah kaki berat jalan pelan banget di atas plafon kamar gua", time: "21:20" },
+              { sender: "them", senderName: "Caraka", pfp: "pfpCaraka", text: "Awalnya gua kira kucing liar masuk ke atap", time: "21:20" },
+              { sender: "them", senderName: "Caraka", pfp: "pfpCaraka", text: "Tapi masa kucing langkahnya pelan banget, terus selalu berhenti tepat di atas posisi kasur gua tidur", time: "21:21" },
+              { sender: "them", senderName: "Parvez", pfp: "pfpParvez", text: "Udah woi cukup, gua udah selimutan sampe ubun-ubun ini", time: "21:21" },
+              { sender: "them", senderName: "Manggala", pfp: "pfpManggala", text: "Satu lagi dari gua, yang paling bikin gua trauma tidur sendirian", time: "21:21" },
+              { sender: "them", senderName: "Manggala", pfp: "pfpManggala", text: "Waktu itu gua kebangun dari tidur tengah malem, tapi pas mau gerakin badan gak bisa sama sekali", time: "21:21" },
+              { sender: "them", senderName: "Manggala", pfp: "pfpManggala", text: "Rasanya berat banget dan nafas gua sesek kayak ada yang nyekik leher gua", time: "21:21" },
+              { sender: "them", senderName: "Manggala", pfp: "pfpManggala", text: "Gua paksa buka mata gua kan, dan di sana tepat di atas muka gua ada...", time: "21:22" }
             ]
           },
           {
-            text: "Hari ini saja langsung",
-            time: "12:51",
+            text: "UDAH WOI, TIDUR AJA KALIAN SEKARANG, GUA JUGA MAU TIDUR, PERASAAN GUA GAK ENAK KALO LANJUT CERITA",
+            time: "21:22",
+            replies: []
+          },
+          {
+            text: "Lanjut besok aja sekalian ketemuan langsung di luar",
+            time: "21:22",
             replies: [
-              { sender: "them", senderName: "Manggala", pfp: "pfpManggala", text: "Gila lu Ki, sekarang udah siang mana sempet pesan tiket", time: "12:52" }
+              { sender: "them", senderName: "Catra", pfp: "pfpCatra", text: "Iya setuju sama Alsaki, udah malem banget ini anjir", time: "21:23" },
+              { sender: "them", senderName: "Davka", pfp: "pfpDavka", text: "Oke oke stop bahas setan, gua mau muter lagu kenceng-kenceng biar bisa tidur", time: "21:23" },
+              { sender: "them", senderName: "Kavi", pfp: "pfpKavi", text: "Eh bentar...", time: "21:23" },
+              { sender: "them", senderName: "Kavi", pfp: "pfpKavi", text: "Saki, lu seriusan masih di rumah temen lu?", time: "21:23" }
             ]
           },
           {
-            text: "Ya tiket kereta malem lah, tinggal pesen di aplikasi sekarang juga beres",
-            time: "12:52",
+            text: "Iya Vi, gua baru mau tidur ini di kamar temen gua. Kenapa emangnya?",
+            time: "21:24",
             replies: [
-              { sender: "them", senderName: "Kavi", pfp: "pfpKavi", text: "GASS", time: "12:52" },
-              { sender: "them", senderName: "Kavi", pfp: "pfpKavi", text: "Gua siap-siap beresin baju sekarang nih", time: "12:52" },
-              { sender: "them", senderName: "Davka", pfp: "pfpDavka", text: "Anjir beneran hari ini?? Bentar gua cek tiket kereta dulu", time: "12:53" },
-              { sender: "them", senderName: "Caraka", pfp: "pfpCaraka", text: "Ayo, dah, selesai packing, nih gua", time: "12:53" },
-              { sender: "them", senderName: "Varen", pfp: "pfpVaren", text: "Lah kok lu udah kelar aja Ka?! Niat banget anjir", time: "12:53" },
-              { sender: "them", senderName: "Caraka", pfp: "pfpCaraka", text: "Udah gua siapin dari semalem, tinggal angkut koper doang ini mah", time: "12:54" },
-              { sender: "them", senderName: "Parvez", pfp: "pfpParvez", text: "Eh, sabarlah, tak minta uang sama Papa Mama dulu", time: "12:54" }
+              { sender: "them", senderName: "Kavi", pfp: "pfpKavi", text: "Soalnya barusan banget gua buka pintu kamar mau ngambil paket di teras...", time: "21:25" },
+              { sender: "them", senderName: "Kavi", pfp: "pfpKavi", text: "Gua liat lu baru aja masuk ke kamar lu sambil nunduk, terus pintu kamar lu langsung dikunci dari dalem.", time: "21:25" }
             ]
           }
         ]
+      },
+      {
+        id: "kavi",
+        name: "Kavi",
+        isGroup: false,
+        pfp: "pfpKavi",
+        time: "21:00",
+        unread: 0,
+        preview: "Aman Vi, kabarin aja kalo butuh apa-apa",
+        messages: [
+          { type: "date", text: "Today 20:58" },
+          { sender: "them", text: "Ki, lu jadi pulang malem ini apa nginep di tempat temen lu?", time: "20:58" },
+          { sender: "me", text: "Belum tau nih Vi, masih ngerjain tugas bareng", time: "20:59" },
+          { sender: "them", text: "Aman Vi, kabarin aja kalo butuh apa-apa", time: "21:00" }
+        ],
+        script: []
       },
       {
         id: "caraka",
         name: "Caraka",
         isGroup: false,
         pfp: "pfpCaraka",
-        time: "11:20",
+        time: "20:32",
         unread: 0,
-        preview: "Aman Ki, tinggal kumpul lembar jawaban doang ini",
+        preview: "Sip, pintu gerbang depan udah dikunci kok",
         messages: [
-          { type: "date", text: "Today 11:18" },
-          { sender: "me", text: "Ka, ruang ujian lu udah beres?", time: "11:18" },
-          { sender: "them", text: "Aman Ki, tinggal kumpul lembar jawaban doang ini", time: "11:20" }
+          { type: "date", text: "Today 20:30" },
+          { sender: "me", text: "Ka, kalo gua balik agak malem gerbang kosan masih dibuka kan?", time: "20:30" },
+          { sender: "them", text: "Sip, pintu gerbang depan udah dikunci kok, tinggal pake kunci duplikat lu aja", time: "20:32" }
         ],
         script: []
       },
@@ -162,29 +271,14 @@ const AU_DATA = {
         name: "Davka",
         isGroup: false,
         pfp: "pfpDavka",
-        time: "10:05",
+        time: "19:45",
         unread: 0,
-        preview: "Abis UAS pokoknya wajib cabut dari Jakarta",
+        preview: "Gua nitip mie goreng ya kalo lu jadi pulang",
         messages: [
-          { type: "date", text: "Today 10:02" },
-          { sender: "them", text: "Ki, kepala gua mau meledak baca materi semalem", time: "10:02" },
-          { sender: "me", text: "Sama Dav, tahan dikit lagi kelar kok", time: "10:04" },
-          { sender: "them", text: "Abis UAS pokoknya wajib cabut dari Jakarta", time: "10:05" }
-        ],
-        script: []
-      },
-      {
-        id: "kavi",
-        name: "Kavi",
-        isGroup: false,
-        pfp: "pfpKavi",
-        time: "Yesterday",
-        unread: 0,
-        preview: "Besok siang abis kelar langsung ramein grup aja",
-        messages: [
-          { type: "date", text: "Yesterday 20:15" },
-          { sender: "me", text: "Kav, jadwal kereta malem ke Jawa Tengah biasanya jam berapa aja?", time: "20:12" },
-          { sender: "them", text: "Banyak yang jam 8 atau 9 malem dari Gambir sama Senen. Besok siang abis kelar langsung ramein grup aja", time: "20:15" }
+          { type: "date", text: "Today 19:42" },
+          { sender: "them", text: "Ki lu masih di luar?", time: "19:42" },
+          { sender: "me", text: "Iya nih masih di tempat temen", time: "19:44" },
+          { sender: "them", text: "Gua nitip mie goreng ya kalo lu jadi pulang", time: "19:45" }
         ],
         script: []
       },
@@ -193,14 +287,14 @@ const AU_DATA = {
         name: "Catra",
         isGroup: false,
         pfp: "pfpCatra",
-        time: "Yesterday",
+        time: "18:50",
         unread: 0,
-        preview: "Asli lu harus nyobain sih kalau mampir ke sana",
+        preview: "Oke hati-hati di jalan nanti malem",
         messages: [
-          { type: "date", text: "Yesterday 18:40" },
-          { sender: "them", text: "Ki, tempat kopi yang lu ceritain di Solo kemaren namanya apa?", time: "18:38" },
-          { sender: "me", text: "TFP Warung Kopi di Pasar Gede, Cat", time: "18:39" },
-          { sender: "them", text: "Asli lu harus nyobain sih kalau mampir ke sana", time: "18:40" }
+          { type: "date", text: "Today 18:48" },
+          { sender: "them", text: "Jadi nugas di rumah temen lu Ki?", time: "18:48" },
+          { sender: "me", text: "Jadi Cat, paling agak malem pulangnya", time: "18:49" },
+          { sender: "them", text: "Oke hati-hati di jalan nanti malem", time: "18:50" }
         ],
         script: []
       },
@@ -211,12 +305,10 @@ const AU_DATA = {
         pfp: "pfpVaren",
         time: "Yesterday",
         unread: 0,
-        preview: "Oke sip, ketemu besok siang",
+        preview: "Lampu dapur kosan sering banget kedip-kedip belakangan ini",
         messages: [
-          { type: "date", text: "Yesterday 16:10" },
-          { sender: "them", text: "Besok sesi terakhir lu jam berapa Ki?", time: "16:08" },
-          { sender: "me", text: "Jam setengah 12 udah kelar harusnya", time: "16:09" },
-          { sender: "them", text: "Oke sip, ketemu besok siang", time: "16:10" }
+          { type: "date", text: "Yesterday 22:10" },
+          { sender: "them", text: "Lampu dapur kosan sering banget kedip-kedip belakangan ini", time: "22:10" }
         ],
         script: []
       },
@@ -227,11 +319,11 @@ const AU_DATA = {
         pfp: "pfpYasa",
         time: "Yesterday",
         unread: 0,
-        preview: "Iya, dari Jogja naik KRL cuma sejam nyampe",
+        preview: "Iya, ntar weekend gua mau beli gorden yang tebelan",
         messages: [
-          { type: "date", text: "Yesterday 14:22" },
-          { sender: "me", text: "Yas, jalur KRL Jogja–Solo sekarang masih gampang kan?", time: "14:20" },
-          { sender: "them", text: "Iya, dari Jogja naik KRL cuma sejam nyampe", time: "14:22" }
+          { type: "date", text: "Yesterday 19:15" },
+          { sender: "me", text: "Kamar pojok bawah emang agak gelap sih Yas", time: "19:12" },
+          { sender: "them", text: "Iya, ntar weekend gua mau beli gorden yang tebelan", time: "19:15" }
         ],
         script: []
       },
@@ -240,12 +332,12 @@ const AU_DATA = {
         name: "Manggala",
         isGroup: false,
         pfp: "pfpManggala",
-        time: "Wednesday",
+        time: "Yesterday",
         unread: 0,
-        preview: "Jangan lupa bawa jaket tebel kalau jadi berangkat",
+        preview: "Besok pagi sarapan bareng di depan gang yuk",
         messages: [
-          { type: "date", text: "Wednesday 21:05" },
-          { sender: "them", text: "Jangan lupa bawa jaket tebel kalau jadi berangkat", time: "21:05" }
+          { type: "date", text: "Yesterday 17:40" },
+          { sender: "them", text: "Besok pagi sarapan bareng di depan gang yuk", time: "17:40" }
         ],
         script: []
       },
@@ -256,10 +348,10 @@ const AU_DATA = {
         pfp: "pfpAksara",
         time: "Wednesday",
         unread: 0,
-        preview: "Padahal Kotu juga seru tau buat foto-foto",
+        preview: "Gua udah beli gembok baru buat pintu kamar",
         messages: [
-          { type: "date", text: "Wednesday 17:30" },
-          { sender: "them", text: "Padahal Kotu juga seru tau buat foto-foto", time: "17:30" }
+          { type: "date", text: "Wednesday 20:05" },
+          { sender: "them", text: "Gua udah beli gembok baru buat pintu kamar", time: "20:05" }
         ],
         script: []
       },
@@ -270,10 +362,10 @@ const AU_DATA = {
         pfp: "pfpParvez",
         time: "Tuesday",
         unread: 0,
-        preview: "Kabari ya Ki kalau anak-anak udah fix tujuannya",
+        preview: "Kamar mandi bawah airnya kadang suka mati tengah malem",
         messages: [
-          { type: "date", text: "Tuesday 19:14" },
-          { sender: "them", text: "Kabari ya Ki kalau anak-anak udah fix tujuannya", time: "19:14" }
+          { type: "date", text: "Tuesday 21:14" },
+          { sender: "them", text: "Kamar mandi bawah airnya kadang suka mati tengah malem", time: "21:14" }
         ],
         script: []
       }
