@@ -1636,3 +1636,49 @@ body {
   font-weight: 500;
   cursor: pointer;
 }
+
+/* Perbaikan Avatar Lingkaran Sempurna & Ekor Chat */
+.bubble-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.bubble-avatar-slot {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+  position: relative;
+  z-index: 5;
+}
+
+.bubble-avatar-slot img {
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+  display: block;
+}
+
+.imsg-bubble {
+  position: relative;
+  z-index: 1;
+}
+
+.imsg-bubble.them.tail::before {
+  left: -7px !important;
+  width: 16px !important;
+  z-index: -2;
+}
+
+.imsg-bubble.them.tail::after {
+  left: -10px !important;
+  width: 10px !important;
+  z-index: -1;
+}
