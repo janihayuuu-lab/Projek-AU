@@ -12,7 +12,7 @@ const AU_DATA = {
     widgetPhoto3: "./assets/widget3.jpg",
 
     // Foto Profil Grup & Kontak Teman
-    pfpGroup: "./assets/pfp-pic.jpg",
+    pfpGroup: "./assets/pfp-tahubulat.jpg",
     pfpCaraka: "./assets/pfp-caraka.jpg",
     pfpDavka: "./assets/pfp-davka.jpg",
     pfpVaren: "./assets/pfp-varen.jpg",
