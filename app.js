@@ -1,14 +1,94 @@
 document.addEventListener("DOMContentLoaded", () => {
   const data = typeof AU_DATA !== "undefined" ? AU_DATA : {};
   const images = data.images || {};
+  const audioMap = data.audio || {};
   const phone = data.phone || {
-    time: "21.18",
+    time: "21.06",
     dateWeather: "Thu 12, 24°",
     password: "senja",
     passwordHint: "Ketik sandi untuk membuka iPhone",
     notifications: []
   };
   const threadsData = (data.messagesApp && data.messagesApp.threads) || [];
+
+  // ============================================================
+  // MESIN PEMUTAR MULTI-AUDIO (BGM LOOP, SYSTEM SFX & OVERLAP)
+  // ============================================================
+  let activeBgm = null;
+  let activeBgmKey = null;
+
+  // Pool 5 channel khusus suara ketik cepat agar tidak saling memotong
+  const typingPool = [];
+  let typingPoolIdx = 0;
+  if (audioMap.ketik) {
+    for (let i = 0; i < 5; i++) {
+      const a = new Audio(audioMap.ketik);
+      a.volume = 0.45;
+      typingPool.push(a);
+    }
+  }
+
+  function playTypingSound() {
+    if (typingPool.length === 0) return;
+    const sound = typingPool[typingPoolIdx];
+    typingPoolIdx = (typingPoolIdx + 1) % typingPool.length;
+    sound.currentTime = 0;
+    sound.play().catch(() => {});
+  }
+
+  function playSfxByKey(key, volume = 0.85) {
+    const src = audioMap[key];
+    if (!src) return;
+    const sfx = new Audio(src);
+    sfx.volume = volume;
+    sfx.play().catch(() => {});
+  }
+
+  function startBgm(key, volume = 0.25) {
+    if (!key || !audioMap[key]) return;
+    if (activeBgmKey === key && activeBgm && !activeBgm.paused) return;
+    stopBgm();
+    const bgm = new Audio(audioMap[key]);
+    bgm.loop = true;
+    bgm.volume = volume;
+    bgm.play().catch(() => {});
+    activeBgm = bgm;
+    activeBgmKey = key;
+  }
+
+  function stopBgm() {
+    if (activeBgm) {
+      activeBgm.pause();
+      activeBgm.currentTime = 0;
+      activeBgm = null;
+      activeBgmKey = null;
+    }
+  }
+
+  function triggerAudioCue(item, isIncomingReply = false) {
+    if (!item) return;
+
+    // 1. Backsound (BGM)
+    if (item.bgm !== undefined) {
+      if (item.bgm === "stop" || item.bgm === false || item.bgm === "") {
+        stopBgm();
+      } else {
+        startBgm(item.bgm, item.bgmVolume !== undefined ? item.bgmVolume : 0.25);
+      }
+    }
+
+    // 2. Bunyi default pesan masuk di dalam room chat
+    if (isIncomingReply && audioMap.pesanMasuk && !item.silent) {
+      playSfxByKey("pesanMasuk", 0.65);
+    }
+
+    // 3. Efek suara tambahan (bisa tunggal atau array beberapa SFX sekaligus)
+    if (item.sfx) {
+      const sfxList = Array.isArray(item.sfx) ? item.sfx : [item.sfx];
+      const vol = item.sfxVolume !== undefined ? item.sfxVolume : 0.85;
+      sfxList.forEach(key => playSfxByKey(key, vol));
+    }
+  }
 
   function syncThreadPreview(thread) {
     const msgs = (thread.messages || []).filter(m => m.type !== "date");
@@ -68,7 +148,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return fallbackPfp;
   }
 
-  // Terapkan Wallpaper & Widget Foto
   setBgWithFallback(document.getElementById("lockScreen"), images.lockWallpaper, fallbackLock);
   setBgWithFallback(document.getElementById("passScreen"), images.lockWallpaper, fallbackLock);
   setBgWithFallback(document.getElementById("homeScreen"), images.homeWallpaper, fallbackHome);
@@ -77,7 +156,6 @@ document.addEventListener("DOMContentLoaded", () => {
   bindImageWithFallback(document.getElementById("widgetImg2"), images.widgetPhoto2, fallbackW2);
   bindImageWithFallback(document.getElementById("widgetImg3"), images.widgetPhoto3, fallbackW3);
 
-  // Waktu, Tanggal & Notifikasi Lock Screen
   const sbTime = document.getElementById("sbTime");
   const lockClock = document.getElementById("lockClock");
   const lockDate = document.getElementById("lockDate");
@@ -108,10 +186,8 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
   });
 
-  // ============================================================
-  // PETUNJUK NOTIFIKASI & EFEK IKON MESSAGES MEREDUP-TERANG
-  // ============================================================
   let groupOpenedOnce = false;
+  let bannerSoundPlayed = false;
   const iosBanner = document.getElementById("iosBanner");
   const openMessagesBtn = document.getElementById("openMessagesBtn");
 
@@ -119,6 +195,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!groupOpenedOnce) {
       openMessagesBtn.classList.add("target-guided");
       iosBanner.classList.remove("hidden");
+      if (!bannerSoundPlayed) {
+        bannerSoundPlayed = true;
+        playSfxByKey("notifImess", 0.8);
+      }
     } else {
       openMessagesBtn.classList.remove("target-guided");
       iosBanner.classList.add("hidden");
@@ -134,9 +214,6 @@ document.addEventListener("DOMContentLoaded", () => {
     openThread("tahu-bulat");
   });
 
-  // ============================================================
-  // UNIFIED KEYBOARD iOS SISTEM TERANG (Sandi, Chat, & Search)
-  // ============================================================
   const LAYOUTS = {
     letters: [
       ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
@@ -206,6 +283,8 @@ document.addEventListener("DOMContentLoaded", () => {
           }
 
           btn.addEventListener("click", () => {
+            playTypingSound();
+
             if (key === "SHIFT") {
               state.shifted = !state.shifted;
               render();
@@ -256,7 +335,6 @@ document.addEventListener("DOMContentLoaded", () => {
     render();
   }
 
-  // Navigasi Layar & Gestur Usap
   const lockScreen = document.getElementById("lockScreen");
   const passScreen = document.getElementById("passScreen");
   const homeScreen = document.getElementById("homeScreen");
@@ -290,6 +368,7 @@ document.addEventListener("DOMContentLoaded", () => {
     statusBar.classList.toggle("dark-text", darkStatus);
 
     if (target === homeScreen) {
+      stopBgm();
       updateGuidedUI();
     } else if (target === msgApp) {
       iosBanner.classList.add("hidden");
@@ -352,6 +431,7 @@ document.addEventListener("DOMContentLoaded", () => {
     passDisplay.value = "";
     controlCenter.classList.remove("open");
     iosBanner.classList.add("hidden");
+    stopBgm();
     showScreen(lockScreen);
   });
   document.getElementById("togglePassEye").addEventListener("click", () => {
@@ -384,7 +464,6 @@ document.addEventListener("DOMContentLoaded", () => {
   createUnifiedKeyboard("passKeyboard", handlePassKey);
   createUnifiedKeyboard("chatKeyboard", null);
 
-  // Control Center
   statusBar.addEventListener("click", () => controlCenter.classList.toggle("open"));
   document.getElementById("closeCcBtn").addEventListener("click", () => controlCenter.classList.remove("open"));
   document.getElementById("brightnessSlider").addEventListener("input", e => {
@@ -407,7 +486,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ============================================================
-  // APLIKASI MESSAGES (Grup Tahu Bulat 500-an — POV Alsaki)
+  // APLIKASI MESSAGES
   // ============================================================
   const msgThreadList = document.getElementById("msgThreadList");
   const msgSearchBox = document.getElementById("msgSearchBox");
@@ -420,20 +499,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const msgSendBtn = document.getElementById("msgSendBtn");
   const chatKeyboard = document.getElementById("chatKeyboard");
 
-  function autoResizeComposer(scrollToBottom = true) {
+  function autoResizeComposer() {
     if (!msgInputBox) return;
     msgInputBox.style.height = "auto";
     const nextHeight = Math.min(msgInputBox.scrollHeight, 112);
     msgInputBox.style.height = (nextHeight > 0 ? nextHeight : 22) + "px";
     msgInputBox.scrollTop = msgInputBox.scrollHeight;
-    if (scrollToBottom && msgBubbles) {
+    if (msgBubbles) {
       msgBubbles.scrollTop = msgBubbles.scrollHeight;
     }
   }
 
-  function setComposerText(text, scrollToBottom = true) {
+  function setComposerText(text) {
     msgInputBox.value = text;
-    autoResizeComposer(scrollToBottom);
+    autoResizeComposer();
   }
 
   function handleSearchKey(key) {
@@ -475,6 +554,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("exitMsgBtn").addEventListener("click", () => {
     searchKeyboard.classList.add("hidden");
+    stopBgm();
     showScreen(homeScreen, false);
   });
 
@@ -535,7 +615,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let replyTimer = null;
   let pendingReplies = [];
   let readyToSend = false;
-  let preserveInitialReadPosition = false;
 
   function flushPendingReplies() {
     clearTimeout(replyTimer);
@@ -551,28 +630,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function scrollToAnchorMessage(keyword) {
-    if (!msgBubbles) return;
-    const rows = msgBubbles.querySelectorAll(".bubble-row");
-    for (const row of rows) {
-      if (row.textContent && row.textContent.includes(keyword)) {
-        const prevEl = row.previousElementSibling;
-        const targetEl = (prevEl && prevEl.classList.contains("bubble-sender-name")) ? prevEl : row;
-        msgBubbles.scrollTop = Math.max(0, targetEl.offsetTop - 10);
-        return;
-      }
-    }
-    msgBubbles.scrollTop = msgBubbles.scrollHeight;
-  }
-
   function openThread(id) {
     flushPendingReplies();
     clearTimeout(typingTimer);
 
     activeThread = threadsData.find(t => t.id === id);
     if (!activeThread) return;
-
-    const isFirstOpenGroup = activeThread.id === "tahu-bulat" && !groupOpenedOnce;
 
     if (activeThread.id === "tahu-bulat") {
       groupOpenedOnce = true;
@@ -585,31 +648,28 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("roomName").textContent = activeThread.name;
     bindImageWithFallback(document.getElementById("roomPfp"), images[activeThread.pfp], fallbackPfp);
 
-    renderBubbles(!isFirstOpenGroup);
+    renderBubbles();
     msgRoom.classList.add("open");
 
-    if (isFirstOpenGroup) {
-      preserveInitialReadPosition = true;
-      requestAnimationFrame(() => {
-        scrollToAnchorMessage("Jadi waktu itu sekitar jam 11 malem");
-      });
-    } else {
-      preserveInitialReadPosition = false;
+    scriptIndex = activeThread._progress || 0;
+
+    // Jalankan backsound awal grup jika belum keluar ke parkiran
+    if (activeThread.initialBgm && scriptIndex < 9) {
+      startBgm(activeThread.initialBgm, 0.25);
     }
 
-    scriptIndex = activeThread._progress || 0;
     triggerNextAutoType();
   }
 
   document.getElementById("backToThreadsBtn").addEventListener("click", () => {
     clearTimeout(typingTimer);
     flushPendingReplies();
-    preserveInitialReadPosition = false;
+    stopBgm();
     msgRoom.classList.remove("open");
     chatKeyboard.classList.add("hidden");
   });
 
-  function renderBubbles(scrollToBottom = true) {
+  function renderBubbles() {
     msgBubbles.innerHTML = "";
     const msgs = activeThread.messages || [];
 
@@ -658,9 +718,7 @@ document.addEventListener("DOMContentLoaded", () => {
       `;
     });
 
-    if (scrollToBottom) {
-      msgBubbles.scrollTop = msgBubbles.scrollHeight;
-    }
+    msgBubbles.scrollTop = msgBubbles.scrollHeight;
   }
 
   function removeTypingIndicator() {
@@ -727,7 +785,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (nextReply.type === "date") {
       pendingReplies.shift();
       activeThread.messages.push(nextReply);
-      renderBubbles(true);
+      renderBubbles();
       processNextPendingReply();
       return;
     }
@@ -743,8 +801,11 @@ document.addEventListener("DOMContentLoaded", () => {
       activeThread.messages.push(delivered);
       syncThreadPreview(activeThread);
       if (delivered.time) setPhoneTime(delivered.time.replace(":", "."));
-      renderBubbles(true);
+      renderBubbles();
       renderThreads(msgSearchInput ? msgSearchInput.value.trim().toLowerCase() : "");
+
+      // Bunyikan pesan-masuk.mp3 + SFX adegan jika ada
+      triggerAudioCue(delivered, true);
 
       const pauseBeforeNext = pendingReplies.length > 0 ? 420 : 250;
       replyTimer = setTimeout(() => {
@@ -781,7 +842,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function triggerNextAutoType() {
     clearTimeout(typingTimer);
     readyToSend = false;
-    setComposerText("", !preserveInitialReadPosition);
+    setComposerText("");
     msgSendBtn.classList.remove("ready");
 
     const step = (activeThread.script || [])[scriptIndex];
@@ -792,7 +853,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     typingTimer = setTimeout(() => {
       chatKeyboard.classList.remove("hidden");
-      autoResizeComposer(!preserveInitialReadPosition);
+      autoResizeComposer();
 
       const chars = Array.from(step.text);
       const totalWords = step.text.trim().split(/\s+/).filter(Boolean).length;
@@ -803,8 +864,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (idx < chars.length) {
           const ch = chars[idx];
-          setComposerText(msgInputBox.value + ch, !preserveInitialReadPosition);
+          setComposerText(msgInputBox.value + ch);
           flashVirtualKey(ch);
+          playTypingSound();
           idx++;
 
           const delay = computeNextCharDelay(ch, chars.length, totalWords);
@@ -824,15 +886,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const step = activeThread.script[scriptIndex];
     if (!step) return;
 
-    preserveInitialReadPosition = false;
     activeThread.messages.push({ sender: "me", text: step.text, time: step.time });
     syncThreadPreview(activeThread);
     if (step.time) setPhoneTime(step.time.replace(":", "."));
-    renderBubbles(true);
+    renderBubbles();
     renderThreads(msgSearchInput ? msgSearchInput.value.trim().toLowerCase() : "");
 
+    // Bunyi pesan terkirim + pemicu SFX/BGM pada baris Alsaki
+    playSfxByKey("pesanKirim", 0.75);
+    triggerAudioCue(step, false);
+
     readyToSend = false;
-    setComposerText("", true);
+    setComposerText("");
     msgSendBtn.classList.remove("ready");
     chatKeyboard.classList.add("hidden");
 
