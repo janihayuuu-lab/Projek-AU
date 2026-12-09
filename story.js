@@ -8,7 +8,7 @@ const AU_DATA = {
     widgetPhoto1: "./assets/widget1.jpg",
     widgetPhoto2: "./assets/widget2.jpg",
     widgetPhoto3: "./assets/widget3.jpg",
-    pfpGroup: "./assets/pfp-pic.jpg",
+    pfpGroup: "./assets/pfp-tahubulat.jpg",
     pfpCaraka: "./assets/pfp-caraka.jpg",
     pfpDavka: "./assets/pfp-davka.jpg",
     pfpVaren: "./assets/pfp-varen.jpg",
