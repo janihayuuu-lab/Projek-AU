@@ -1,18 +1,14 @@
 const AU_DATA = {
   // ==========================================
-  // 1. PUSAT FOTO (Wallpaper, Widget & Profil)
+  // 1. PUSAT FOTO (Folder ./assets/)
   // ==========================================
   images: {
     lockWallpaper: "./assets/lockscreen.jpg",
     homeWallpaper: "./assets/homescreen.jpg",
-
-    // 3 Widget Foto
     widgetPhoto1: "./assets/widget1.jpg",
     widgetPhoto2: "./assets/widget2.jpg",
     widgetPhoto3: "./assets/widget3.jpg",
-
-    // Foto Profil Grup & Kontak Teman
-    pfpGroup: "./assets/pfp-tahubulat.jpg",
+    pfpGroup: "./assets/pfp-pic.jpg",
     pfpCaraka: "./assets/pfp-caraka.jpg",
     pfpDavka: "./assets/pfp-davka.jpg",
     pfpVaren: "./assets/pfp-varen.jpg",
@@ -25,7 +21,20 @@ const AU_DATA = {
   },
 
   // ==========================================
-  // 2. PENGATURAN LOCK SCREEN & SANDI (HP Alsaki)
+  // 2. PUSAT AUDIO (Sesuai File di Folder ./audio/)
+  // ==========================================
+  audio: {
+    notifImess: "./audio/notif-imess.mp3",
+    ketik: "./audio/ketik.mp3",
+    pesanKirim: "./audio/pesan-kirim.mp3",
+    pesanMasuk: "./audio/pesan-masuk.mp3",
+    ambienceSupermarket: "./audio/ambience-supermarket.mp3",
+    beepKasir: "./audio/beep-kasir.mp3",
+    footSteps: "./audio/foot-steps.mp3"
+  },
+
+  // ==========================================
+  // 3. PENGATURAN LOCK SCREEN & SANDI (HP Alsaki)
   // ==========================================
   phone: {
     owner: "Alsaki",
@@ -44,7 +53,7 @@ const AU_DATA = {
   },
 
   // ==========================================
-  // 3. DATA MESSAGES (Hanya 1 Grup Chat Saja)
+  // 4. DATA MESSAGES (Grup Tahu Bulat 500-an)
   // ==========================================
   messagesApp: {
     threads: [
@@ -55,8 +64,8 @@ const AU_DATA = {
         pfp: "pfpGroup",
         time: "21:06",
         unread: 1,
+        initialBgm: "ambienceSupermarket",
         preview: "Manggala: Nah, akhirnya ada temennya. Lu ngalamin apa, Vez?",
-        // Riwayat chat awal saat Alsaki baru membuka grup
         messages: [
           { type: "date", text: "Today 21:05" },
           { sender: "them", senderName: "Manggala", pfp: "pfpManggala", text: "Woi, udah pada di kamar masing-masing kan?", time: "21:05" },
@@ -66,11 +75,11 @@ const AU_DATA = {
           { sender: "them", senderName: "Parvez", pfp: "pfpParvez", text: "Gua juga diem-diem aja soalnya takut dikira halu", time: "21:06" },
           { sender: "them", senderName: "Manggala", pfp: "pfpManggala", text: "Nah, akhirnya ada temennya. Lu ngalamin apa, Vez?", time: "21:06" }
         ],
-        // Alur interaksi Alsaki & balasan penghuni kos
         script: [
           {
             text: "Apa, nih, rame-rame?!",
             time: "21:06",
+            bgm: "ambienceSupermarket",
             replies: []
           },
           {
@@ -78,7 +87,7 @@ const AU_DATA = {
             time: "21:06",
             replies: [
               { sender: "them", senderName: "Parvez", pfp: "pfpParvez", text: "Jadi waktu itu sekitar jam 11 malem, gua baru keluar dari kamar mandi bawah", time: "21:07" },
-              { sender: "them", senderName: "Parvez", pfp: "pfpParvez", text: "Pas jalan di lorong mau naik tangga, gua papasan tuh sama Davka", time: "21:07" },
+              { sender: "them", senderName: "Parvez", pfp: "pfpParvez", text: "Pas jalan di lorong mau naik tangga, gua papasan tuh sama Davka", time: "21:07", sfx: "footSteps" },
               { sender: "them", senderName: "Parvez", pfp: "pfpParvez", text: "Gua sapa kan, tapi dia cuma senyum tipis doang terus jalan lurus ke arah dapur", time: "21:07" },
               { sender: "them", senderName: "Parvez", pfp: "pfpParvez", text: "Eh pas gua nyampe lantai atas dan mau masuk kamar, gua kaget setengah mati", time: "21:08" },
               { sender: "them", senderName: "Parvez", pfp: "pfpParvez", text: "Davka baru aja buka pintu kamarnya dari dalem sambil bawa handuk", time: "21:08" },
@@ -159,6 +168,7 @@ const AU_DATA = {
           {
             text: "Gila sih Sar, gua merinding banget baca cerita lu sampe bulu kuduk gua berdiri semua di kasir ini",
             time: "21:19",
+            sfx: "beepKasir",
             replies: [
               { sender: "them", senderName: "Davka", pfp: "pfpDavka", text: "Gila sih, gua kira kamar lantai atas paling aman...", time: "21:19" },
               { sender: "them", senderName: "Davka", pfp: "pfpDavka", text: "Oh iya, lu tadi mau cerita apa Ren?", time: "21:19" },
@@ -186,6 +196,8 @@ const AU_DATA = {
           {
             text: "Gua baru balik dari rumah ortu, ini masih di parkiran supermarket mau otw pulang ke kosan",
             time: "21:21",
+            bgm: "stop",
+            sfx: "footSteps",
             replies: []
           },
           {
